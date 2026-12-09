@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Inventory · Minecraft Resource Calculator</title>
+<meta name="description" content="Keep track of what you already own in Minecraft. Add items by hand, paste a list or upload a screenshot of your inventory.">
+<meta name="claude:search" content="Your Inventory page of the Minecraft Resource Calculator. Add the blocks and items you already own by hand, from a pasted list or from an inventory screenshot. The materials plan subtracts them and can recommend recipes based on what you have.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%234f7f24%27/%3E%3Crect x=%271%27 y=%271%27 width=%2714%27 height=%2714%27 fill=%27%236b5233%27/%3E%3Crect x=%274%27 y=%274%27 width=%278%27 height=%278%27 fill=%27%23b8945f%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#4f7f24">
+<meta property="og:title" content="Your Inventory · Minecraft Resource Calculator">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inventory">
+<header><div class="brand"><h1>Minecraft Resource Calculator</h1><p class="credit">This web was made by <b>ABleuAxolotl</b> and inspired by <a href="https://pugtools.com/" target="_blank" rel="noopener noreferrer"><b>Pugtools</b></a> and <a href="https://resourcecalculator.com/minecraft/" target="_blank" rel="noopener noreferrer"><b>AsherGlick</b></a></p></div><nav class="pnav" aria-label="Pages"><a href="index.html">Item board</a><a href="plan.html">Materials plan <span id="planCount"></span></a><a href="inventory.html" aria-current="page">Your Inventory</a></nav></header>
+<div class="invwrap"><section class="plan have" id="invPanel" aria-label="Your Inventory"></section></div>
+
+<dialog id="ivPick" class="wide">
+  <div class="mh"><div><h3>Add an item</h3><small>Click an item to add it to your inventory</small></div><button class="x close" id="ivPickClose" aria-label="Close">×</button></div>
+  <div class="mb nb">
+    <input id="ivPickQ" class="search" type="search" placeholder="Search all items…" aria-label="Search items" autocomplete="off">
+    <div class="grid" id="ivPickGrid"></div>
+  </div>
+</dialog>
+
+<dialog id="ivPaste" class="wide">
+  <div class="mh"><div><h3>Paste your inventory</h3><small>Add many items at once</small></div><button class="x close" id="ivpClose" aria-label="Close">×</button></div>
+  <div class="mb nb">
+    <div class="plgrid">
+      <div class="plin">
+        <textarea id="ivpText" spellcheck="false" aria-label="Inventory list" placeholder="64 Oak Planks&#10;Stone Bricks x 128&#10;2 stacks of Glass&#10;spruce_fence: 40"></textarea>
+        <div class="row2"><label class="btn" for="ivpFile" style="margin-left:0">Read a .txt file</label><input id="ivpFile" type="file" accept=".txt,.csv,text/plain" hidden><span class="hint" style="margin:0">or drop a text file here</span></div>
+        <p class="hint" style="margin:0">One item per line, almost any format: "64 Oak Planks", "Oak Planks x 64", "2 stacks of Glass". No number = 1.</p>
+      </div>
+      <div class="plout"><div class="plh"><b id="ivpCount">Found 0 items</b><span id="ivpSum" class="hint" style="margin:0"></span></div><div id="ivpPrev"></div></div>
+    </div>
+    <div class="acts"><button class="btn" id="ivpCancel" type="button">Cancel</button><button class="btn" id="ivpReplace" type="button" disabled>Replace my inventory</button><button class="btn pri" id="ivpAdd" type="button" disabled>Add to inventory</button></div>
+  </div>
+</dialog>
+
+<dialog id="ivShot" class="wide xl">
+  <div class="mh"><div><h3>Upload an inventory screenshot</h3><small>Items and amounts are read in your browser. Nothing is uploaded.</small></div><button class="x close" id="ivsClose" aria-label="Close">×</button></div>
+  <div class="mb nb">
+    <div class="row2"><label class="btn pri" for="ivsFile" style="margin-left:0">Choose a screenshot</label><input id="ivsFile" type="file" accept="image/*" hidden><span class="hint" style="margin:0">or drop an image here, or press Ctrl+V to paste one</span></div>
+    <p class="hint" id="ivsMsg" role="status" style="margin:0"></p>
+    <p class="hint" id="ivsCount" style="margin:0"></p>
+    <div class="invbar" id="ivsTools" hidden><label class="sw"><input type="checkbox" id="ivsGroup" role="switch" checked><span class="knob" aria-hidden="true"></span><span>Group identical items</span></label></div>
+    <div class="shcols" id="ivsCols" hidden>
+      <div class="shsrc"><div class="shimg" id="ivsWin"><div class="shinner" id="ivsInner"><img id="ivsImg" alt="Your uploaded screenshot"><div id="ivsBoxes"></div></div></div><div class="row2"><button class="btn" id="ivsZoom" type="button" style="margin-left:0">Show whole screenshot</button><small class="hint" style="margin:0">Point at a slot card to see where it is here.</small></div></div>
+      <div class="shgrid" id="ivsGrid"></div>
+    </div>
+    <datalist id="ivNames"></datalist>
+    <div class="acts"><button class="btn" id="ivsCancel" type="button">Cancel</button><button class="btn" id="ivsReplace" type="button" disabled>Replace my inventory</button><button class="btn pri" id="ivsAdd" type="button" disabled>Add to inventory</button></div>
+  </div>
+</dialog>
+
+<dialog id="ivImpD" class="wide">
+  <div class="mh"><div><h3>Import inventory</h3><small id="ivimFile"></small></div><button class="x close" id="ivimClose" aria-label="Close">×</button></div>
+  <div class="mb nb">
+    <div class="plout"><div class="plh"><b id="ivimCount">Found 0 items</b><span id="ivimSum" class="hint" style="margin:0"></span></div><div id="ivimPrev"></div></div>
+    <div class="acts"><button class="btn" id="ivimCancel" type="button">Cancel</button><button class="btn" id="ivimReplace" type="button" disabled>Replace my inventory</button><button class="btn pri" id="ivimAdd" type="button" disabled>Add to inventory</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="ivToast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/app.js"></script>
+<script src="js/inventory.js"></script>
+<footer>Minecraft Resource Calculator is a fan-made tool and is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</footer>
+</body>
+</html>
