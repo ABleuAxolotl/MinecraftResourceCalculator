@@ -97,7 +97,7 @@ d("mangrove_button","Mangrove Button",0,"#8a3a35",[R("1 Plank",1,{mangrove_plank
 d("stone_bricks","Stone Bricks",0,"#7d7d7d",[R("4 Stone",4,{stone:4}),R("1 Stone",1,{stone:1},"s")]);
 d("glass","Glass",0,"#a9d9e8",[R("Smelt Sand",1,{sand:1}),R("Raw Material",1,{},"r")]);
 d("bricks","Bricks",0,"#9b4a3c",[R("From Brick items",1,{brick:4})]);
-d("stone_slab","Stone Slab",0,"#8a8a8a",[R("3 Stone",6,{stone:3}),R("3 Cobblestone (cobble slab)",6,{cobblestone:3}),R("1 Stone",2,{stone:1},"s"),R("1 Cobblestone (cobble slab)",2,{cobblestone:1},"s")]);
+d("stone_slab","Stone Slab",0,"#8a8a8a",[R("3 Stone",6,{stone:3}),R("1 Stone",2,{stone:1},"s")]);
 // 1 Colored
 d("white_wool","White Wool",1,"#ececec",[R("4 String",1,{string:4})]);
 d("red_wool","Red Wool",1,"#b02e26",[R("Wool + Red Dye",1,{white_wool:1,red_dye:1})]);
@@ -185,7 +185,7 @@ T[0]=[...OAK,...SPRUCE,...BIRCH,...JUNGLE,...ACACIA,...DARK_OAK,...MANGROVE,...T
 (function(){
 const X=(id,name,tab,col,rec,stack)=>{if(I[id])return;d(id,name,tab,col,rec||[]);if(stack)I[id].stack=stack};
 const raw=(id,name,tab,col,stack)=>X(id,name,tab,col,[],stack);
-const rr=R; // R(label,out,in,type,tool)  type: c3 forces the 3x3 grid, s = stonecutter, f = smelting
+const rr=R; // R(label,out,in,type,tool)  type: c3 = crafting, s = stonecutter, f = smelting
 // --- new raw materials
 [["gravel","Gravel",2,"#857f7c"],["obsidian","Obsidian",2,"#15101f"],["red_mushroom","Red Mushroom",2,"#d03a38"],["brown_mushroom","Brown Mushroom",2,"#8e6a4e"],
  ["potato","Potato",2,"#c9a45a"],["carrot","Carrot",2,"#ee8a1d"],["melon_slice","Melon Slice",2,"#e0504a"],["cactus","Cactus",2,"#4c8a35"],
@@ -366,7 +366,7 @@ WOODS.forEach(([p,N,c,k])=>{
 // bamboo
 X("bamboo_block","Block of Bamboo",0,"#a8b040",[rr("9 Bamboo",1,{bamboo:9})]);
 X("stripped_bamboo_block","Block of Stripped Bamboo",0,"#c8b850",[rr("Strip Block of Bamboo",1,{bamboo_block:1})]);
-X("bamboo_planks","Bamboo Planks",0,"#c8b850",[rr("From Bamboo Block",2,{bamboo_block:1})]);
+X("bamboo_planks","Bamboo Planks",0,"#c8b850",[rr("From Bamboo Block",2,{bamboo_block:1}),rr("From Block of Stripped Bamboo",2,{stripped_bamboo_block:1})]);
 X("bamboo_mosaic","Bamboo Mosaic",0,"#c8b850",[rr("2 Bamboo Slabs",1,{bamboo_slab:2})]);
 [["stairs","Stairs",{bamboo_planks:6},4],["slab","Slab",{bamboo_planks:3},6],["fence","Fence",{bamboo_planks:4,stick:2},3],["fence_gate","Fence Gate",{bamboo_planks:2,stick:4},1],["door","Door",{bamboo_planks:6},3],["trapdoor","Trapdoor",{bamboo_planks:6},2],["pressure_plate","Pressure Plate",{bamboo_planks:2},1],["button","Button",{bamboo_planks:1},1]]
  .forEach(([k,n,i,o])=>X("bamboo_"+k,"Bamboo "+n,0,"#c8b850",[rr(Object.entries(i).map(([a,b])=>b+" "+I[a].name).join(", "),o,i)]));
@@ -702,7 +702,7 @@ X("polished_calcite_bricks","Polished Calcite Bricks",0,"#a7a8a8",[rr("4 Polishe
 X("polished_calcite_brick_slab","Polished Calcite Brick Slab",0,"#b2b2b2",[rr("3 Polished Calcite Bricks",6,{polished_calcite_bricks:3}),rr("Stonecutter (Calcite)",2,{calcite:1},"s"),rr("Stonecutter (Polished Calcite)",2,{polished_calcite:1},"s"),rr("Stonecutter (Polished Calcite Bricks)",2,{polished_calcite_bricks:1},"s")]);
 X("polished_calcite_brick_stairs","Polished Calcite Brick Stairs",0,"#aaabab",[rr("6 Polished Calcite Bricks",4,{polished_calcite_bricks:6}),rr("Stonecutter (Calcite)",1,{calcite:1},"s"),rr("Stonecutter (Polished Calcite)",1,{polished_calcite:1},"s"),rr("Stonecutter (Polished Calcite Bricks)",1,{polished_calcite_bricks:1},"s")]);
 X("polished_calcite_brick_wall","Polished Calcite Brick Wall",0,"#a7a8a8",[rr("6 Polished Calcite Bricks",6,{polished_calcite_bricks:6}),rr("Stonecutter (Calcite)",1,{calcite:1},"s"),rr("Stonecutter (Polished Calcite)",1,{polished_calcite:1},"s"),rr("Stonecutter (Polished Calcite Bricks)",1,{polished_calcite_bricks:1},"s")]);
-X("calcite_pillar","Calcite Pillar",0,"#abacaa",[rr("Stonecutter",1,{calcite:1},"s")]);
+X("calcite_pillar","Calcite Pillar",0,"#abacaa",[rr("2 Calcite",1,{calcite:2})]);
 X("chiseled_soulshale","Chiseled Soulshale",0,"#1a3e3e",[]);
 X("snow_bricks","Snow Bricks",0,"#bcc4c4",[rr("4 Snow Block",4,{snow_block:4}),rr("Stonecutter",1,{snow_block:1},"s")]);
 X("snow_brick_slab","Snow Brick Slab",0,"#c7d0d0",[rr("3 Snow Bricks",6,{snow_bricks:3}),rr("Stonecutter (Snow Block)",2,{snow_block:1},"s"),rr("Stonecutter (Snow Bricks)",2,{snow_bricks:1},"s")]);
@@ -900,10 +900,10 @@ X("waxed_oxidized_cut_copper_slab","Waxed Oxidized Cut Copper Slab",0,"#42816a",
 X("exposed_chiseled_copper","Exposed Chiseled Copper",0,"#7a5e4f",[rr("Weathers over time",1,{chiseled_copper:1},"i","none")]);
 X("weathered_chiseled_copper","Weathered Chiseled Copper",0,"#527757",[rr("Weathers over time",1,{exposed_chiseled_copper:1},"i","none")]);
 X("oxidized_chiseled_copper","Oxidized Chiseled Copper",0,"#417f68",[rr("Weathers over time",1,{weathered_chiseled_copper:1},"i","none")]);
-X("waxed_chiseled_copper","Waxed Chiseled Copper",0,"#914f3a",[rr("Honeycomb",1,{chiseled_copper:1,honeycomb:1})]);
-X("waxed_exposed_chiseled_copper","Waxed Exposed Chiseled Copper",0,"#7a5e4f",[rr("Honeycomb",1,{exposed_chiseled_copper:1,honeycomb:1})]);
-X("waxed_weathered_chiseled_copper","Waxed Weathered Chiseled Copper",0,"#527757",[rr("Honeycomb",1,{weathered_chiseled_copper:1,honeycomb:1})]);
-X("waxed_oxidized_chiseled_copper","Waxed Oxidized Chiseled Copper",0,"#417f68",[rr("Honeycomb",1,{oxidized_chiseled_copper:1,honeycomb:1})]);
+X("waxed_chiseled_copper","Waxed Chiseled Copper",0,"#914f3a",[rr("Honeycomb",1,{chiseled_copper:1,honeycomb:1}),rr("2 Waxed Cut Copper Slabs",1,{waxed_cut_copper_slab:2})]);
+X("waxed_exposed_chiseled_copper","Waxed Exposed Chiseled Copper",0,"#7a5e4f",[rr("Honeycomb",1,{exposed_chiseled_copper:1,honeycomb:1}),rr("2 Waxed Exposed Cut Copper Slabs",1,{waxed_exposed_cut_copper_slab:2})]);
+X("waxed_weathered_chiseled_copper","Waxed Weathered Chiseled Copper",0,"#527757",[rr("Honeycomb",1,{weathered_chiseled_copper:1,honeycomb:1}),rr("2 Waxed Weathered Cut Copper Slabs",1,{waxed_weathered_cut_copper_slab:2})]);
+X("waxed_oxidized_chiseled_copper","Waxed Oxidized Chiseled Copper",0,"#417f68",[rr("Honeycomb",1,{oxidized_chiseled_copper:1,honeycomb:1}),rr("2 Waxed Oxidized Cut Copper Slabs",1,{waxed_oxidized_cut_copper_slab:2})]);
 X("exposed_copper_grate","Exposed Copper Grate",0,"#7c6050",[rr("Weathers over time",1,{copper_grate:1},"i","none")]);
 X("weathered_copper_grate","Weathered Copper Grate",0,"#517554",[rr("Weathers over time",1,{exposed_copper_grate:1},"i","none")]);
 X("oxidized_copper_grate","Oxidized Copper Grate",0,"#3e7b64",[rr("Weathers over time",1,{weathered_copper_grate:1},"i","none")]);
@@ -1043,7 +1043,7 @@ X("damaged_anvil","Damaged Anvil",3,"#3a3a3a",[]);
 X("suspicious_stew","Suspicious Stew",7,"#69552f",[rr("Mushroom, Bowl, Flower",1,{red_mushroom:1,brown_mushroom:1,bowl:1,dandelion:1})],1);
 X("enchanted_golden_apple","Enchanted Golden Apple",7,"#bd8c28",[]);
 X("moss_carpet","Moss Carpet",2,"#576b2c",[rr("2 Moss Blocks",3,{moss_block:2})]);
-X("wet_sponge","Wet Sponge",2,"#868e37",[rr("Sponge in Water",1,{sponge:1},"i","none")]);
+X("wet_sponge","Wet Sponge",2,"#868e37",[rr("Sponge in Water",1,{sponge:1},"i","Water")]);
 X("calibrated_sculk_sensor","Calibrated Sculk Sensor",4,"#485876",[rr("Sculk Sensor + 3 Amethyst Shards",1,{sculk_sensor:1,amethyst_shard:3},"c3")]);
 X("water_bucket","Water Bucket",5,"#6f768a",[],1);
 X("powder_snow_bucket","Powder Snow Bucket",5,"#91a0a1",[],1);
@@ -1685,7 +1685,7 @@ const RM={
   reg("tipped_arrow_"+k,an,6,[R("8 Arrows + Lingering Potion",8,{arrow:8,["lingering_potion_"+k]:1},"c3")],0);arr.push("tipped_arrow_"+k);
  });
  // existing generic items: Water Bottle, Splash, Lingering
- I.potion.name="Water Bottle";I.potion.rec=[R("Glass Bottle + Water",1,{glass_bottle:1},"i","none")];
+ I.potion.name="Water Bottle";I.potion.rec=[R("Glass Bottle + Water",1,{glass_bottle:1},"i","Water")];
  I.splash_potion.rec=[R("Water Bottle + Gunpowder",1,{potion:1,gunpowder:1},"b")];
  I.lingering_potion.rec=[R("Splash Potion + Dragon's Breath",1,{splash_potion:1,dragon_breath:1},"b")];
  // reorder: new ids go straight after the item they extend, in the in-game order (potions, splash, lingering / arrows)
@@ -1697,6 +1697,1599 @@ const RM={
  const lights=[];for(let l=14;l>=0;l--){const id="light_"+l;d(id,"Light (Level "+l+")",10,"#e3d5b0",[]);I[id].img=PX+id+".png";TEX[id]=I[id].img;lights.push(id)}
  place(10,"light",lights);
 })();
+// Crafting shapes (grid layout) for stairs, slabs, fences, fence gates, doors and trapdoors. Iron and copper variants are not crafted this way and are skipped.
+// Recipes only store amounts, so these set r.g (the crafting grid, row by row) to match the real in-game patterns.
+(function(){
+  // each builder gets the main ingredient (a) and, for fences and gates, the second ingredient (b)
+  const build={
+    stairs:(a)=>[null,null,[a,1],null,[a,1],[a,1],[a,1],[a,1],[a,1]],
+    slab:(a)=>[null,null,null,[a,1],[a,1],[a,1],null,null,null],
+    fence:(a,b)=>[null,null,null,[a,1],[b,1],[a,1],[a,1],[b,1],[a,1]],
+    fence_gate:(a,b)=>[null,null,null,[b,1],[a,1],[b,1],[b,1],[a,1],[b,1]],
+    door:(a)=>[[a,1],[a,1],null,[a,1],[a,1],null,[a,1],[a,1],null],
+    trapdoor:(a)=>[null,null,null,[a,1],[a,1],[a,1],[a,1],[a,1],[a,1]]
+  };
+  const spec={stairs:[4,1],slab:[6,1],fence:[null,2],fence_gate:[1,2],door:[3,1],trapdoor:[2,1]}; // [output, number of different ingredients]
+  const SKIP=/(^|_)(iron|copper|waxed|exposed|weathered|oxidized)(_|$)/;
+  Object.keys(I).forEach(id=>{
+    const m=id.match(/_(stairs|slab|fence_gate|fence|door|trapdoor)$/);if(!m||SKIP.test(id))return;
+    const kind=m[1],want=spec[kind];
+    I[id].rec.forEach(r=>{
+      if(r.t&&r.t!=="c3"&&r.t!=="c2")return; // stonecutter, smelting, tools etc. stay as they are
+      const ks=Object.keys(r.in);if(ks.length!==want[1]||(want[0]&&r.out!==want[0]))return;
+      let a=ks[0],b=ks[1];
+      if(kind==="fence"||kind==="fence_gate"){ // a = the planks / blocks, b = the sticks / bricks
+        const q=ks.slice().sort((x,y)=>r.in[y]-r.in[x]); // fence: 4 of a + 2 of b. gate: 4 of b + 2 of a
+        if(kind==="fence"){a=q[0];b=q[1]}else{b=q[0];a=q[1]}
+        if(r.in[kind==="fence"?a:b]!==4||r.in[kind==="fence"?b:a]!==2)return;
+      }else if(r.in[a]!==(kind==="stairs"||kind==="door"||kind==="trapdoor"?6:3))return;
+      r.t="c3";r.g=build[kind](a,b);
+    });
+  });
+})();
+// Raw Material option: every craftable item also gets one extra, last "Raw Material" recipe (gather it directly instead of crafting it).
+// It is added at the END, so the first recipe stays the main one and saved recipe numbers stay valid. Items that are already raw are unchanged.
+const ensureRaw=it=>{if(it&&it.rec&&it.rec.length&&!it.rec.some(r=>r.t=="r"))it.rec=it.rec.concat([R("Raw Material",1,{},"r")])};
+Object.values(I).forEach(ensureRaw);
+// ---- Recipe set v2: extra recipes and a new default order for built-in items ----
+// Recipe numbers changed for some items, so saved picks are mapped to the new numbers once (RECMIG, see migSel).
+const RV=7,RECMIG={},RECMIG3={},RECMIG4={},RECMIG5={},RECMIG6={},RECMIG7={};
+(function(){
+  const old={};Object.keys(I).forEach(id=>{if(I[id].rec.length)old[id]=I[id].rec.slice()});
+  const raw=()=>R("Raw Material",1,{},"r");
+  // Granite, Diorite, Andesite: Raw Material is the main recipe, crafting stays as the other option
+  I.granite.rec=[raw(),R("Diorite + Nether Quartz",1,{diorite:1,quartz:1},"c2")];I.granite.rec[1].g=[["diorite",1],["quartz",1],null,null];
+  I.diorite.rec=[raw(),R("2 Cobblestone + 2 Nether Quartz",2,{cobblestone:2,quartz:2},"c2")];I.diorite.rec[1].g=[["cobblestone",1],["quartz",1],["quartz",1],["cobblestone",1]];
+  I.andesite.rec=[raw(),R("Diorite + Cobblestone",2,{diorite:1,cobblestone:1},"c2")];I.andesite.rec[1].g=[["diorite",1],["cobblestone",1],null,null];
+  // Mossy Cobblestone / Mossy Stone Bricks: Moss Block stays the main recipe, Vine is the second one (before Raw Material)
+  [["mossy_cobblestone","cobblestone","Cobblestone"],["mossy_stone_bricks","stone_bricks","Stone Bricks"]].forEach(([id,b,n])=>{
+    const r=R(n+" + Vine",1,{[b]:1,vine:1},"c2");r.g=[[b,1],["vine",1],null,null];I[id].rec.splice(I[id].rec.length-1,0,r)});
+  // Chiseled blocks (all except the Chiseled Bookshelf): the 2 slabs go one above the other
+  Object.values(I).forEach(it=>{if(!/chiseled/.test(it.id)||/bookshelf/.test(it.id))return;
+    it.rec.forEach(r=>{const k=Object.keys(r.in||{});if(k.length===1&&r.in[k[0]]===2&&r.out===1&&(!r.t||r.t==="c2"||r.t==="c3")){r.t="c2";r.g=[[k[0],1],null,[k[0],1],null]}})});
+  // Pillars: 2 blocks/slabs one above the other in the crafting grid (Calcite, Purpur, Quartz)
+  [["calcite_pillar","calcite",1],["purpur_pillar","purpur_slab",1],["quartz_pillar","quartz_block",2]].forEach(([id,k,out])=>{
+    const it=I[id];if(!it)return;
+    it.rec=it.rec.filter(r=>r.t!=="s"||id!=="calcite_pillar");
+    let r=it.rec.find(r=>r.in&&r.in[k]===2&&Object.keys(r.in).length===1&&r.t!=="s");
+    if(!r){r=R("2 "+I[k].name,out,{[k]:2});it.rec.unshift(r)}
+    r.out=out;r.t="c2";r.g=[[k,1],null,[k,1],null]});
+  // Stonecutter recipes first (main) on every item that has one; the other recipes keep their order
+  Object.values(I).forEach(it=>{if(it.rec.length>1&&it.rec.some(r=>r.t=="s"))it.rec=it.rec.filter(r=>r.t=="s").concat(it.rec.filter(r=>r.t!="s"))});
+  Object.keys(old).forEach(id=>{const m=old[id].map(r=>I[id].rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG[id]=m});
+})();
+// ---- Wood types (v3): ONE recipe with a wood dropdown instead of one recipe per wood ----
+// A recipe that accepts "any planks / wooden slab / log" is stored as one variant per wood (so the calculator, recommended recipes,
+// saved picks and share links keep working with plain recipe numbers). Variants carry: gk (group key), gl (generic name, e.g. "2 Planks"),
+// tg (the tags, e.g. ["planks"]) and tv (the wood chosen for each tag). The recipe window shows a group as one recipe with a dropdown.
+// The first variant (Oak) is the default. Variant order = order of TAGS[tag].items (a recipe with two tags, like the Barrel, has every pair).
+const WOODS=["oak","spruce","birch","jungle","acacia","dark_oak","mangrove","cherry","pale_oak","bamboo","crimson","warped","poplar"];
+const LOGWOODS=["oak","spruce","birch","jungle","acacia","dark_oak","mangrove","cherry","pale_oak","poplar"]; // woods whose logs burn / make charcoal (no Nether stems, no bamboo blocks)
+const TAGS={
+  stone:{n:"Stone",base:"cobblestone",only:["furnace"],items:["cobblestone","blackstone","cobbled_deepslate"]},
+  planks:{n:"Planks",base:"oak_planks",items:WOODS.map(w=>w+"_planks")},
+  slabs:{n:"Wooden slabs",base:"oak_slab",items:WOODS.map(w=>w+"_slab")},
+  logs:{n:"Logs",base:"oak_log",items:[].concat(LOGWOODS.map(w=>w+"_log"),LOGWOODS.map(w=>w+"_wood"),LOGWOODS.map(w=>"stripped_"+w+"_log"),LOGWOODS.map(w=>"stripped_"+w+"_wood"))}};
+Object.keys(TAGS).forEach(t=>{TAGS[t].items=TAGS[t].items.filter(k=>I[k])});
+const TAGWORD={stone:/\bCobblestone\b/g,planks:/\bPlanks?\b/g,slabs:/\bSlabs?\b/g,logs:/\bLogs?\b/g};
+const tagOf=k=>Object.keys(TAGS).find(t=>TAGS[t].base===k);
+const tagHead=(t,k)=>t!=="logs"?"":/^stripped_.*_wood$/.test(k)?"Stripped wood":/^stripped_/.test(k)?"Stripped logs":/_wood$/.test(k)?"Wood":"Logs";
+// Items that take a wood choice (every bed too). Anything not listed keeps its recipes as they are.
+const WOODEXP=["crafting_table","chest","barrel","piston","stick","wood_pickaxe","wood_axe","wood_shovel","wood_hoe","wood_sword","wooden_spear","shield","bowl","bookshelf","chiseled_bookshelf",
+  "jukebox","note_block","smithing_table","loom","cartography_table","fletching_table","grindstone","tripwire_hook","beehive","composter","lectern","daylight_detector","smoker","campfire","soul_campfire","charcoal","furnace"]
+  .concat(Object.keys(I).filter(k=>/_bed$/.test(k)));
+(function(){
+  const nameFor=(t,k,plural)=>{const n=I[k].name;return t==="planks"?(plural?n:n.replace(/s$/,"")):t==="slabs"?(plural?n+"s":n):(plural&&/Log$/.test(n)?n+"s":n)};
+  WOODEXP.forEach(id=>{const it=I[id];if(!it||!it.rec.length)return;
+    const old=it.rec.slice();
+    if(id==="stick")it.rec=it.rec.filter((r,i)=>i===0||!(Object.keys(r.in).length===1&&/_planks$/.test(Object.keys(r.in)[0]))); // the per-wood copies are rebuilt below
+    if(id==="charcoal")it.rec[0].label="Smelt Log";
+    const first=new Map(),out=[];
+    it.rec.forEach((r,ri)=>{
+      const slots=r.t==="r"?[]:Object.keys(r.in||{}).filter(k=>{const t=tagOf(k);return t&&(!TAGS[t].only||TAGS[t].only.includes(id))}).map(k=>({t:tagOf(k),b:k}));
+      if(!slots.length){out.push(r);return}
+      const combos=slots.reduce((a,s)=>a.flatMap(x=>TAGS[s.t].items.map(k=>x.concat([k]))),[[]]);
+      combos.forEach(ch=>{
+        const sub=k=>{const i=slots.findIndex(s=>s.b===k);return i>=0?ch[i]:k};
+        const inn={};for(const k in r.in)inn[sub(k)]=r.in[k];
+        let lab=r.label;const extra=[];
+        slots.forEach((s,i)=>{let done=false;
+          lab=lab.replace(TAGWORD[s.t],(m,...a)=>{const off=a[a.length-2],str=a[a.length-1];
+            if(done||(s.t==="slabs"&&str.slice(Math.max(0,off-6),off)==="Stone "))return m;done=true;return nameFor(s.t,ch[i],/s$/.test(m))});
+          if(!done)extra.push(I[ch[i]].name)});
+        if(extra.length)lab+=" ("+extra.join(" + ")+")";
+        const v=Object.assign({},r,{label:lab,in:inn,gk:"w"+ri,gl:r.label.replace(TAGWORD.stone,"Stone Blocks"),tg:slots.map(s=>s.t),tv:ch});
+        if(r.g)v.g=r.g.map(x=>x?[sub(x[0]),x[1]]:null);
+        if(!first.has(r))first.set(r,out.length);
+        out.push(v)})});
+    it.rec=out;
+    // saved picks from before v3: old recipe number -> new recipe number
+    const m=old.map(r=>{if(out.includes(r))return out.indexOf(r);if(first.has(r))return first.get(r);
+      const k=Object.keys(r.in||{}),j=k.length===1?out.findIndex(v=>v.tv&&v.tv.length===1&&v.tv[0]===k[0]):-1;return j>=0?j:0});
+    if(m.some((j,i)=>j!==i))RECMIG3[id]=m})
+})();
+// ---- Planks (v4): ONE recipe with a log / wood dropdown (Log, Wood, Stripped Log, Stripped Wood; bamboo: Block of Bamboo / Block of Stripped Bamboo) ----
+// Same mechanism as the Stick's wood dropdown: each log type is stored as one variant of one group, the recipe window shows the group with a dropdown.
+(function(){
+  const fam=w=>{const st=w==="crimson"||w==="warped";const L=st?w+"_stem":w+"_log",W=st?w+"_hyphae":w+"_wood";return[L,W,"stripped_"+L,"stripped_"+W]};
+  const woods=["oak","spruce","birch","jungle","acacia","dark_oak","mangrove","cherry","pale_oak","crimson","warped","poplar"];
+  const sets=woods.map(w=>[w+"_planks",fam(w),4,"1 Log"]).concat([["bamboo_planks",["bamboo_block","stripped_bamboo_block"],2,"1 Bamboo Block"]]);
+  sets.forEach(([id,logs,out,gl])=>{const it=I[id];if(!it)return;logs=logs.filter(k=>I[k]);if(!logs.length)return;
+    const tag="lg_"+id;TAGS[tag]={n:id==="bamboo_planks"?"Bamboo blocks":"Logs",base:null,items:logs};
+    const old=it.rec.slice(),vars=logs.map(k=>({label:"From "+I[k].name,out,in:{[k]:1},gk:"pl",gl,tg:[tag],tv:[k]}));
+    const rest=old.filter(r=>!(r.in&&Object.keys(r.in).length===1&&logs.includes(Object.keys(r.in)[0])&&r.t!=="r"));
+    it.rec=vars.concat(rest);
+    const m=old.map(r=>{const k=r.in&&Object.keys(r.in);if(k&&k.length===1&&r.t!=="r"){const j=logs.indexOf(k[0]);if(j>=0)return j}return it.rec.indexOf(r)});
+    if(m.some((j,i)=>j!==i))RECMIG4[id]=m})
+})();
+// ---- Stonecutter: Stone also cuts into Cobblestone and its slab / stairs / wall (new in the game) ----
+(function(){
+  const it=I.cobblestone;
+  if(it&&!it.rec.some(r=>r.in&&r.in.stone)){it.rec=[R("Raw Material",1,{},"r"),R("Stonecutter (Stone)",1,{stone:1},"s")]} // Raw stays the default; no cycle with Smelt Cobblestone
+  [["cobblestone_slab",2],["cobblestone_stairs",1],["cobblestone_wall",1]].forEach(([id,out])=>{const x=I[id];if(!x||x.rec.some(r=>r.t==="s"&&r.in&&r.in.stone))return;
+    const old=x.rec.slice();
+    x.rec.forEach(r=>{if(r.t==="s"&&r.in&&r.in.cobblestone&&r.label==="Stonecutter")r.label="Stonecutter (Cobblestone)"});
+    let at=0;x.rec.forEach((r,i)=>{if(r.t==="s")at=i+1});
+    x.rec.splice(at,0,R("Stonecutter (Stone)",out,{stone:1},"s"));
+    const m=old.map(r=>x.rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG4[id]=m})
+})();
+// ---- Stonecutter: Deepslate also cuts into Cobbled Deepslate and everything Cobbled Deepslate cuts into (17 outputs) ----
+(function(){
+  const cd=I.cobbled_deepslate;
+  if(cd&&!cd.rec.some(r=>r.in&&r.in.deepslate)){cd.rec=[R("Raw Material",1,{},"r"),R("Stonecutter (Deepslate)",1,{deepslate:1},"s")]} // Raw stays the default; no cycle with Smelt Cobbled Deepslate
+  Object.values(I).forEach(x=>{
+    const src=x.rec.find(r=>r.t==="s"&&r.in&&Object.keys(r.in).length===1&&r.in.cobbled_deepslate);
+    if(!src||x.rec.some(r=>r.t==="s"&&r.in&&r.in.deepslate))return;
+    const old=x.rec.slice();
+    x.rec.forEach(r=>{if(r.t==="s"&&r.in&&r.in.cobbled_deepslate&&r.label==="Stonecutter")r.label="Stonecutter (Cobbled Deepslate)"});
+    let at=0;x.rec.forEach((r,i)=>{if(r.t==="s")at=i+1});
+    x.rec.splice(at,0,R("Stonecutter (Deepslate)",src.out,{deepslate:1},"s"));
+    const m=old.map(r=>x.rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG4[x.id]=m})
+})();
+// ---- Stonecutter: Bricks cut into Brick Slab / Stairs / Wall (first recipe, like Mud Bricks and Resin Bricks) ----
+(function(){
+  [["brick_slab",2],["brick_stairs",1],["brick_wall",1]].forEach(([id,out])=>{const x=I[id];if(!x||x.rec.some(r=>r.t==="s"&&r.in&&r.in.bricks))return;
+    const old=x.rec.slice();x.rec.unshift(R("Stonecutter",out,{bricks:1},"s"));
+    const m=old.map(r=>x.rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG4[id]=m})
+})();
+// ---- Stonecutter: Cinnabar / Sulfur chain (Cinnabar 12 outputs, Polished 7, Bricks 3) and Packed Ice (Bricks 3) ----
+(function(){
+  const fix=(id,edit)=>{const x=I[id];if(!x)return;const old=x.rec.slice();edit(x);
+    const m=old.map(r=>{const j=x.rec.indexOf(r);return j<0?0:j});if(m.some((j,i)=>j!==i))RECMIG4[id]=m};
+  const addS=(id,src,out)=>fix(id,x=>{if(!I[src]||x.rec.some(r=>r.t==="s"&&r.in&&r.in[src]))return;
+    let at=0;x.rec.forEach((r,i)=>{if(r.t==="s")at=i+1});x.rec.splice(at,0,R("Stonecutter ("+I[src].name+")",out,{[src]:1},"s"))});
+  const dropS=(id,src)=>fix(id,x=>{x.rec=x.rec.filter(r=>!(r.t==="s"&&r.in&&r.in[src]))});
+  ["cinnabar","sulfur"].forEach(p=>{const pol="polished_"+p,br=p+"_bricks";
+    ["slab","stairs","wall"].forEach(k=>{const out=k==="slab"?2:1;addS(pol+"_"+k,pol,out);addS(p+"_brick_"+k,br,out)}); // Polished -> polished slab/stairs/wall; Bricks -> brick slab/stairs/wall
+    ["slab","stairs","wall"].forEach(k=>addS(p+"_"+k,p,k==="slab"?2:1)); // base block -> its own slab/stairs/wall (12 outputs in total)
+    dropS("chiseled_"+p,pol);dropS("chiseled_"+p,br)}); // Chiseled is only cut from the base block
+  dropS("chiseled_packed_ice","packed_ice_bricks");
+})();
+// ---- Recipe fixes v5: checked against the Minecraft 26.4 game data (data/minecraft/recipe) ----
+// Wrong amounts / ingredients corrected, recipes that do not exist in the game removed, missing recipes added.
+// Added recipes go before "Raw Material" (so the default recipe of an item does not change). Items that used to be plain raw materials
+// (coal, diamond, redstone, ...) keep Raw Material as their first recipe, so plans still treat them as raw. Recipes that would loop back
+// on themselves (ingot <-> block, a trim template that copies itself, ...) get cy:true and are never picked by "Recommended recipes".
+// Saved picks from before this update are mapped to the new numbers once (RECMIG5, recipe version 5).
+(function(){
+  const old={};Object.keys(I).forEach(id=>{if(I[id].rec.length)old[id]=I[id].rec.slice()});
+  const added=new Set(),touched=new Set(),same=(a,b)=>{const x=Object.keys(a).sort(),y=Object.keys(b).sort();return x.length===y.length&&x.every((k,i)=>k===y[i]&&a[k]===b[k])};
+  const fx=(id,test,p)=>{const it=I[id],r=it&&it.rec.find(test);if(r)Object.assign(r,p)};
+  // add one recipe (A = id, label, amount made, inputs, type, grid); skipped when an input item does not exist or the recipe is already there
+  const A=(id,label,out,inp,t,g)=>{const it=I[id];if(!it||!Object.keys(inp).every(k=>I[k]))return;
+    if(it.rec.some(r=>r.t!=="r"&&r.out===out&&r.in&&same(r.in,inp)))return;
+    const r=R(label,out,inp,t);if(g)r.g=g;added.add(r);touched.add(id);
+    if(!it.rec.length)it.rec=[R("Raw Material",1,{},"r"),r];
+    else{const ri=it.rec.findIndex(x=>x.t==="r");if(ri<=0)it.rec.push(r);else it.rec.splice(ri,0,r)}};
+  // 1. wrong recipes
+  fx("armor_stand",r=>r.t==="c3",{label:"6 Sticks, 1 Smooth Stone Slab",in:{stick:6,smooth_stone_slab:1},g:[["stick",1],["stick",1],["stick",1],null,["stick",1],null,["stick",1],["smooth_stone_slab",1],["stick",1]]});
+  fx("lead",r=>r.t==="c3",{label:"5 String",in:{string:5},out:2,g:[["string",1],["string",1],null,["string",1],["string",1],null,null,null,["string",1]]});
+  fx("lodestone",r=>r.t==="c3",{label:"8 Chiseled Stone Bricks, 1 Iron Ingot",in:{chiseled_stone_bricks:8,iron_ingot:1},g:[["chiseled_stone_bricks",1],["chiseled_stone_bricks",1],["chiseled_stone_bricks",1],["chiseled_stone_bricks",1],["iron_ingot",1],["chiseled_stone_bricks",1],["chiseled_stone_bricks",1],["chiseled_stone_bricks",1],["chiseled_stone_bricks",1]]});
+  fx("wolf_armor",r=>r.t==="c3",{label:"6 Armadillo Scutes",in:{armadillo_scute:6},g:[["armadillo_scute",1],null,null,["armadillo_scute",1],["armadillo_scute",1],["armadillo_scute",1],["armadillo_scute",1],null,["armadillo_scute",1]]});
+  fx("calcite_pillar",r=>r.t==="c2",{label:"2 Calcite",out:2});
+  fx("chiseled_sulfur",r=>r.t==="c2",{label:"2 Sulfur Slabs",in:{sulfur_slab:2}});
+  fx("chiseled_cinnabar",r=>r.t==="c2",{label:"2 Cinnabar Slabs",in:{cinnabar_slab:2}});
+  fx("terracotta",r=>r.in&&r.in.clay_ball,{label:"Smelt Clay",in:{clay:1}});
+  // recipes that do not exist in the game: nautilus / horse armour (except leather) is only found, the stonecutter does not cut wool, snow bricks or mud bricks
+  ["iron","golden","diamond","copper"].forEach(m=>["horse","nautilus"].forEach(k=>{const it=I[m+"_"+k+"_armor"];if(it)it.rec=[]}));
+  Object.keys(I).forEach(id=>{if(/^[a-z_]+_wool_(slab|stairs)$/.test(id)||/^snow_brick(s|_slab|_stairs|_wall)$/.test(id)||id==="mud_bricks"){
+    const it=I[id];if(!it.rec.some(r=>r.t==="s"))return;it.rec=it.rec.filter(r=>r.t!=="s")}});
+  // 2. missing recipes
+  A("black_dye","1 Wither Rose",1,{"wither_rose":1});
+  A("black_stained_glass_pane","8 Glass Pane, 1 Black Dye",8,{"glass_pane":8,"black_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["black_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("blue_stained_glass_pane","8 Glass Pane, 1 Blue Dye",8,{"glass_pane":8,"blue_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["blue_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("bolt_armor_trim_smithing_template","7 Diamond, 1 Bolt Armor Trim Smithing Template, 1 Block of Copper",2,{"diamond":7,"bolt_armor_trim_smithing_template":1,"copper_block":1},"c3",[["diamond",1],["bolt_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["copper_block",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("bone_meal","1 Bone Block",9,{"bone_block":1});
+  A("bordure_indented_banner_pattern","1 Paper, 1 Vine",1,{"paper":1,"vine":1});
+  A("brown_stained_glass_pane","8 Glass Pane, 1 Brown Dye",8,{"glass_pane":8,"brown_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["brown_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("calcite_pillar","Stonecutter",1,{"calcite":1},"s");
+  A("calcite_slab","Stonecutter",2,{"calcite":1},"s");
+  A("calcite_stairs","Stonecutter",1,{"calcite":1},"s");
+  A("calcite_wall","Stonecutter",1,{"calcite":1},"s");
+  A("chiseled_packed_ice","Stonecutter",1,{"packed_ice_bricks":1},"s");
+  A("coal","1 Block of Coal",9,{"coal_block":1});
+  A("coal","Smelt Coal Ore",1,{"coal_ore":1});
+  A("coal","Smelt Deepslate Coal Ore",1,{"deepslate_coal_ore":1});
+  A("coarse_dirt","2 Dirt, 2 Gravel",4,{"dirt":2,"gravel":2},"c2",[["dirt",1],["gravel",1],["gravel",1],["dirt",1]]);
+  A("coast_armor_trim_smithing_template","7 Diamond, 1 Coast Armor Trim Smithing Template, 1 Cobblestone",2,{"diamond":7,"coast_armor_trim_smithing_template":1,"cobblestone":1},"c3",[["diamond",1],["coast_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["cobblestone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("copper_ingot","1 Block of Copper",9,{"copper_block":1});
+  A("copper_ingot","9 Copper Nugget",1,{"copper_nugget":9},"c3",[["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1],["copper_nugget",1]]);
+  A("copper_ingot","Smelt Deepslate Copper Ore",1,{"deepslate_copper_ore":1});
+  A("copper_ingot","1 Waxed Copper Block",9,{"waxed_copper_block":1});
+  A("creaking_heart","2 Pale Oak Log, 1 Block of Resin",1,{"pale_oak_log":2,"resin_block":1},"c3",[null,["pale_oak_log",1],null,null,["resin_block",1],null,null,["pale_oak_log",1],null]);
+  A("creeper_banner_pattern","1 Paper, 1 Creeper Head",1,{"paper":1,"creeper_head":1});
+  A("cyan_dye","1 Pitcher Plant",2,{"pitcher_plant":1});
+  A("cyan_stained_glass_pane","8 Glass Pane, 1 Cyan Dye",8,{"glass_pane":8,"cyan_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["cyan_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("dark_prismarine_slab","Stonecutter",2,{"dark_prismarine":1},"s");
+  A("dark_prismarine_stairs","Stonecutter",1,{"dark_prismarine":1},"s");
+  A("diamond","1 Block of Diamond",9,{"diamond_block":1});
+  A("diamond","Smelt Deepslate Diamond Ore",1,{"deepslate_diamond_ore":1});
+  A("diamond","Smelt Diamond Ore",1,{"diamond_ore":1});
+  A("dried_ghast","8 Ghast Tear, 1 Soul Sand",1,{"ghast_tear":8,"soul_sand":1},"c3",[["ghast_tear",1],["ghast_tear",1],["ghast_tear",1],["ghast_tear",1],["soul_sand",1],["ghast_tear",1],["ghast_tear",1],["ghast_tear",1],["ghast_tear",1]]);
+  A("dried_kelp","1 Dried Kelp Block",9,{"dried_kelp_block":1});
+  A("dripstone_block","4 Pointed Dripstone",1,{"pointed_dripstone":4},"c2",[["pointed_dripstone",1],["pointed_dripstone",1],["pointed_dripstone",1],["pointed_dripstone",1]]);
+  A("dune_armor_trim_smithing_template","7 Diamond, 1 Dune Armor Trim Smithing Template, 1 Sandstone",2,{"diamond":7,"dune_armor_trim_smithing_template":1,"sandstone":1},"c3",[["diamond",1],["dune_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["sandstone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("emerald","1 Block of Emerald",9,{"emerald_block":1});
+  A("emerald","Smelt Deepslate Emerald Ore",1,{"deepslate_emerald_ore":1});
+  A("emerald","Smelt Emerald Ore",1,{"emerald_ore":1});
+  A("exposed_chiseled_copper","2 Exposed Cut Copper Slab",1,{"exposed_cut_copper_slab":2},"c2",[["exposed_cut_copper_slab",1],null,["exposed_cut_copper_slab",1],null]);
+  A("exposed_chiseled_copper","Stonecutter (Exposed Copper)",4,{"exposed_copper":1},"s");
+  A("exposed_chiseled_copper","Stonecutter (Exposed Cut Copper)",1,{"exposed_cut_copper":1},"s");
+  A("exposed_copper_bulb","3 Exposed Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"exposed_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["exposed_copper",1],null,["exposed_copper",1],["blaze_rod",1],["exposed_copper",1],null,["redstone",1],null]);
+  A("exposed_copper_grate","4 Exposed Copper",4,{"exposed_copper":4},"c3",[null,["exposed_copper",1],null,["exposed_copper",1],null,["exposed_copper",1],null,["exposed_copper",1],null]);
+  A("exposed_copper_grate","Stonecutter",4,{"exposed_copper":1},"s");
+  A("exposed_cut_copper","4 Exposed Copper",4,{"exposed_copper":4},"c2",[["exposed_copper",1],["exposed_copper",1],["exposed_copper",1],["exposed_copper",1]]);
+  A("exposed_cut_copper","Stonecutter",4,{"exposed_copper":1},"s");
+  A("exposed_cut_copper_slab","3 Exposed Cut Copper",6,{"exposed_cut_copper":3},"c3",[null,null,null,["exposed_cut_copper",1],["exposed_cut_copper",1],["exposed_cut_copper",1],null,null,null]);
+  A("exposed_cut_copper_slab","Stonecutter (Exposed Copper)",8,{"exposed_copper":1},"s");
+  A("exposed_cut_copper_slab","Stonecutter (Exposed Cut Copper)",2,{"exposed_cut_copper":1},"s");
+  A("exposed_cut_copper_stairs","6 Exposed Cut Copper",4,{"exposed_cut_copper":6},"c3",[["exposed_cut_copper",1],null,null,["exposed_cut_copper",1],["exposed_cut_copper",1],null,["exposed_cut_copper",1],["exposed_cut_copper",1],["exposed_cut_copper",1]]);
+  A("exposed_cut_copper_stairs","Stonecutter (Exposed Copper)",4,{"exposed_copper":1},"s");
+  A("exposed_cut_copper_stairs","Stonecutter (Exposed Cut Copper)",1,{"exposed_cut_copper":1},"s");
+  A("eye_armor_trim_smithing_template","7 Diamond, 1 Eye Armor Trim Smithing Template, 1 End Stone",2,{"diamond":7,"eye_armor_trim_smithing_template":1,"end_stone":1},"c3",[["diamond",1],["eye_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["end_stone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("field_masoned_banner_pattern","1 Paper, 1 Bricks",1,{"paper":1,"bricks":1});
+  A("flow_armor_trim_smithing_template","7 Diamond, 1 Flow Armor Trim Smithing Template, 1 Breeze Rod",2,{"diamond":7,"flow_armor_trim_smithing_template":1,"breeze_rod":1},"c3",[["diamond",1],["flow_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["breeze_rod",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("flower_banner_pattern","1 Paper, 1 Oxeye Daisy",1,{"paper":1,"oxeye_daisy":1});
+  A("gold_ingot","1 Block of Gold",9,{"gold_block":1});
+  A("gold_ingot","9 Gold Nugget",1,{"gold_nugget":9},"c3",[["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1]]);
+  A("gold_ingot","Smelt Deepslate Gold Ore",1,{"deepslate_gold_ore":1});
+  A("gold_ingot","Smelt Nether Gold Ore",1,{"nether_gold_ore":1});
+  A("golden_dandelion","8 Gold Nugget, 1 Dandelion",1,{"gold_nugget":8,"dandelion":1},"c3",[["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["dandelion",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1],["gold_nugget",1]]);
+  A("gray_dye","1 Closed Eyeblossom",1,{"closed_eyeblossom":1});
+  A("gray_stained_glass_pane","8 Glass Pane, 1 Gray Dye",8,{"glass_pane":8,"gray_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["gray_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("green_stained_glass_pane","8 Glass Pane, 1 Green Dye",8,{"glass_pane":8,"green_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["green_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("honey_bottle","1 Honey Block, 4 Glass Bottle",4,{"honey_block":1,"glass_bottle":4});
+  A("host_armor_trim_smithing_template","7 Diamond, 1 Host Armor Trim Smithing Template, 1 Terracotta",2,{"diamond":7,"host_armor_trim_smithing_template":1,"terracotta":1},"c3",[["diamond",1],["host_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["terracotta",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("iron_ingot","1 Block of Iron",9,{"iron_block":1});
+  A("iron_ingot","9 Iron Nugget",1,{"iron_nugget":9},"c3",[["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1],["iron_nugget",1]]);
+  A("iron_ingot","Smelt Deepslate Iron Ore",1,{"deepslate_iron_ore":1});
+  A("lapis_lazuli","1 Block of Lapis Lazuli",9,{"lapis_block":1});
+  A("lapis_lazuli","Smelt Deepslate Lapis Ore",1,{"deepslate_lapis_ore":1});
+  A("lapis_lazuli","Smelt Lapis Ore",1,{"lapis_ore":1});
+  A("leaf_litter","Smelt Oak Leaves",1,{"oak_leaves":1});
+  A("light_blue_stained_glass_pane","8 Glass Pane, 1 Light Blue Dye",8,{"glass_pane":8,"light_blue_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["light_blue_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("light_gray_dye","1 Black Dye, 2 White Dye",3,{"black_dye":1,"white_dye":2});
+  A("light_gray_dye","1 Oxeye Daisy",1,{"oxeye_daisy":1});
+  A("light_gray_dye","1 White Tulip",1,{"white_tulip":1});
+  A("light_gray_stained_glass_pane","8 Glass Pane, 1 Light Gray Dye",8,{"glass_pane":8,"light_gray_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["light_gray_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("lime_dye","Smelt Sea Pickle",1,{"sea_pickle":1});
+  A("lime_stained_glass_pane","8 Glass Pane, 1 Lime Dye",8,{"glass_pane":8,"lime_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["lime_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("magenta_dye","1 Blue Dye, 1 Red Dye, 1 Pink Dye",3,{"blue_dye":1,"red_dye":1,"pink_dye":1});
+  A("magenta_dye","1 Blue Dye, 2 Red Dye, 1 White Dye",4,{"blue_dye":1,"red_dye":2,"white_dye":1});
+  A("magenta_stained_glass_pane","8 Glass Pane, 1 Magenta Dye",8,{"glass_pane":8,"magenta_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["magenta_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("magma_block","4 Magma Cream",1,{"magma_cream":4},"c2",[["magma_cream",1],["magma_cream",1],["magma_cream",1],["magma_cream",1]]);
+  A("melon_seeds","1 Melon Slice",1,{"melon_slice":1});
+  A("mojang_banner_pattern","1 Paper, 1 Enchanted Golden Apple",1,{"paper":1,"enchanted_golden_apple":1});
+  A("muddy_mangrove_roots","1 Mud, 1 Mangrove Roots",1,{"mud":1,"mangrove_roots":1});
+  A("name_tag","1 Iron Nugget, 1 Paper",1,{"iron_nugget":1,"paper":1},"c2",[null,["iron_nugget",1],["paper",1],null]);
+  A("nether_wart_block","9 Nether Wart",1,{"nether_wart":9});
+  A("netherite_horse_armor","Netherite Upgrade Smithing Template + Diamond Horse Armor + Netherite Ingot",1,{"netherite_upgrade_smithing_template":1,"diamond_horse_armor":1,"netherite_ingot":1});
+  A("netherite_ingot","1 Block of Netherite",9,{"netherite_block":1});
+  A("netherite_upgrade_smithing_template","7 Diamond, 1 Netherite Upgrade Smithing Template, 1 Netherrack",2,{"diamond":7,"netherite_upgrade_smithing_template":1,"netherrack":1},"c3",[["diamond",1],["netherite_upgrade_smithing_template",1],["diamond",1],["diamond",1],["netherrack",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("orange_dye","1 Open Eyeblossom",1,{"open_eyeblossom":1});
+  A("orange_dye","1 Torchflower",1,{"torchflower":1});
+  A("orange_stained_glass_pane","8 Glass Pane, 1 Orange Dye",8,{"glass_pane":8,"orange_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["orange_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("oxidized_chiseled_copper","2 Oxidized Cut Copper Slab",1,{"oxidized_cut_copper_slab":2},"c2",[["oxidized_cut_copper_slab",1],null,["oxidized_cut_copper_slab",1],null]);
+  A("oxidized_chiseled_copper","Stonecutter (Oxidized Copper)",4,{"oxidized_copper":1},"s");
+  A("oxidized_chiseled_copper","Stonecutter (Oxidized Cut Copper)",1,{"oxidized_cut_copper":1},"s");
+  A("oxidized_copper_bulb","3 Oxidized Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"oxidized_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["oxidized_copper",1],null,["oxidized_copper",1],["blaze_rod",1],["oxidized_copper",1],null,["redstone",1],null]);
+  A("oxidized_copper_grate","4 Oxidized Copper",4,{"oxidized_copper":4},"c3",[null,["oxidized_copper",1],null,["oxidized_copper",1],null,["oxidized_copper",1],null,["oxidized_copper",1],null]);
+  A("oxidized_copper_grate","Stonecutter",4,{"oxidized_copper":1},"s");
+  A("oxidized_cut_copper","4 Oxidized Copper",4,{"oxidized_copper":4},"c2",[["oxidized_copper",1],["oxidized_copper",1],["oxidized_copper",1],["oxidized_copper",1]]);
+  A("oxidized_cut_copper","Stonecutter",4,{"oxidized_copper":1},"s");
+  A("oxidized_cut_copper_slab","3 Oxidized Cut Copper",6,{"oxidized_cut_copper":3},"c3",[null,null,null,["oxidized_cut_copper",1],["oxidized_cut_copper",1],["oxidized_cut_copper",1],null,null,null]);
+  A("oxidized_cut_copper_slab","Stonecutter (Oxidized Copper)",8,{"oxidized_copper":1},"s");
+  A("oxidized_cut_copper_slab","Stonecutter (Oxidized Cut Copper)",2,{"oxidized_cut_copper":1},"s");
+  A("oxidized_cut_copper_stairs","6 Oxidized Cut Copper",4,{"oxidized_cut_copper":6},"c3",[["oxidized_cut_copper",1],null,null,["oxidized_cut_copper",1],["oxidized_cut_copper",1],null,["oxidized_cut_copper",1],["oxidized_cut_copper",1],["oxidized_cut_copper",1]]);
+  A("oxidized_cut_copper_stairs","Stonecutter (Oxidized Copper)",4,{"oxidized_copper":1},"s");
+  A("oxidized_cut_copper_stairs","Stonecutter (Oxidized Cut Copper)",1,{"oxidized_cut_copper":1},"s");
+  A("pale_moss_carpet","2 Pale Moss Block",3,{"pale_moss_block":2},"c2",[["pale_moss_block",1],["pale_moss_block",1],null,null]);
+  A("pink_dye","1 Cactus Flower",1,{"cactus_flower":1});
+  A("pink_dye","1 Pink Petals",1,{"pink_petals":1});
+  A("pink_stained_glass_pane","8 Glass Pane, 1 Pink Dye",8,{"glass_pane":8,"pink_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["pink_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("polished_calcite_slab","Stonecutter",2,{"polished_calcite":1},"s");
+  A("polished_calcite_stairs","Stonecutter",1,{"polished_calcite":1},"s");
+  A("polished_calcite_wall","Stonecutter",1,{"polished_calcite":1},"s");
+  A("potent_sulfur","9 Sulfur",1,{"sulfur":9});
+  A("prismarine_brick_slab","Stonecutter",2,{"prismarine_bricks":1},"s");
+  A("prismarine_brick_stairs","Stonecutter",1,{"prismarine_bricks":1},"s");
+  A("prismarine_slab","Stonecutter",2,{"prismarine":1},"s");
+  A("prismarine_stairs","Stonecutter",1,{"prismarine":1},"s");
+  A("prismarine_wall","Stonecutter",1,{"prismarine":1},"s");
+  A("pumpkin_seeds","1 Pumpkin",4,{"pumpkin":1});
+  A("purple_stained_glass_pane","8 Glass Pane, 1 Purple Dye",8,{"glass_pane":8,"purple_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["purple_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("quartz","Smelt Nether Quartz Ore",1,{"nether_quartz_ore":1});
+  A("rabbit_stew","1 Baked Potato, 1 Cooked Rabbit, 1 Bowl, 1 Carrot, 1 Shelf Mushroom",1,{"baked_potato":1,"cooked_rabbit":1,"bowl":1,"carrot":1,"shelf_mushroom":1});
+  A("raiser_armor_trim_smithing_template","7 Diamond, 1 Raiser Armor Trim Smithing Template, 1 Terracotta",2,{"diamond":7,"raiser_armor_trim_smithing_template":1,"terracotta":1},"c3",[["diamond",1],["raiser_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["terracotta",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("raw_copper","1 Block of Raw Copper",9,{"raw_copper_block":1});
+  A("raw_gold","1 Block of Raw Gold",9,{"raw_gold_block":1});
+  A("raw_iron","1 Block of Raw Iron",9,{"raw_iron_block":1});
+  A("red_dye","1 Red Tulip",1,{"red_tulip":1});
+  A("red_stained_glass_pane","8 Glass Pane, 1 Red Dye",8,{"glass_pane":8,"red_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["red_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("redstone","1 Block of Redstone",9,{"redstone_block":1});
+  A("redstone","Smelt Deepslate Redstone Ore",1,{"deepslate_redstone_ore":1});
+  A("redstone","Smelt Redstone Ore",1,{"redstone_ore":1});
+  A("resin_clump","1 Block of Resin",9,{"resin_block":1});
+  A("rib_armor_trim_smithing_template","7 Diamond, 1 Rib Armor Trim Smithing Template, 1 Netherrack",2,{"diamond":7,"rib_armor_trim_smithing_template":1,"netherrack":1},"c3",[["diamond",1],["rib_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["netherrack",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("saddle","3 Leather, 1 Iron Ingot",1,{"leather":3,"iron_ingot":1},"c3",[null,["leather",1],null,["leather",1],["iron_ingot",1],["leather",1],null,null,null]);
+  A("sentry_armor_trim_smithing_template","7 Diamond, 1 Sentry Armor Trim Smithing Template, 1 Cobblestone",2,{"diamond":7,"sentry_armor_trim_smithing_template":1,"cobblestone":1},"c3",[["diamond",1],["sentry_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["cobblestone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("shaper_armor_trim_smithing_template","7 Diamond, 1 Shaper Armor Trim Smithing Template, 1 Terracotta",2,{"diamond":7,"shaper_armor_trim_smithing_template":1,"terracotta":1},"c3",[["diamond",1],["shaper_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["terracotta",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("silence_armor_trim_smithing_template","7 Diamond, 1 Silence Armor Trim Smithing Template, 1 Cobbled Deepslate",2,{"diamond":7,"silence_armor_trim_smithing_template":1,"cobbled_deepslate":1},"c3",[["diamond",1],["silence_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["cobbled_deepslate",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("skull_banner_pattern","1 Paper, 1 Wither Skeleton Skull",1,{"paper":1,"wither_skeleton_skull":1});
+  A("slime_ball","1 Slime Block",9,{"slime_block":1});
+  A("snout_armor_trim_smithing_template","7 Diamond, 1 Snout Armor Trim Smithing Template, 1 Blackstone",2,{"diamond":7,"snout_armor_trim_smithing_template":1,"blackstone":1},"c3",[["diamond",1],["snout_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["blackstone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("spire_armor_trim_smithing_template","7 Diamond, 1 Spire Armor Trim Smithing Template, 1 Purpur Block",2,{"diamond":7,"spire_armor_trim_smithing_template":1,"purpur_block":1},"c3",[["diamond",1],["spire_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["purpur_block",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("sponge","Smelt Wet Sponge",1,{"wet_sponge":1});
+  A("sugar","1 Honey Bottle",3,{"honey_bottle":1});
+  A("sulfur","4 Sulfur Spike",1,{"sulfur_spike":4},"c2",[["sulfur_spike",1],["sulfur_spike",1],["sulfur_spike",1],["sulfur_spike",1]]);
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Allium",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"allium":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Azure Bluet",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"azure_bluet":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Blue Orchid",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"blue_orchid":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Closed Eyeblossom",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"closed_eyeblossom":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Cornflower",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"cornflower":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Golden Dandelion",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"golden_dandelion":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Lily of the Valley",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"lily_of_the_valley":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Open Eyeblossom",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"open_eyeblossom":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Orange Tulip",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"orange_tulip":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Oxeye Daisy",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"oxeye_daisy":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Pink Tulip",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"pink_tulip":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Poppy",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"poppy":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Red Tulip",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"red_tulip":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Torchflower",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"torchflower":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 White Tulip",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"white_tulip":1});
+  A("suspicious_stew","1 Bowl, 1 Red Mushroom, 1 Brown Mushroom, 1 Wither Rose",1,{"bowl":1,"red_mushroom":1,"brown_mushroom":1,"wither_rose":1});
+  A("tide_armor_trim_smithing_template","7 Diamond, 1 Tide Armor Trim Smithing Template, 1 Prismarine",2,{"diamond":7,"tide_armor_trim_smithing_template":1,"prismarine":1},"c3",[["diamond",1],["tide_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["prismarine",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("vex_armor_trim_smithing_template","7 Diamond, 1 Vex Armor Trim Smithing Template, 1 Cobblestone",2,{"diamond":7,"vex_armor_trim_smithing_template":1,"cobblestone":1},"c3",[["diamond",1],["vex_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["cobblestone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("ward_armor_trim_smithing_template","7 Diamond, 1 Ward Armor Trim Smithing Template, 1 Cobbled Deepslate",2,{"diamond":7,"ward_armor_trim_smithing_template":1,"cobbled_deepslate":1},"c3",[["diamond",1],["ward_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["cobbled_deepslate",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("warped_fungus_on_a_stick","1 Fishing Rod, 1 Warped Fungus",1,{"fishing_rod":1,"warped_fungus":1},"c2",[["fishing_rod",1],null,null,["warped_fungus",1]]);
+  A("waxed_chiseled_copper","Stonecutter (Waxed Copper Block)",4,{"waxed_copper_block":1},"s");
+  A("waxed_chiseled_copper","Stonecutter (Waxed Cut Copper)",1,{"waxed_cut_copper":1},"s");
+  A("waxed_copper_bulb","3 Waxed Copper Block, 1 Blaze Rod, 1 Redstone Dust",4,{"waxed_copper_block":3,"blaze_rod":1,"redstone":1},"c3",[null,["waxed_copper_block",1],null,["waxed_copper_block",1],["blaze_rod",1],["waxed_copper_block",1],null,["redstone",1],null]);
+  A("waxed_copper_grate","4 Waxed Copper Block",4,{"waxed_copper_block":4},"c3",[null,["waxed_copper_block",1],null,["waxed_copper_block",1],null,["waxed_copper_block",1],null,["waxed_copper_block",1],null]);
+  A("waxed_copper_grate","Stonecutter",4,{"waxed_copper_block":1},"s");
+  A("waxed_cut_copper","4 Waxed Copper Block",4,{"waxed_copper_block":4},"c2",[["waxed_copper_block",1],["waxed_copper_block",1],["waxed_copper_block",1],["waxed_copper_block",1]]);
+  A("waxed_cut_copper","Stonecutter",4,{"waxed_copper_block":1},"s");
+  A("waxed_cut_copper_slab","3 Waxed Cut Copper",6,{"waxed_cut_copper":3},"c3",[null,null,null,["waxed_cut_copper",1],["waxed_cut_copper",1],["waxed_cut_copper",1],null,null,null]);
+  A("waxed_cut_copper_slab","Stonecutter (Waxed Copper Block)",8,{"waxed_copper_block":1},"s");
+  A("waxed_cut_copper_slab","Stonecutter (Waxed Cut Copper)",2,{"waxed_cut_copper":1},"s");
+  A("waxed_cut_copper_stairs","6 Waxed Cut Copper",4,{"waxed_cut_copper":6},"c3",[["waxed_cut_copper",1],null,null,["waxed_cut_copper",1],["waxed_cut_copper",1],null,["waxed_cut_copper",1],["waxed_cut_copper",1],["waxed_cut_copper",1]]);
+  A("waxed_cut_copper_stairs","Stonecutter (Waxed Copper Block)",4,{"waxed_copper_block":1},"s");
+  A("waxed_cut_copper_stairs","Stonecutter (Waxed Cut Copper)",1,{"waxed_cut_copper":1},"s");
+  A("waxed_exposed_chiseled_copper","Stonecutter (Waxed Exposed Copper)",4,{"waxed_exposed_copper":1},"s");
+  A("waxed_exposed_chiseled_copper","Stonecutter (Waxed Exposed Cut Copper)",1,{"waxed_exposed_cut_copper":1},"s");
+  A("waxed_exposed_copper_bulb","3 Waxed Exposed Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"waxed_exposed_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["waxed_exposed_copper",1],null,["waxed_exposed_copper",1],["blaze_rod",1],["waxed_exposed_copper",1],null,["redstone",1],null]);
+  A("waxed_exposed_copper_grate","4 Waxed Exposed Copper",4,{"waxed_exposed_copper":4},"c3",[null,["waxed_exposed_copper",1],null,["waxed_exposed_copper",1],null,["waxed_exposed_copper",1],null,["waxed_exposed_copper",1],null]);
+  A("waxed_exposed_copper_grate","Stonecutter",4,{"waxed_exposed_copper":1},"s");
+  A("waxed_exposed_cut_copper","4 Waxed Exposed Copper",4,{"waxed_exposed_copper":4},"c2",[["waxed_exposed_copper",1],["waxed_exposed_copper",1],["waxed_exposed_copper",1],["waxed_exposed_copper",1]]);
+  A("waxed_exposed_cut_copper","Stonecutter",4,{"waxed_exposed_copper":1},"s");
+  A("waxed_exposed_cut_copper_slab","3 Waxed Exposed Cut Copper",6,{"waxed_exposed_cut_copper":3},"c3",[null,null,null,["waxed_exposed_cut_copper",1],["waxed_exposed_cut_copper",1],["waxed_exposed_cut_copper",1],null,null,null]);
+  A("waxed_exposed_cut_copper_slab","Stonecutter (Waxed Exposed Copper)",8,{"waxed_exposed_copper":1},"s");
+  A("waxed_exposed_cut_copper_slab","Stonecutter (Waxed Exposed Cut Copper)",2,{"waxed_exposed_cut_copper":1},"s");
+  A("waxed_exposed_cut_copper_stairs","6 Waxed Exposed Cut Copper",4,{"waxed_exposed_cut_copper":6},"c3",[["waxed_exposed_cut_copper",1],null,null,["waxed_exposed_cut_copper",1],["waxed_exposed_cut_copper",1],null,["waxed_exposed_cut_copper",1],["waxed_exposed_cut_copper",1],["waxed_exposed_cut_copper",1]]);
+  A("waxed_exposed_cut_copper_stairs","Stonecutter (Waxed Exposed Copper)",4,{"waxed_exposed_copper":1},"s");
+  A("waxed_exposed_cut_copper_stairs","Stonecutter (Waxed Exposed Cut Copper)",1,{"waxed_exposed_cut_copper":1},"s");
+  A("waxed_oxidized_chiseled_copper","Stonecutter (Waxed Oxidized Copper)",4,{"waxed_oxidized_copper":1},"s");
+  A("waxed_oxidized_chiseled_copper","Stonecutter (Waxed Oxidized Cut Copper)",1,{"waxed_oxidized_cut_copper":1},"s");
+  A("waxed_oxidized_copper_bulb","3 Waxed Oxidized Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"waxed_oxidized_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["waxed_oxidized_copper",1],null,["waxed_oxidized_copper",1],["blaze_rod",1],["waxed_oxidized_copper",1],null,["redstone",1],null]);
+  A("waxed_oxidized_copper_grate","4 Waxed Oxidized Copper",4,{"waxed_oxidized_copper":4},"c3",[null,["waxed_oxidized_copper",1],null,["waxed_oxidized_copper",1],null,["waxed_oxidized_copper",1],null,["waxed_oxidized_copper",1],null]);
+  A("waxed_oxidized_copper_grate","Stonecutter",4,{"waxed_oxidized_copper":1},"s");
+  A("waxed_oxidized_cut_copper","4 Waxed Oxidized Copper",4,{"waxed_oxidized_copper":4},"c2",[["waxed_oxidized_copper",1],["waxed_oxidized_copper",1],["waxed_oxidized_copper",1],["waxed_oxidized_copper",1]]);
+  A("waxed_oxidized_cut_copper","Stonecutter",4,{"waxed_oxidized_copper":1},"s");
+  A("waxed_oxidized_cut_copper_slab","3 Waxed Oxidized Cut Copper",6,{"waxed_oxidized_cut_copper":3},"c3",[null,null,null,["waxed_oxidized_cut_copper",1],["waxed_oxidized_cut_copper",1],["waxed_oxidized_cut_copper",1],null,null,null]);
+  A("waxed_oxidized_cut_copper_slab","Stonecutter (Waxed Oxidized Copper)",8,{"waxed_oxidized_copper":1},"s");
+  A("waxed_oxidized_cut_copper_slab","Stonecutter (Waxed Oxidized Cut Copper)",2,{"waxed_oxidized_cut_copper":1},"s");
+  A("waxed_oxidized_cut_copper_stairs","6 Waxed Oxidized Cut Copper",4,{"waxed_oxidized_cut_copper":6},"c3",[["waxed_oxidized_cut_copper",1],null,null,["waxed_oxidized_cut_copper",1],["waxed_oxidized_cut_copper",1],null,["waxed_oxidized_cut_copper",1],["waxed_oxidized_cut_copper",1],["waxed_oxidized_cut_copper",1]]);
+  A("waxed_oxidized_cut_copper_stairs","Stonecutter (Waxed Oxidized Copper)",4,{"waxed_oxidized_copper":1},"s");
+  A("waxed_oxidized_cut_copper_stairs","Stonecutter (Waxed Oxidized Cut Copper)",1,{"waxed_oxidized_cut_copper":1},"s");
+  A("waxed_weathered_chiseled_copper","Stonecutter (Waxed Weathered Copper)",4,{"waxed_weathered_copper":1},"s");
+  A("waxed_weathered_chiseled_copper","Stonecutter (Waxed Weathered Cut Copper)",1,{"waxed_weathered_cut_copper":1},"s");
+  A("waxed_weathered_copper_bulb","3 Waxed Weathered Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"waxed_weathered_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["waxed_weathered_copper",1],null,["waxed_weathered_copper",1],["blaze_rod",1],["waxed_weathered_copper",1],null,["redstone",1],null]);
+  A("waxed_weathered_copper_grate","4 Waxed Weathered Copper",4,{"waxed_weathered_copper":4},"c3",[null,["waxed_weathered_copper",1],null,["waxed_weathered_copper",1],null,["waxed_weathered_copper",1],null,["waxed_weathered_copper",1],null]);
+  A("waxed_weathered_copper_grate","Stonecutter",4,{"waxed_weathered_copper":1},"s");
+  A("waxed_weathered_cut_copper","4 Waxed Weathered Copper",4,{"waxed_weathered_copper":4},"c2",[["waxed_weathered_copper",1],["waxed_weathered_copper",1],["waxed_weathered_copper",1],["waxed_weathered_copper",1]]);
+  A("waxed_weathered_cut_copper","Stonecutter",4,{"waxed_weathered_copper":1},"s");
+  A("waxed_weathered_cut_copper_slab","3 Waxed Weathered Cut Copper",6,{"waxed_weathered_cut_copper":3},"c3",[null,null,null,["waxed_weathered_cut_copper",1],["waxed_weathered_cut_copper",1],["waxed_weathered_cut_copper",1],null,null,null]);
+  A("waxed_weathered_cut_copper_slab","Stonecutter (Waxed Weathered Copper)",8,{"waxed_weathered_copper":1},"s");
+  A("waxed_weathered_cut_copper_slab","Stonecutter (Waxed Weathered Cut Copper)",2,{"waxed_weathered_cut_copper":1},"s");
+  A("waxed_weathered_cut_copper_stairs","6 Waxed Weathered Cut Copper",4,{"waxed_weathered_cut_copper":6},"c3",[["waxed_weathered_cut_copper",1],null,null,["waxed_weathered_cut_copper",1],["waxed_weathered_cut_copper",1],null,["waxed_weathered_cut_copper",1],["waxed_weathered_cut_copper",1],["waxed_weathered_cut_copper",1]]);
+  A("waxed_weathered_cut_copper_stairs","Stonecutter (Waxed Weathered Copper)",4,{"waxed_weathered_copper":1},"s");
+  A("waxed_weathered_cut_copper_stairs","Stonecutter (Waxed Weathered Cut Copper)",1,{"waxed_weathered_cut_copper":1},"s");
+  A("wayfinder_armor_trim_smithing_template","7 Diamond, 1 Wayfinder Armor Trim Smithing Template, 1 Terracotta",2,{"diamond":7,"wayfinder_armor_trim_smithing_template":1,"terracotta":1},"c3",[["diamond",1],["wayfinder_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["terracotta",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("weathered_chiseled_copper","2 Weathered Cut Copper Slab",1,{"weathered_cut_copper_slab":2},"c2",[["weathered_cut_copper_slab",1],null,["weathered_cut_copper_slab",1],null]);
+  A("weathered_chiseled_copper","Stonecutter (Weathered Copper)",4,{"weathered_copper":1},"s");
+  A("weathered_chiseled_copper","Stonecutter (Weathered Cut Copper)",1,{"weathered_cut_copper":1},"s");
+  A("weathered_copper_bulb","3 Weathered Copper, 1 Blaze Rod, 1 Redstone Dust",4,{"weathered_copper":3,"blaze_rod":1,"redstone":1},"c3",[null,["weathered_copper",1],null,["weathered_copper",1],["blaze_rod",1],["weathered_copper",1],null,["redstone",1],null]);
+  A("weathered_copper_grate","4 Weathered Copper",4,{"weathered_copper":4},"c3",[null,["weathered_copper",1],null,["weathered_copper",1],null,["weathered_copper",1],null,["weathered_copper",1],null]);
+  A("weathered_copper_grate","Stonecutter",4,{"weathered_copper":1},"s");
+  A("weathered_cut_copper","4 Weathered Copper",4,{"weathered_copper":4},"c2",[["weathered_copper",1],["weathered_copper",1],["weathered_copper",1],["weathered_copper",1]]);
+  A("weathered_cut_copper","Stonecutter",4,{"weathered_copper":1},"s");
+  A("weathered_cut_copper_slab","3 Weathered Cut Copper",6,{"weathered_cut_copper":3},"c3",[null,null,null,["weathered_cut_copper",1],["weathered_cut_copper",1],["weathered_cut_copper",1],null,null,null]);
+  A("weathered_cut_copper_slab","Stonecutter (Weathered Copper)",8,{"weathered_copper":1},"s");
+  A("weathered_cut_copper_slab","Stonecutter (Weathered Cut Copper)",2,{"weathered_cut_copper":1},"s");
+  A("weathered_cut_copper_stairs","6 Weathered Cut Copper",4,{"weathered_cut_copper":6},"c3",[["weathered_cut_copper",1],null,null,["weathered_cut_copper",1],["weathered_cut_copper",1],null,["weathered_cut_copper",1],["weathered_cut_copper",1],["weathered_cut_copper",1]]);
+  A("weathered_cut_copper_stairs","Stonecutter (Weathered Copper)",4,{"weathered_copper":1},"s");
+  A("weathered_cut_copper_stairs","Stonecutter (Weathered Cut Copper)",1,{"weathered_cut_copper":1},"s");
+  A("wheat","1 Hay Bale",9,{"hay_bale":1});
+  A("white_stained_glass_pane","8 Glass Pane, 1 White Dye",8,{"glass_pane":8,"white_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["white_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  A("wild_armor_trim_smithing_template","7 Diamond, 1 Wild Armor Trim Smithing Template, 1 Mossy Cobblestone",2,{"diamond":7,"wild_armor_trim_smithing_template":1,"mossy_cobblestone":1},"c3",[["diamond",1],["wild_armor_trim_smithing_template",1],["diamond",1],["diamond",1],["mossy_cobblestone",1],["diamond",1],["diamond",1],["diamond",1],["diamond",1]]);
+  A("yellow_dye","1 Golden Dandelion",1,{"golden_dandelion":1});
+  A("yellow_dye","1 Wildflowers",1,{"wildflowers":1});
+  A("yellow_stained_glass_pane","8 Glass Pane, 1 Yellow Dye",8,{"glass_pane":8,"yellow_dye":1},"c3",[["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["yellow_dye",1],["glass_pane",1],["glass_pane",1],["glass_pane",1],["glass_pane",1]]);
+  // dyeing: any coloured bed / carpet / cushion / harness / wool slab / wool stairs + a dye (shown from the white one)
+  ["orange","magenta","light_blue","yellow","lime","pink","gray","light_gray","cyan","purple","blue","brown","green","red","black"].forEach(c=>
+    ["bed","carpet","cushion","harness","wool_slab","wool_stairs"].forEach(k=>{const b=I["white_"+k],dy=I[c+"_dye"];if(!b||!dy)return;
+      A(c+"_"+k,b.name+" + "+dy.name,1,{["white_"+k]:1,[c+"_dye"]:1})}));
+  // stonecutter first on every item that has one (as in recipe set v2; the copper family keeps its Weathers / Honeycomb default), then flag looping recipes
+  touched.forEach(id=>{const it=I[id];if(!/copper/.test(id)&&it.rec.length>1&&it.rec[0].t!=="r"&&it.rec.some(r=>r.t==="s"))it.rec=it.rec.filter(r=>r.t==="s").concat(it.rec.filter(r=>r.t!=="s"))});
+  touched.forEach(id=>I[id].rec.forEach(r=>{if(!added.has(r))return;
+    if(Object.keys(r.in).some(k=>k===id||(I[k].rec||[]).some(q=>q.t!=="r"&&q.in&&q.in[id])))r.cy=true}));
+  // 3. recipe grids: the real in-game shape of every shaped recipe (before this, recipes without a saved grid were filled in reading order)
+  // [item, recipe number, label, type, pattern rows joined by a line break, key]
+  [
+  ["acacia_boat",0,"5 Planks","c3","# #\n###",{"#":"acacia_planks"}],
+  ["acacia_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_acacia_log"}],
+  ["acacia_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_acacia_log"}],
+  ["acacia_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"acacia_planks","X":"stick"}],
+  ["activator_rail",0,"6 Iron, 2 Sticks, Redstone Torch","c3","XSX\nX#X\nXSX",{"X":"iron_ingot","S":"stick","#":"redstone_torch"}],
+  ["anvil",0,"3 Iron Blocks + 4 Ingots","c3","III\n i \niii",{"I":"iron_block","i":"iron_ingot"}],
+  ["arrow",0,"Flint, Stick, Feather","c3","X\n#\nY",{"X":"flint","#":"stick","Y":"feather"}],
+  ["bamboo_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_bamboo_block"}],
+  ["bamboo_mosaic",0,"2 Bamboo Slabs","c2","#\n#",{"#":"bamboo_slab"}],
+  ["bamboo_raft",0,"5 Planks","c3","# #\n###",{"#":"bamboo_planks"}],
+  ["bamboo_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_bamboo_block"}],
+  ["bamboo_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"bamboo_planks","X":"stick"}],
+  ["barrel",0,"6 Oak Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"oak_slab"}],
+  ["barrel",1,"6 Oak Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"spruce_slab"}],
+  ["barrel",2,"6 Oak Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"birch_slab"}],
+  ["barrel",3,"6 Oak Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"jungle_slab"}],
+  ["barrel",4,"6 Oak Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"acacia_slab"}],
+  ["barrel",5,"6 Oak Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"dark_oak_slab"}],
+  ["barrel",6,"6 Oak Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"mangrove_slab"}],
+  ["barrel",7,"6 Oak Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"cherry_slab"}],
+  ["barrel",8,"6 Oak Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"pale_oak_slab"}],
+  ["barrel",9,"6 Oak Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"bamboo_slab"}],
+  ["barrel",10,"6 Oak Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"crimson_slab"}],
+  ["barrel",11,"6 Oak Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"warped_slab"}],
+  ["barrel",12,"6 Oak Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"oak_planks","S":"poplar_slab"}],
+  ["barrel",13,"6 Spruce Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"oak_slab"}],
+  ["barrel",14,"6 Spruce Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"spruce_slab"}],
+  ["barrel",15,"6 Spruce Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"birch_slab"}],
+  ["barrel",16,"6 Spruce Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"jungle_slab"}],
+  ["barrel",17,"6 Spruce Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"acacia_slab"}],
+  ["barrel",18,"6 Spruce Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"dark_oak_slab"}],
+  ["barrel",19,"6 Spruce Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"mangrove_slab"}],
+  ["barrel",20,"6 Spruce Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"cherry_slab"}],
+  ["barrel",21,"6 Spruce Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"pale_oak_slab"}],
+  ["barrel",22,"6 Spruce Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"bamboo_slab"}],
+  ["barrel",23,"6 Spruce Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"crimson_slab"}],
+  ["barrel",24,"6 Spruce Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"warped_slab"}],
+  ["barrel",25,"6 Spruce Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"spruce_planks","S":"poplar_slab"}],
+  ["barrel",26,"6 Birch Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"oak_slab"}],
+  ["barrel",27,"6 Birch Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"spruce_slab"}],
+  ["barrel",28,"6 Birch Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"birch_slab"}],
+  ["barrel",29,"6 Birch Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"jungle_slab"}],
+  ["barrel",30,"6 Birch Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"acacia_slab"}],
+  ["barrel",31,"6 Birch Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"dark_oak_slab"}],
+  ["barrel",32,"6 Birch Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"mangrove_slab"}],
+  ["barrel",33,"6 Birch Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"cherry_slab"}],
+  ["barrel",34,"6 Birch Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"pale_oak_slab"}],
+  ["barrel",35,"6 Birch Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"bamboo_slab"}],
+  ["barrel",36,"6 Birch Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"crimson_slab"}],
+  ["barrel",37,"6 Birch Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"warped_slab"}],
+  ["barrel",38,"6 Birch Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"birch_planks","S":"poplar_slab"}],
+  ["barrel",39,"6 Jungle Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"oak_slab"}],
+  ["barrel",40,"6 Jungle Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"spruce_slab"}],
+  ["barrel",41,"6 Jungle Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"birch_slab"}],
+  ["barrel",42,"6 Jungle Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"jungle_slab"}],
+  ["barrel",43,"6 Jungle Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"acacia_slab"}],
+  ["barrel",44,"6 Jungle Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"dark_oak_slab"}],
+  ["barrel",45,"6 Jungle Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"mangrove_slab"}],
+  ["barrel",46,"6 Jungle Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"cherry_slab"}],
+  ["barrel",47,"6 Jungle Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"pale_oak_slab"}],
+  ["barrel",48,"6 Jungle Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"bamboo_slab"}],
+  ["barrel",49,"6 Jungle Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"crimson_slab"}],
+  ["barrel",50,"6 Jungle Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"warped_slab"}],
+  ["barrel",51,"6 Jungle Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"jungle_planks","S":"poplar_slab"}],
+  ["barrel",52,"6 Acacia Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"oak_slab"}],
+  ["barrel",53,"6 Acacia Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"spruce_slab"}],
+  ["barrel",54,"6 Acacia Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"birch_slab"}],
+  ["barrel",55,"6 Acacia Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"jungle_slab"}],
+  ["barrel",56,"6 Acacia Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"acacia_slab"}],
+  ["barrel",57,"6 Acacia Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"dark_oak_slab"}],
+  ["barrel",58,"6 Acacia Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"mangrove_slab"}],
+  ["barrel",59,"6 Acacia Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"cherry_slab"}],
+  ["barrel",60,"6 Acacia Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"pale_oak_slab"}],
+  ["barrel",61,"6 Acacia Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"bamboo_slab"}],
+  ["barrel",62,"6 Acacia Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"crimson_slab"}],
+  ["barrel",63,"6 Acacia Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"warped_slab"}],
+  ["barrel",64,"6 Acacia Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"acacia_planks","S":"poplar_slab"}],
+  ["barrel",65,"6 Dark Oak Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"oak_slab"}],
+  ["barrel",66,"6 Dark Oak Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"spruce_slab"}],
+  ["barrel",67,"6 Dark Oak Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"birch_slab"}],
+  ["barrel",68,"6 Dark Oak Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"jungle_slab"}],
+  ["barrel",69,"6 Dark Oak Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"acacia_slab"}],
+  ["barrel",70,"6 Dark Oak Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"dark_oak_slab"}],
+  ["barrel",71,"6 Dark Oak Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"mangrove_slab"}],
+  ["barrel",72,"6 Dark Oak Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"cherry_slab"}],
+  ["barrel",73,"6 Dark Oak Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"pale_oak_slab"}],
+  ["barrel",74,"6 Dark Oak Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"bamboo_slab"}],
+  ["barrel",75,"6 Dark Oak Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"crimson_slab"}],
+  ["barrel",76,"6 Dark Oak Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"warped_slab"}],
+  ["barrel",77,"6 Dark Oak Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"dark_oak_planks","S":"poplar_slab"}],
+  ["barrel",78,"6 Mangrove Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"oak_slab"}],
+  ["barrel",79,"6 Mangrove Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"spruce_slab"}],
+  ["barrel",80,"6 Mangrove Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"birch_slab"}],
+  ["barrel",81,"6 Mangrove Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"jungle_slab"}],
+  ["barrel",82,"6 Mangrove Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"acacia_slab"}],
+  ["barrel",83,"6 Mangrove Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"dark_oak_slab"}],
+  ["barrel",84,"6 Mangrove Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"mangrove_slab"}],
+  ["barrel",85,"6 Mangrove Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"cherry_slab"}],
+  ["barrel",86,"6 Mangrove Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"pale_oak_slab"}],
+  ["barrel",87,"6 Mangrove Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"bamboo_slab"}],
+  ["barrel",88,"6 Mangrove Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"crimson_slab"}],
+  ["barrel",89,"6 Mangrove Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"warped_slab"}],
+  ["barrel",90,"6 Mangrove Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"mangrove_planks","S":"poplar_slab"}],
+  ["barrel",91,"6 Cherry Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"oak_slab"}],
+  ["barrel",92,"6 Cherry Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"spruce_slab"}],
+  ["barrel",93,"6 Cherry Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"birch_slab"}],
+  ["barrel",94,"6 Cherry Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"jungle_slab"}],
+  ["barrel",95,"6 Cherry Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"acacia_slab"}],
+  ["barrel",96,"6 Cherry Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"dark_oak_slab"}],
+  ["barrel",97,"6 Cherry Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"mangrove_slab"}],
+  ["barrel",98,"6 Cherry Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"cherry_slab"}],
+  ["barrel",99,"6 Cherry Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"pale_oak_slab"}],
+  ["barrel",100,"6 Cherry Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"bamboo_slab"}],
+  ["barrel",101,"6 Cherry Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"crimson_slab"}],
+  ["barrel",102,"6 Cherry Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"warped_slab"}],
+  ["barrel",103,"6 Cherry Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"cherry_planks","S":"poplar_slab"}],
+  ["barrel",104,"6 Pale Oak Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"oak_slab"}],
+  ["barrel",105,"6 Pale Oak Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"spruce_slab"}],
+  ["barrel",106,"6 Pale Oak Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"birch_slab"}],
+  ["barrel",107,"6 Pale Oak Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"jungle_slab"}],
+  ["barrel",108,"6 Pale Oak Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"acacia_slab"}],
+  ["barrel",109,"6 Pale Oak Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"dark_oak_slab"}],
+  ["barrel",110,"6 Pale Oak Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"mangrove_slab"}],
+  ["barrel",111,"6 Pale Oak Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"cherry_slab"}],
+  ["barrel",112,"6 Pale Oak Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"pale_oak_slab"}],
+  ["barrel",113,"6 Pale Oak Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"bamboo_slab"}],
+  ["barrel",114,"6 Pale Oak Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"crimson_slab"}],
+  ["barrel",115,"6 Pale Oak Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"warped_slab"}],
+  ["barrel",116,"6 Pale Oak Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"pale_oak_planks","S":"poplar_slab"}],
+  ["barrel",117,"6 Bamboo Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"oak_slab"}],
+  ["barrel",118,"6 Bamboo Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"spruce_slab"}],
+  ["barrel",119,"6 Bamboo Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"birch_slab"}],
+  ["barrel",120,"6 Bamboo Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"jungle_slab"}],
+  ["barrel",121,"6 Bamboo Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"acacia_slab"}],
+  ["barrel",122,"6 Bamboo Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"dark_oak_slab"}],
+  ["barrel",123,"6 Bamboo Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"mangrove_slab"}],
+  ["barrel",124,"6 Bamboo Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"cherry_slab"}],
+  ["barrel",125,"6 Bamboo Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"pale_oak_slab"}],
+  ["barrel",126,"6 Bamboo Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"bamboo_slab"}],
+  ["barrel",127,"6 Bamboo Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"crimson_slab"}],
+  ["barrel",128,"6 Bamboo Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"warped_slab"}],
+  ["barrel",129,"6 Bamboo Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"bamboo_planks","S":"poplar_slab"}],
+  ["barrel",130,"6 Crimson Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"oak_slab"}],
+  ["barrel",131,"6 Crimson Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"spruce_slab"}],
+  ["barrel",132,"6 Crimson Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"birch_slab"}],
+  ["barrel",133,"6 Crimson Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"jungle_slab"}],
+  ["barrel",134,"6 Crimson Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"acacia_slab"}],
+  ["barrel",135,"6 Crimson Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"dark_oak_slab"}],
+  ["barrel",136,"6 Crimson Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"mangrove_slab"}],
+  ["barrel",137,"6 Crimson Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"cherry_slab"}],
+  ["barrel",138,"6 Crimson Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"pale_oak_slab"}],
+  ["barrel",139,"6 Crimson Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"bamboo_slab"}],
+  ["barrel",140,"6 Crimson Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"crimson_slab"}],
+  ["barrel",141,"6 Crimson Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"warped_slab"}],
+  ["barrel",142,"6 Crimson Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"crimson_planks","S":"poplar_slab"}],
+  ["barrel",143,"6 Warped Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"oak_slab"}],
+  ["barrel",144,"6 Warped Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"spruce_slab"}],
+  ["barrel",145,"6 Warped Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"birch_slab"}],
+  ["barrel",146,"6 Warped Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"jungle_slab"}],
+  ["barrel",147,"6 Warped Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"acacia_slab"}],
+  ["barrel",148,"6 Warped Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"dark_oak_slab"}],
+  ["barrel",149,"6 Warped Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"mangrove_slab"}],
+  ["barrel",150,"6 Warped Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"cherry_slab"}],
+  ["barrel",151,"6 Warped Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"pale_oak_slab"}],
+  ["barrel",152,"6 Warped Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"bamboo_slab"}],
+  ["barrel",153,"6 Warped Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"crimson_slab"}],
+  ["barrel",154,"6 Warped Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"warped_slab"}],
+  ["barrel",155,"6 Warped Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"warped_planks","S":"poplar_slab"}],
+  ["barrel",156,"6 Poplar Planks + 2 Oak Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"oak_slab"}],
+  ["barrel",157,"6 Poplar Planks + 2 Spruce Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"spruce_slab"}],
+  ["barrel",158,"6 Poplar Planks + 2 Birch Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"birch_slab"}],
+  ["barrel",159,"6 Poplar Planks + 2 Jungle Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"jungle_slab"}],
+  ["barrel",160,"6 Poplar Planks + 2 Acacia Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"acacia_slab"}],
+  ["barrel",161,"6 Poplar Planks + 2 Dark Oak Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"dark_oak_slab"}],
+  ["barrel",162,"6 Poplar Planks + 2 Mangrove Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"mangrove_slab"}],
+  ["barrel",163,"6 Poplar Planks + 2 Cherry Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"cherry_slab"}],
+  ["barrel",164,"6 Poplar Planks + 2 Pale Oak Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"pale_oak_slab"}],
+  ["barrel",165,"6 Poplar Planks + 2 Bamboo Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"bamboo_slab"}],
+  ["barrel",166,"6 Poplar Planks + 2 Crimson Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"crimson_slab"}],
+  ["barrel",167,"6 Poplar Planks + 2 Warped Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"warped_slab"}],
+  ["barrel",168,"6 Poplar Planks + 2 Poplar Slabs","c3","PSP\nP P\nPSP",{"P":"poplar_planks","S":"poplar_slab"}],
+  ["beacon",0,"5 Glass, 3 Obsidian, Nether Star","c3","GGG\nGSG\nOOO",{"G":"glass","S":"nether_star","O":"obsidian"}],
+  ["beehive",0,"6 Oak Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"oak_planks","H":"honeycomb"}],
+  ["beehive",1,"6 Spruce Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"spruce_planks","H":"honeycomb"}],
+  ["beehive",2,"6 Birch Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"birch_planks","H":"honeycomb"}],
+  ["beehive",3,"6 Jungle Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"jungle_planks","H":"honeycomb"}],
+  ["beehive",4,"6 Acacia Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"acacia_planks","H":"honeycomb"}],
+  ["beehive",5,"6 Dark Oak Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"dark_oak_planks","H":"honeycomb"}],
+  ["beehive",6,"6 Mangrove Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"mangrove_planks","H":"honeycomb"}],
+  ["beehive",7,"6 Cherry Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"cherry_planks","H":"honeycomb"}],
+  ["beehive",8,"6 Pale Oak Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"pale_oak_planks","H":"honeycomb"}],
+  ["beehive",9,"6 Bamboo Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"bamboo_planks","H":"honeycomb"}],
+  ["beehive",10,"6 Crimson Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"crimson_planks","H":"honeycomb"}],
+  ["beehive",11,"6 Warped Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"warped_planks","H":"honeycomb"}],
+  ["beehive",12,"6 Poplar Planks + 3 Honeycomb","c3","PPP\nHHH\nPPP",{"P":"poplar_planks","H":"honeycomb"}],
+  ["birch_boat",0,"5 Planks","c3","# #\n###",{"#":"birch_planks"}],
+  ["birch_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_birch_log"}],
+  ["birch_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_birch_log"}],
+  ["birch_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"birch_planks","X":"stick"}],
+  ["black_banner",0,"6 Black Wool + Stick","c3","###\n###\n | ",{"#":"black_wool","|":"stick"}],
+  ["black_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"black_wool"}],
+  ["black_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"black_dye"}],
+  ["black_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"black_dye"}],
+  ["blast_furnace",0,"5 Iron, Furnace, 3 Smooth Stone","c3","III\nIXI\n###",{"I":"iron_ingot","X":"furnace","#":"smooth_stone"}],
+  ["blue_banner",0,"6 Blue Wool + Stick","c3","###\n###\n | ",{"#":"blue_wool","|":"stick"}],
+  ["blue_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"blue_wool"}],
+  ["blue_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"blue_dye"}],
+  ["blue_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"blue_dye"}],
+  ["bookshelf",0,"6 Oak Planks + 3 Books","c3","###\nXXX\n###",{"#":"oak_planks","X":"book"}],
+  ["bookshelf",1,"6 Spruce Planks + 3 Books","c3","###\nXXX\n###",{"#":"spruce_planks","X":"book"}],
+  ["bookshelf",2,"6 Birch Planks + 3 Books","c3","###\nXXX\n###",{"#":"birch_planks","X":"book"}],
+  ["bookshelf",3,"6 Jungle Planks + 3 Books","c3","###\nXXX\n###",{"#":"jungle_planks","X":"book"}],
+  ["bookshelf",4,"6 Acacia Planks + 3 Books","c3","###\nXXX\n###",{"#":"acacia_planks","X":"book"}],
+  ["bookshelf",5,"6 Dark Oak Planks + 3 Books","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"book"}],
+  ["bookshelf",6,"6 Mangrove Planks + 3 Books","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"book"}],
+  ["bookshelf",7,"6 Cherry Planks + 3 Books","c3","###\nXXX\n###",{"#":"cherry_planks","X":"book"}],
+  ["bookshelf",8,"6 Pale Oak Planks + 3 Books","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"book"}],
+  ["bookshelf",9,"6 Bamboo Planks + 3 Books","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"book"}],
+  ["bookshelf",10,"6 Crimson Planks + 3 Books","c3","###\nXXX\n###",{"#":"crimson_planks","X":"book"}],
+  ["bookshelf",11,"6 Warped Planks + 3 Books","c3","###\nXXX\n###",{"#":"warped_planks","X":"book"}],
+  ["bookshelf",12,"6 Poplar Planks + 3 Books","c3","###\nXXX\n###",{"#":"poplar_planks","X":"book"}],
+  ["bow",0,"3 Sticks, 3 String","c3"," #X\n# X\n #X",{"#":"stick","X":"string"}],
+  ["bowl",0,"3 Oak Planks","c3","# #\n # ",{"#":"oak_planks"}],
+  ["bowl",1,"3 Spruce Planks","c3","# #\n # ",{"#":"spruce_planks"}],
+  ["bowl",2,"3 Birch Planks","c3","# #\n # ",{"#":"birch_planks"}],
+  ["bowl",3,"3 Jungle Planks","c3","# #\n # ",{"#":"jungle_planks"}],
+  ["bowl",4,"3 Acacia Planks","c3","# #\n # ",{"#":"acacia_planks"}],
+  ["bowl",5,"3 Dark Oak Planks","c3","# #\n # ",{"#":"dark_oak_planks"}],
+  ["bowl",6,"3 Mangrove Planks","c3","# #\n # ",{"#":"mangrove_planks"}],
+  ["bowl",7,"3 Cherry Planks","c3","# #\n # ",{"#":"cherry_planks"}],
+  ["bowl",8,"3 Pale Oak Planks","c3","# #\n # ",{"#":"pale_oak_planks"}],
+  ["bowl",9,"3 Bamboo Planks","c3","# #\n # ",{"#":"bamboo_planks"}],
+  ["bowl",10,"3 Crimson Planks","c3","# #\n # ",{"#":"crimson_planks"}],
+  ["bowl",11,"3 Warped Planks","c3","# #\n # ",{"#":"warped_planks"}],
+  ["bowl",12,"3 Poplar Planks","c3","# #\n # ",{"#":"poplar_planks"}],
+  ["brewing_stand",0,"Blaze Rod + 3 Cobblestone","c3"," B \n###",{"B":"blaze_rod","#":"cobblestone"}],
+  ["brown_banner",0,"6 Brown Wool + Stick","c3","###\n###\n | ",{"#":"brown_wool","|":"stick"}],
+  ["brown_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"brown_wool"}],
+  ["brown_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"brown_dye"}],
+  ["brown_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"brown_dye"}],
+  ["brush",0,"Feather, Copper, Stick","c3","X\n#\nI",{"X":"feather","#":"copper_ingot","I":"stick"}],
+  ["bucket",0,"3 Iron","c3","# #\n # ",{"#":"iron_ingot"}],
+  ["bundle",0,"String + Leather","c2","-\n#",{"-":"string","#":"leather"}],
+  ["cake",0,"3 Milk, 2 Sugar, Egg, 3 Wheat","c3","AAA\nBEB\nCCC",{"A":"milk_bucket","B":"sugar","E":"egg","C":"wheat"}],
+  ["calibrated_sculk_sensor",0,"Sculk Sensor + 3 Amethyst Shards","c3"," # \n#X#",{"#":"amethyst_shard","X":"sculk_sensor"}],
+  ["campfire",0,"3 Sticks, Coal, 3 Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"oak_log"}],
+  ["campfire",1,"3 Sticks, Coal, 3 Spruce Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"spruce_log"}],
+  ["campfire",2,"3 Sticks, Coal, 3 Birch Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"birch_log"}],
+  ["campfire",3,"3 Sticks, Coal, 3 Jungle Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"jungle_log"}],
+  ["campfire",4,"3 Sticks, Coal, 3 Acacia Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"acacia_log"}],
+  ["campfire",5,"3 Sticks, Coal, 3 Dark Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"dark_oak_log"}],
+  ["campfire",6,"3 Sticks, Coal, 3 Mangrove Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"mangrove_log"}],
+  ["campfire",7,"3 Sticks, Coal, 3 Cherry Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"cherry_log"}],
+  ["campfire",8,"3 Sticks, Coal, 3 Pale Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"pale_oak_log"}],
+  ["campfire",9,"3 Sticks, Coal, 3 Poplar Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"poplar_log"}],
+  ["campfire",10,"3 Sticks, Coal, 3 Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"oak_wood"}],
+  ["campfire",11,"3 Sticks, Coal, 3 Spruce Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"spruce_wood"}],
+  ["campfire",12,"3 Sticks, Coal, 3 Birch Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"birch_wood"}],
+  ["campfire",13,"3 Sticks, Coal, 3 Jungle Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"jungle_wood"}],
+  ["campfire",14,"3 Sticks, Coal, 3 Acacia Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"acacia_wood"}],
+  ["campfire",15,"3 Sticks, Coal, 3 Dark Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"dark_oak_wood"}],
+  ["campfire",16,"3 Sticks, Coal, 3 Mangrove Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"mangrove_wood"}],
+  ["campfire",17,"3 Sticks, Coal, 3 Cherry Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"cherry_wood"}],
+  ["campfire",18,"3 Sticks, Coal, 3 Pale Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"pale_oak_wood"}],
+  ["campfire",19,"3 Sticks, Coal, 3 Poplar Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"poplar_wood"}],
+  ["campfire",20,"3 Sticks, Coal, 3 Stripped Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_oak_log"}],
+  ["campfire",21,"3 Sticks, Coal, 3 Stripped Spruce Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_spruce_log"}],
+  ["campfire",22,"3 Sticks, Coal, 3 Stripped Birch Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_birch_log"}],
+  ["campfire",23,"3 Sticks, Coal, 3 Stripped Jungle Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_jungle_log"}],
+  ["campfire",24,"3 Sticks, Coal, 3 Stripped Acacia Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_acacia_log"}],
+  ["campfire",25,"3 Sticks, Coal, 3 Stripped Dark Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_dark_oak_log"}],
+  ["campfire",26,"3 Sticks, Coal, 3 Stripped Mangrove Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_mangrove_log"}],
+  ["campfire",27,"3 Sticks, Coal, 3 Stripped Cherry Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_cherry_log"}],
+  ["campfire",28,"3 Sticks, Coal, 3 Stripped Pale Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_pale_oak_log"}],
+  ["campfire",29,"3 Sticks, Coal, 3 Stripped Poplar Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_poplar_log"}],
+  ["campfire",30,"3 Sticks, Coal, 3 Stripped Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_oak_wood"}],
+  ["campfire",31,"3 Sticks, Coal, 3 Stripped Spruce Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_spruce_wood"}],
+  ["campfire",32,"3 Sticks, Coal, 3 Stripped Birch Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_birch_wood"}],
+  ["campfire",33,"3 Sticks, Coal, 3 Stripped Jungle Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_jungle_wood"}],
+  ["campfire",34,"3 Sticks, Coal, 3 Stripped Acacia Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_acacia_wood"}],
+  ["campfire",35,"3 Sticks, Coal, 3 Stripped Dark Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_dark_oak_wood"}],
+  ["campfire",36,"3 Sticks, Coal, 3 Stripped Mangrove Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_mangrove_wood"}],
+  ["campfire",37,"3 Sticks, Coal, 3 Stripped Cherry Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_cherry_wood"}],
+  ["campfire",38,"3 Sticks, Coal, 3 Stripped Pale Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_pale_oak_wood"}],
+  ["campfire",39,"3 Sticks, Coal, 3 Stripped Poplar Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"coal","L":"stripped_poplar_wood"}],
+  ["campfire",40,"3 Sticks, Charcoal, 3 Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"oak_log"}],
+  ["campfire",41,"3 Sticks, Charcoal, 3 Spruce Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"spruce_log"}],
+  ["campfire",42,"3 Sticks, Charcoal, 3 Birch Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"birch_log"}],
+  ["campfire",43,"3 Sticks, Charcoal, 3 Jungle Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"jungle_log"}],
+  ["campfire",44,"3 Sticks, Charcoal, 3 Acacia Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"acacia_log"}],
+  ["campfire",45,"3 Sticks, Charcoal, 3 Dark Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"dark_oak_log"}],
+  ["campfire",46,"3 Sticks, Charcoal, 3 Mangrove Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"mangrove_log"}],
+  ["campfire",47,"3 Sticks, Charcoal, 3 Cherry Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"cherry_log"}],
+  ["campfire",48,"3 Sticks, Charcoal, 3 Pale Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"pale_oak_log"}],
+  ["campfire",49,"3 Sticks, Charcoal, 3 Poplar Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"poplar_log"}],
+  ["campfire",50,"3 Sticks, Charcoal, 3 Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"oak_wood"}],
+  ["campfire",51,"3 Sticks, Charcoal, 3 Spruce Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"spruce_wood"}],
+  ["campfire",52,"3 Sticks, Charcoal, 3 Birch Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"birch_wood"}],
+  ["campfire",53,"3 Sticks, Charcoal, 3 Jungle Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"jungle_wood"}],
+  ["campfire",54,"3 Sticks, Charcoal, 3 Acacia Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"acacia_wood"}],
+  ["campfire",55,"3 Sticks, Charcoal, 3 Dark Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"dark_oak_wood"}],
+  ["campfire",56,"3 Sticks, Charcoal, 3 Mangrove Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"mangrove_wood"}],
+  ["campfire",57,"3 Sticks, Charcoal, 3 Cherry Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"cherry_wood"}],
+  ["campfire",58,"3 Sticks, Charcoal, 3 Pale Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"pale_oak_wood"}],
+  ["campfire",59,"3 Sticks, Charcoal, 3 Poplar Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"poplar_wood"}],
+  ["campfire",60,"3 Sticks, Charcoal, 3 Stripped Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_oak_log"}],
+  ["campfire",61,"3 Sticks, Charcoal, 3 Stripped Spruce Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_spruce_log"}],
+  ["campfire",62,"3 Sticks, Charcoal, 3 Stripped Birch Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_birch_log"}],
+  ["campfire",63,"3 Sticks, Charcoal, 3 Stripped Jungle Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_jungle_log"}],
+  ["campfire",64,"3 Sticks, Charcoal, 3 Stripped Acacia Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_acacia_log"}],
+  ["campfire",65,"3 Sticks, Charcoal, 3 Stripped Dark Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_dark_oak_log"}],
+  ["campfire",66,"3 Sticks, Charcoal, 3 Stripped Mangrove Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_mangrove_log"}],
+  ["campfire",67,"3 Sticks, Charcoal, 3 Stripped Cherry Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_cherry_log"}],
+  ["campfire",68,"3 Sticks, Charcoal, 3 Stripped Pale Oak Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_pale_oak_log"}],
+  ["campfire",69,"3 Sticks, Charcoal, 3 Stripped Poplar Logs","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_poplar_log"}],
+  ["campfire",70,"3 Sticks, Charcoal, 3 Stripped Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_oak_wood"}],
+  ["campfire",71,"3 Sticks, Charcoal, 3 Stripped Spruce Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_spruce_wood"}],
+  ["campfire",72,"3 Sticks, Charcoal, 3 Stripped Birch Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_birch_wood"}],
+  ["campfire",73,"3 Sticks, Charcoal, 3 Stripped Jungle Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_jungle_wood"}],
+  ["campfire",74,"3 Sticks, Charcoal, 3 Stripped Acacia Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_acacia_wood"}],
+  ["campfire",75,"3 Sticks, Charcoal, 3 Stripped Dark Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_dark_oak_wood"}],
+  ["campfire",76,"3 Sticks, Charcoal, 3 Stripped Mangrove Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_mangrove_wood"}],
+  ["campfire",77,"3 Sticks, Charcoal, 3 Stripped Cherry Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_cherry_wood"}],
+  ["campfire",78,"3 Sticks, Charcoal, 3 Stripped Pale Oak Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_pale_oak_wood"}],
+  ["campfire",79,"3 Sticks, Charcoal, 3 Stripped Poplar Wood","c3"," S \nSCS\nLLL",{"S":"stick","C":"charcoal","L":"stripped_poplar_wood"}],
+  ["candle",0,"String + Honeycomb","c2","S\nH",{"S":"string","H":"honeycomb"}],
+  ["carrot_on_a_stick",0,"Fishing Rod + Carrot","c2","# \n X",{"#":"fishing_rod","X":"carrot"}],
+  ["cartography_table",0,"2 Paper + 4 Oak Planks","c3","@@\n##\n##",{"@":"paper","#":"oak_planks"}],
+  ["cartography_table",1,"2 Paper + 4 Spruce Planks","c3","@@\n##\n##",{"@":"paper","#":"spruce_planks"}],
+  ["cartography_table",2,"2 Paper + 4 Birch Planks","c3","@@\n##\n##",{"@":"paper","#":"birch_planks"}],
+  ["cartography_table",3,"2 Paper + 4 Jungle Planks","c3","@@\n##\n##",{"@":"paper","#":"jungle_planks"}],
+  ["cartography_table",4,"2 Paper + 4 Acacia Planks","c3","@@\n##\n##",{"@":"paper","#":"acacia_planks"}],
+  ["cartography_table",5,"2 Paper + 4 Dark Oak Planks","c3","@@\n##\n##",{"@":"paper","#":"dark_oak_planks"}],
+  ["cartography_table",6,"2 Paper + 4 Mangrove Planks","c3","@@\n##\n##",{"@":"paper","#":"mangrove_planks"}],
+  ["cartography_table",7,"2 Paper + 4 Cherry Planks","c3","@@\n##\n##",{"@":"paper","#":"cherry_planks"}],
+  ["cartography_table",8,"2 Paper + 4 Pale Oak Planks","c3","@@\n##\n##",{"@":"paper","#":"pale_oak_planks"}],
+  ["cartography_table",9,"2 Paper + 4 Bamboo Planks","c3","@@\n##\n##",{"@":"paper","#":"bamboo_planks"}],
+  ["cartography_table",10,"2 Paper + 4 Crimson Planks","c3","@@\n##\n##",{"@":"paper","#":"crimson_planks"}],
+  ["cartography_table",11,"2 Paper + 4 Warped Planks","c3","@@\n##\n##",{"@":"paper","#":"warped_planks"}],
+  ["cartography_table",12,"2 Paper + 4 Poplar Planks","c3","@@\n##\n##",{"@":"paper","#":"poplar_planks"}],
+  ["cauldron",0,"7 Iron Ingots","c3","# #\n# #\n###",{"#":"iron_ingot"}],
+  ["cherry_boat",0,"5 Planks","c3","# #\n###",{"#":"cherry_planks"}],
+  ["cherry_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_cherry_log"}],
+  ["cherry_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_cherry_log"}],
+  ["cherry_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"cherry_planks","X":"stick"}],
+  ["chest",0,"8 Oak Planks","c3","###\n# #\n###",{"#":"oak_planks"}],
+  ["chest",1,"8 Spruce Planks","c3","###\n# #\n###",{"#":"spruce_planks"}],
+  ["chest",2,"8 Birch Planks","c3","###\n# #\n###",{"#":"birch_planks"}],
+  ["chest",3,"8 Jungle Planks","c3","###\n# #\n###",{"#":"jungle_planks"}],
+  ["chest",4,"8 Acacia Planks","c3","###\n# #\n###",{"#":"acacia_planks"}],
+  ["chest",5,"8 Dark Oak Planks","c3","###\n# #\n###",{"#":"dark_oak_planks"}],
+  ["chest",6,"8 Mangrove Planks","c3","###\n# #\n###",{"#":"mangrove_planks"}],
+  ["chest",7,"8 Cherry Planks","c3","###\n# #\n###",{"#":"cherry_planks"}],
+  ["chest",8,"8 Pale Oak Planks","c3","###\n# #\n###",{"#":"pale_oak_planks"}],
+  ["chest",9,"8 Bamboo Planks","c3","###\n# #\n###",{"#":"bamboo_planks"}],
+  ["chest",10,"8 Crimson Planks","c3","###\n# #\n###",{"#":"crimson_planks"}],
+  ["chest",11,"8 Warped Planks","c3","###\n# #\n###",{"#":"warped_planks"}],
+  ["chest",12,"8 Poplar Planks","c3","###\n# #\n###",{"#":"poplar_planks"}],
+  ["chiseled_bookshelf",0,"6 Oak Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",1,"6 Oak Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",2,"6 Oak Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",3,"6 Oak Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",4,"6 Oak Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",5,"6 Oak Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",6,"6 Oak Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",7,"6 Oak Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",8,"6 Oak Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",9,"6 Oak Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",10,"6 Oak Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",11,"6 Oak Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",12,"6 Oak Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"oak_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",13,"6 Spruce Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",14,"6 Spruce Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",15,"6 Spruce Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",16,"6 Spruce Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",17,"6 Spruce Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",18,"6 Spruce Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",19,"6 Spruce Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",20,"6 Spruce Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",21,"6 Spruce Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",22,"6 Spruce Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",23,"6 Spruce Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",24,"6 Spruce Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",25,"6 Spruce Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"spruce_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",26,"6 Birch Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",27,"6 Birch Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",28,"6 Birch Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",29,"6 Birch Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",30,"6 Birch Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",31,"6 Birch Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",32,"6 Birch Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",33,"6 Birch Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",34,"6 Birch Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",35,"6 Birch Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",36,"6 Birch Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",37,"6 Birch Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",38,"6 Birch Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"birch_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",39,"6 Jungle Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",40,"6 Jungle Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",41,"6 Jungle Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",42,"6 Jungle Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",43,"6 Jungle Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",44,"6 Jungle Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",45,"6 Jungle Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",46,"6 Jungle Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",47,"6 Jungle Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",48,"6 Jungle Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",49,"6 Jungle Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",50,"6 Jungle Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",51,"6 Jungle Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"jungle_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",52,"6 Acacia Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",53,"6 Acacia Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",54,"6 Acacia Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",55,"6 Acacia Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",56,"6 Acacia Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",57,"6 Acacia Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",58,"6 Acacia Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",59,"6 Acacia Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",60,"6 Acacia Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",61,"6 Acacia Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",62,"6 Acacia Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",63,"6 Acacia Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",64,"6 Acacia Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"acacia_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",65,"6 Dark Oak Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",66,"6 Dark Oak Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",67,"6 Dark Oak Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",68,"6 Dark Oak Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",69,"6 Dark Oak Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",70,"6 Dark Oak Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",71,"6 Dark Oak Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",72,"6 Dark Oak Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",73,"6 Dark Oak Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",74,"6 Dark Oak Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",75,"6 Dark Oak Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",76,"6 Dark Oak Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",77,"6 Dark Oak Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"dark_oak_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",78,"6 Mangrove Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",79,"6 Mangrove Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",80,"6 Mangrove Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",81,"6 Mangrove Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",82,"6 Mangrove Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",83,"6 Mangrove Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",84,"6 Mangrove Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",85,"6 Mangrove Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",86,"6 Mangrove Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",87,"6 Mangrove Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",88,"6 Mangrove Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",89,"6 Mangrove Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",90,"6 Mangrove Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"mangrove_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",91,"6 Cherry Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",92,"6 Cherry Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",93,"6 Cherry Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",94,"6 Cherry Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",95,"6 Cherry Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",96,"6 Cherry Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",97,"6 Cherry Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",98,"6 Cherry Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",99,"6 Cherry Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",100,"6 Cherry Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",101,"6 Cherry Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",102,"6 Cherry Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",103,"6 Cherry Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"cherry_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",104,"6 Pale Oak Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",105,"6 Pale Oak Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",106,"6 Pale Oak Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",107,"6 Pale Oak Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",108,"6 Pale Oak Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",109,"6 Pale Oak Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",110,"6 Pale Oak Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",111,"6 Pale Oak Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",112,"6 Pale Oak Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",113,"6 Pale Oak Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",114,"6 Pale Oak Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",115,"6 Pale Oak Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",116,"6 Pale Oak Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"pale_oak_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",117,"6 Bamboo Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",118,"6 Bamboo Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",119,"6 Bamboo Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",120,"6 Bamboo Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",121,"6 Bamboo Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",122,"6 Bamboo Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",123,"6 Bamboo Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",124,"6 Bamboo Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",125,"6 Bamboo Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",126,"6 Bamboo Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",127,"6 Bamboo Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",128,"6 Bamboo Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",129,"6 Bamboo Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"bamboo_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",130,"6 Crimson Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",131,"6 Crimson Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",132,"6 Crimson Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",133,"6 Crimson Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",134,"6 Crimson Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",135,"6 Crimson Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",136,"6 Crimson Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",137,"6 Crimson Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",138,"6 Crimson Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",139,"6 Crimson Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",140,"6 Crimson Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",141,"6 Crimson Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",142,"6 Crimson Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"crimson_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",143,"6 Warped Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",144,"6 Warped Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",145,"6 Warped Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",146,"6 Warped Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",147,"6 Warped Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",148,"6 Warped Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",149,"6 Warped Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",150,"6 Warped Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",151,"6 Warped Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",152,"6 Warped Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",153,"6 Warped Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",154,"6 Warped Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",155,"6 Warped Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"warped_planks","X":"poplar_slab"}],
+  ["chiseled_bookshelf",156,"6 Poplar Planks + 3 Oak Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"oak_slab"}],
+  ["chiseled_bookshelf",157,"6 Poplar Planks + 3 Spruce Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"spruce_slab"}],
+  ["chiseled_bookshelf",158,"6 Poplar Planks + 3 Birch Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"birch_slab"}],
+  ["chiseled_bookshelf",159,"6 Poplar Planks + 3 Jungle Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"jungle_slab"}],
+  ["chiseled_bookshelf",160,"6 Poplar Planks + 3 Acacia Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"acacia_slab"}],
+  ["chiseled_bookshelf",161,"6 Poplar Planks + 3 Dark Oak Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"dark_oak_slab"}],
+  ["chiseled_bookshelf",162,"6 Poplar Planks + 3 Mangrove Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"mangrove_slab"}],
+  ["chiseled_bookshelf",163,"6 Poplar Planks + 3 Cherry Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"cherry_slab"}],
+  ["chiseled_bookshelf",164,"6 Poplar Planks + 3 Pale Oak Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"pale_oak_slab"}],
+  ["chiseled_bookshelf",165,"6 Poplar Planks + 3 Bamboo Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"bamboo_slab"}],
+  ["chiseled_bookshelf",166,"6 Poplar Planks + 3 Crimson Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"crimson_slab"}],
+  ["chiseled_bookshelf",167,"6 Poplar Planks + 3 Warped Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"warped_slab"}],
+  ["chiseled_bookshelf",168,"6 Poplar Planks + 3 Poplar Slabs","c3","###\nXXX\n###",{"#":"poplar_planks","X":"poplar_slab"}],
+  ["chiseled_cinnabar",1,"2 Cinnabar Slabs","c2","#\n#",{"#":"cinnabar_slab"}],
+  ["chiseled_sulfur",1,"2 Sulfur Slabs","c2","#\n#",{"#":"sulfur_slab"}],
+  ["clock",0,"4 Gold + Redstone","c3"," # \n#X#\n # ",{"#":"gold_ingot","X":"redstone"}],
+  ["comparator",0,"3 Torches, Quartz, 3 Stone","c3"," # \n#X#\nIII",{"#":"redstone_torch","X":"quartz","I":"stone"}],
+  ["compass",0,"4 Iron + Redstone","c3"," # \n#X#\n # ",{"#":"iron_ingot","X":"redstone"}],
+  ["composter",0,"7 Oak Oak Slabs","c3","# #\n# #\n###",{"#":"oak_slab"}],
+  ["composter",1,"7 Oak Spruce Slabs","c3","# #\n# #\n###",{"#":"spruce_slab"}],
+  ["composter",2,"7 Oak Birch Slabs","c3","# #\n# #\n###",{"#":"birch_slab"}],
+  ["composter",3,"7 Oak Jungle Slabs","c3","# #\n# #\n###",{"#":"jungle_slab"}],
+  ["composter",4,"7 Oak Acacia Slabs","c3","# #\n# #\n###",{"#":"acacia_slab"}],
+  ["composter",5,"7 Oak Dark Oak Slabs","c3","# #\n# #\n###",{"#":"dark_oak_slab"}],
+  ["composter",6,"7 Oak Mangrove Slabs","c3","# #\n# #\n###",{"#":"mangrove_slab"}],
+  ["composter",7,"7 Oak Cherry Slabs","c3","# #\n# #\n###",{"#":"cherry_slab"}],
+  ["composter",8,"7 Oak Pale Oak Slabs","c3","# #\n# #\n###",{"#":"pale_oak_slab"}],
+  ["composter",9,"7 Oak Bamboo Slabs","c3","# #\n# #\n###",{"#":"bamboo_slab"}],
+  ["composter",10,"7 Oak Crimson Slabs","c3","# #\n# #\n###",{"#":"crimson_slab"}],
+  ["composter",11,"7 Oak Warped Slabs","c3","# #\n# #\n###",{"#":"warped_slab"}],
+  ["composter",12,"7 Oak Poplar Slabs","c3","# #\n# #\n###",{"#":"poplar_slab"}],
+  ["conduit",0,"8 Nautilus Shells + Heart of the Sea","c3","###\n#X#\n###",{"#":"nautilus_shell","X":"heart_of_the_sea"}],
+  ["cookie",0,"2 Wheat, 1 Cocoa","c3","#X#",{"#":"wheat","X":"cocoa"}],
+  ["copper_axe",0,"3 Copper, 2 Sticks","c3","XX\nX#\n #",{"X":"copper_ingot","#":"stick"}],
+  ["copper_boots",0,"4 Copper Ingots","c3","X X\nX X",{"X":"copper_ingot"}],
+  ["copper_bulb",0,"3 Copper Blocks, Blaze Rod, Redstone","c3"," C \nCBC\n R ",{"C":"copper_block","B":"blaze_rod","R":"redstone"}],
+  ["copper_chain",0,"Copper Ingot + 2 Nuggets","c3","N\nI\nN",{"N":"copper_nugget","I":"copper_ingot"}],
+  ["copper_chest",0,"Chest + 8 Copper Ingots","c3","###\n#X#\n###",{"#":"copper_ingot","X":"chest"}],
+  ["copper_chestplate",0,"8 Copper Ingots","c3","X X\nXXX\nXXX",{"X":"copper_ingot"}],
+  ["copper_door",0,"6 Copper Ingots","c3","##\n##\n##",{"#":"copper_ingot"}],
+  ["copper_grate",1,"4 Blocks of Copper","c3"," M \nM M\n M ",{"M":"copper_block"}],
+  ["copper_helmet",0,"5 Copper Ingots","c3","XXX\nX X",{"X":"copper_ingot"}],
+  ["copper_hoe",0,"2 Copper, 2 Sticks","c3","XX\n #\n #",{"X":"copper_ingot","#":"stick"}],
+  ["copper_lantern",0,"Copper Torch + 8 Copper Nuggets","c3","XXX\nX#X\nXXX",{"X":"copper_nugget","#":"copper_torch"}],
+  ["copper_leggings",0,"7 Copper Ingots","c3","XXX\nX X\nX X",{"X":"copper_ingot"}],
+  ["copper_pickaxe",0,"3 Copper, 2 Sticks","c3","XXX\n # \n # ",{"X":"copper_ingot","#":"stick"}],
+  ["copper_shovel",0,"1 Copper, 2 Sticks","c3","X\n#\n#",{"X":"copper_ingot","#":"stick"}],
+  ["copper_spear",0,"1 Copper Ingot, 2 Sticks","c3","  X\n # \n#  ",{"X":"copper_ingot","#":"stick"}],
+  ["copper_sword",0,"2 Copper, 1 Stick","c3","X\nX\n#",{"X":"copper_ingot","#":"stick"}],
+  ["copper_torch",0,"Nugget, Stick, Coal","c3","C\nX\n#",{"C":"copper_nugget","X":"coal","#":"stick"}],
+  ["copper_torch",1,"Nugget, Stick, Charcoal","c3","C\nX\n#",{"C":"copper_nugget","X":"charcoal","#":"stick"}],
+  ["crafter",0,"5 Iron, 2 Redstone, Crafting Table, Dropper","c3","###\n#C#\nRDR",{"#":"iron_ingot","C":"crafting_table","R":"redstone","D":"dropper"}],
+  ["crimson_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_crimson_stem"}],
+  ["crimson_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_crimson_stem"}],
+  ["crimson_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"crimson_planks","X":"stick"}],
+  ["crossbow",0,"3 Sticks, 2 String, Iron, Hook","c3","#&#\n~$~\n # ",{"#":"stick","&":"iron_ingot","~":"string","$":"tripwire_hook"}],
+  ["cut_copper_stairs",2,"6 Cut Copper","c3","#  \n## \n###",{"#":"cut_copper"}],
+  ["cyan_banner",0,"6 Cyan Wool + Stick","c3","###\n###\n | ",{"#":"cyan_wool","|":"stick"}],
+  ["cyan_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"cyan_wool"}],
+  ["cyan_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"cyan_dye"}],
+  ["cyan_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"cyan_dye"}],
+  ["dark_oak_boat",0,"5 Planks","c3","# #\n###",{"#":"dark_oak_planks"}],
+  ["dark_oak_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_dark_oak_log"}],
+  ["dark_oak_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_dark_oak_log"}],
+  ["dark_oak_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"dark_oak_planks","X":"stick"}],
+  ["dark_prismarine",0,"8 Shards + Black Dye","c3","SSS\nSIS\nSSS",{"S":"prismarine_shard","I":"black_dye"}],
+  ["decorated_pot",0,"4 Bricks","c3"," # \n# #\n # ",{"#":"brick"}],
+  ["detector_rail",0,"6 Iron, Pressure Plate, Redstone","c3","X X\nX#X\nXRX",{"X":"iron_ingot","#":"stone_pressure_plate","R":"redstone"}],
+  ["diamond_axe",0,"3 Diamond, 2 Sticks","c3","XX\nX#\n #",{"X":"diamond","#":"stick"}],
+  ["diamond_boots",0,"4 Diamond","c3","X X\nX X",{"X":"diamond"}],
+  ["diamond_chestplate",0,"8 Diamond","c3","X X\nXXX\nXXX",{"X":"diamond"}],
+  ["diamond_helmet",0,"5 Diamond","c3","XXX\nX X",{"X":"diamond"}],
+  ["diamond_hoe",0,"2 Diamond, 2 Sticks","c3","XX\n #\n #",{"X":"diamond","#":"stick"}],
+  ["diamond_leggings",0,"7 Diamond","c3","XXX\nX X\nX X",{"X":"diamond"}],
+  ["diamond_pickaxe",0,"3 Diamond, 2 Sticks","c3","XXX\n # \n # ",{"X":"diamond","#":"stick"}],
+  ["diamond_shovel",0,"1 Diamond, 2 Sticks","c3","X\n#\n#",{"X":"diamond","#":"stick"}],
+  ["diamond_spear",0,"1 Diamond, 2 Sticks","c3","  X\n # \n#  ",{"X":"diamond","#":"stick"}],
+  ["diamond_sword",0,"2 Diamond, 1 Stick","c3","X\nX\n#",{"X":"diamond","#":"stick"}],
+  ["dispenser",0,"7 Cobblestone, Bow, Redstone","c3","###\n#X#\n#R#",{"#":"cobblestone","X":"bow","R":"redstone"}],
+  ["dropper",0,"7 Cobblestone + Redstone","c3","###\n# #\n#R#",{"#":"cobblestone","R":"redstone"}],
+  ["gray_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"gray_wool"}],
+  ["green_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"green_wool"}],
+  ["light_blue_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"light_blue_wool"}],
+  ["light_gray_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"light_gray_wool"}],
+  ["lime_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"lime_wool"}],
+  ["magenta_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"magenta_wool"}],
+  ["orange_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"orange_wool"}],
+  ["pink_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"pink_wool"}],
+  ["purple_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"purple_wool"}],
+  ["red_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"red_wool"}],
+  ["white_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"white_wool"}],
+  ["yellow_harness",0,"3 Leather, 2 Glass, Wool","c3","LLL\nG#G",{"L":"leather","G":"glass","#":"yellow_wool"}],
+  ["enchanting_table",0,"4 Obsidian, 2 Diamond, Book","c3"," B \nD#D\n###",{"B":"book","D":"diamond","#":"obsidian"}],
+  ["end_crystal",0,"7 Glass, Eye of Ender, Ghast Tear","c3","GGG\nGEG\nGTG",{"G":"glass","E":"ender_eye","T":"ghast_tear"}],
+  ["end_rod",0,"Blaze Rod + Popped Chorus","c2","/\n#",{"/":"blaze_rod","#":"popped_chorus_fruit"}],
+  ["ender_chest",0,"8 Obsidian + Eye of Ender","c3","###\n#E#\n###",{"#":"obsidian","E":"ender_eye"}],
+  ["fishing_rod",0,"3 Sticks, 2 String","c3","  #\n #X\n# X",{"#":"stick","X":"string"}],
+  ["fletching_table",0,"2 Flint + 4 Oak Planks","c3","@@\n##\n##",{"@":"flint","#":"oak_planks"}],
+  ["fletching_table",1,"2 Flint + 4 Spruce Planks","c3","@@\n##\n##",{"@":"flint","#":"spruce_planks"}],
+  ["fletching_table",2,"2 Flint + 4 Birch Planks","c3","@@\n##\n##",{"@":"flint","#":"birch_planks"}],
+  ["fletching_table",3,"2 Flint + 4 Jungle Planks","c3","@@\n##\n##",{"@":"flint","#":"jungle_planks"}],
+  ["fletching_table",4,"2 Flint + 4 Acacia Planks","c3","@@\n##\n##",{"@":"flint","#":"acacia_planks"}],
+  ["fletching_table",5,"2 Flint + 4 Dark Oak Planks","c3","@@\n##\n##",{"@":"flint","#":"dark_oak_planks"}],
+  ["fletching_table",6,"2 Flint + 4 Mangrove Planks","c3","@@\n##\n##",{"@":"flint","#":"mangrove_planks"}],
+  ["fletching_table",7,"2 Flint + 4 Cherry Planks","c3","@@\n##\n##",{"@":"flint","#":"cherry_planks"}],
+  ["fletching_table",8,"2 Flint + 4 Pale Oak Planks","c3","@@\n##\n##",{"@":"flint","#":"pale_oak_planks"}],
+  ["fletching_table",9,"2 Flint + 4 Bamboo Planks","c3","@@\n##\n##",{"@":"flint","#":"bamboo_planks"}],
+  ["fletching_table",10,"2 Flint + 4 Crimson Planks","c3","@@\n##\n##",{"@":"flint","#":"crimson_planks"}],
+  ["fletching_table",11,"2 Flint + 4 Warped Planks","c3","@@\n##\n##",{"@":"flint","#":"warped_planks"}],
+  ["fletching_table",12,"2 Flint + 4 Poplar Planks","c3","@@\n##\n##",{"@":"flint","#":"poplar_planks"}],
+  ["flower_pot",0,"3 Bricks","c3","# #\n # ",{"#":"brick"}],
+  ["furnace",0,"8 Cobblestone","c3","###\n# #\n###",{"#":"cobblestone"}],
+  ["furnace",1,"8 Blackstone","c3","###\n# #\n###",{"#":"blackstone"}],
+  ["furnace",2,"8 Cobbled Deepslate","c3","###\n# #\n###",{"#":"cobbled_deepslate"}],
+  ["glass_bottle",0,"3 Glass","c3","# #\n # ",{"#":"glass"}],
+  ["glistering_melon_slice",0,"8 Gold Nuggets + Melon Slice","c3","###\n#X#\n###",{"#":"gold_nugget","X":"melon_slice"}],
+  ["golden_apple",0,"8 Gold + Apple","c3","###\n#X#\n###",{"#":"gold_ingot","X":"apple"}],
+  ["gold_axe",0,"3 Gold, 2 Sticks","c3","XX\nX#\n #",{"X":"gold_ingot","#":"stick"}],
+  ["gold_boots",0,"4 Gold Ingot","c3","X X\nX X",{"X":"gold_ingot"}],
+  ["golden_carrot",0,"8 Gold Nuggets + Carrot","c3","###\n#X#\n###",{"#":"gold_nugget","X":"carrot"}],
+  ["gold_chestplate",0,"8 Gold Ingot","c3","X X\nXXX\nXXX",{"X":"gold_ingot"}],
+  ["gold_helmet",0,"5 Gold Ingot","c3","XXX\nX X",{"X":"gold_ingot"}],
+  ["gold_hoe",0,"2 Gold, 2 Sticks","c3","XX\n #\n #",{"X":"gold_ingot","#":"stick"}],
+  ["gold_leggings",0,"7 Gold Ingot","c3","XXX\nX X\nX X",{"X":"gold_ingot"}],
+  ["gold_pickaxe",0,"3 Gold, 2 Sticks","c3","XXX\n # \n # ",{"X":"gold_ingot","#":"stick"}],
+  ["gold_shovel",0,"1 Gold, 2 Sticks","c3","X\n#\n#",{"X":"gold_ingot","#":"stick"}],
+  ["golden_spear",0,"1 Gold Ingot, 2 Sticks","c3","  X\n # \n#  ",{"X":"gold_ingot","#":"stick"}],
+  ["gold_sword",0,"2 Gold, 1 Stick","c3","X\nX\n#",{"X":"gold_ingot","#":"stick"}],
+  ["gray_banner",0,"6 Gray Wool + Stick","c3","###\n###\n | ",{"#":"gray_wool","|":"stick"}],
+  ["gray_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"gray_dye"}],
+  ["gray_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"gray_dye"}],
+  ["green_banner",0,"6 Green Wool + Stick","c3","###\n###\n | ",{"#":"green_wool","|":"stick"}],
+  ["green_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"green_dye"}],
+  ["green_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"green_dye"}],
+  ["grindstone",0,"2 Sticks, Stone Slab, 2 Oak Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"oak_planks"}],
+  ["grindstone",1,"2 Sticks, Stone Slab, 2 Spruce Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"spruce_planks"}],
+  ["grindstone",2,"2 Sticks, Stone Slab, 2 Birch Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"birch_planks"}],
+  ["grindstone",3,"2 Sticks, Stone Slab, 2 Jungle Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"jungle_planks"}],
+  ["grindstone",4,"2 Sticks, Stone Slab, 2 Acacia Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"acacia_planks"}],
+  ["grindstone",5,"2 Sticks, Stone Slab, 2 Dark Oak Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"dark_oak_planks"}],
+  ["grindstone",6,"2 Sticks, Stone Slab, 2 Mangrove Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"mangrove_planks"}],
+  ["grindstone",7,"2 Sticks, Stone Slab, 2 Cherry Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"cherry_planks"}],
+  ["grindstone",8,"2 Sticks, Stone Slab, 2 Pale Oak Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"pale_oak_planks"}],
+  ["grindstone",9,"2 Sticks, Stone Slab, 2 Bamboo Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"bamboo_planks"}],
+  ["grindstone",10,"2 Sticks, Stone Slab, 2 Crimson Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"crimson_planks"}],
+  ["grindstone",11,"2 Sticks, Stone Slab, 2 Warped Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"warped_planks"}],
+  ["grindstone",12,"2 Sticks, Stone Slab, 2 Poplar Planks","c3","I-I\n# #",{"I":"stick","-":"stone_slab","#":"poplar_planks"}],
+  ["hopper",0,"5 Iron + Chest","c3","I I\nICI\n I ",{"I":"iron_ingot","C":"chest"}],
+  ["iron_axe",0,"3 Iron, 2 Sticks","c3","XX\nX#\n #",{"X":"iron_ingot","#":"stick"}],
+  ["iron_boots",0,"4 Iron Ingot","c3","X X\nX X",{"X":"iron_ingot"}],
+  ["iron_chain",0,"Iron Ingot + 2 Nuggets","c3","N\nI\nN",{"N":"iron_nugget","I":"iron_ingot"}],
+  ["iron_chestplate",0,"8 Iron Ingot","c3","X X\nXXX\nXXX",{"X":"iron_ingot"}],
+  ["iron_door",0,"6 Iron Ingots","c3","##\n##\n##",{"#":"iron_ingot"}],
+  ["iron_helmet",0,"5 Iron Ingot","c3","XXX\nX X",{"X":"iron_ingot"}],
+  ["iron_hoe",0,"2 Iron, 2 Sticks","c3","XX\n #\n #",{"X":"iron_ingot","#":"stick"}],
+  ["iron_leggings",0,"7 Iron Ingot","c3","XXX\nX X\nX X",{"X":"iron_ingot"}],
+  ["iron_pickaxe",0,"3 Iron, 2 Sticks","c3","XXX\n # \n # ",{"X":"iron_ingot","#":"stick"}],
+  ["iron_shovel",0,"1 Iron, 2 Sticks","c3","X\n#\n#",{"X":"iron_ingot","#":"stick"}],
+  ["iron_spear",0,"1 Iron Ingot, 2 Sticks","c3","  X\n # \n#  ",{"X":"iron_ingot","#":"stick"}],
+  ["iron_sword",0,"2 Iron, 1 Stick","c3","X\nX\n#",{"X":"iron_ingot","#":"stick"}],
+  ["item_frame",0,"8 Sticks + Leather","c3","###\n#X#\n###",{"#":"stick","X":"leather"}],
+  ["jack_o_lantern",0,"Carved Pumpkin + Torch","c2","A\nB",{"A":"carved_pumpkin","B":"torch"}],
+  ["jukebox",0,"8 Oak Planks + Diamond","c3","###\n#X#\n###",{"#":"oak_planks","X":"diamond"}],
+  ["jukebox",1,"8 Spruce Planks + Diamond","c3","###\n#X#\n###",{"#":"spruce_planks","X":"diamond"}],
+  ["jukebox",2,"8 Birch Planks + Diamond","c3","###\n#X#\n###",{"#":"birch_planks","X":"diamond"}],
+  ["jukebox",3,"8 Jungle Planks + Diamond","c3","###\n#X#\n###",{"#":"jungle_planks","X":"diamond"}],
+  ["jukebox",4,"8 Acacia Planks + Diamond","c3","###\n#X#\n###",{"#":"acacia_planks","X":"diamond"}],
+  ["jukebox",5,"8 Dark Oak Planks + Diamond","c3","###\n#X#\n###",{"#":"dark_oak_planks","X":"diamond"}],
+  ["jukebox",6,"8 Mangrove Planks + Diamond","c3","###\n#X#\n###",{"#":"mangrove_planks","X":"diamond"}],
+  ["jukebox",7,"8 Cherry Planks + Diamond","c3","###\n#X#\n###",{"#":"cherry_planks","X":"diamond"}],
+  ["jukebox",8,"8 Pale Oak Planks + Diamond","c3","###\n#X#\n###",{"#":"pale_oak_planks","X":"diamond"}],
+  ["jukebox",9,"8 Bamboo Planks + Diamond","c3","###\n#X#\n###",{"#":"bamboo_planks","X":"diamond"}],
+  ["jukebox",10,"8 Crimson Planks + Diamond","c3","###\n#X#\n###",{"#":"crimson_planks","X":"diamond"}],
+  ["jukebox",11,"8 Warped Planks + Diamond","c3","###\n#X#\n###",{"#":"warped_planks","X":"diamond"}],
+  ["jukebox",12,"8 Poplar Planks + Diamond","c3","###\n#X#\n###",{"#":"poplar_planks","X":"diamond"}],
+  ["jungle_boat",0,"5 Planks","c3","# #\n###",{"#":"jungle_planks"}],
+  ["jungle_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_jungle_log"}],
+  ["jungle_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_jungle_log"}],
+  ["jungle_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"jungle_planks","X":"stick"}],
+  ["ladder",0,"7 Sticks","c3","# #\n###\n# #",{"#":"stick"}],
+  ["lantern",0,"Torch + 8 Iron Nuggets","c3","XXX\nX#X\nXXX",{"X":"iron_nugget","#":"torch"}],
+  ["leather_boots",0,"4 Leather","c3","X X\nX X",{"X":"leather"}],
+  ["leather_chestplate",0,"8 Leather","c3","X X\nXXX\nXXX",{"X":"leather"}],
+  ["leather_helmet",0,"5 Leather","c3","XXX\nX X",{"X":"leather"}],
+  ["leather_horse_armor",0,"7 Leather","c3","X X\nXXX\nX X",{"X":"leather"}],
+  ["leather_leggings",0,"7 Leather","c3","XXX\nX X\nX X",{"X":"leather"}],
+  ["lectern",0,"4 Oak Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"oak_slab","B":"bookshelf"}],
+  ["lectern",1,"4 Spruce Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"spruce_slab","B":"bookshelf"}],
+  ["lectern",2,"4 Birch Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"birch_slab","B":"bookshelf"}],
+  ["lectern",3,"4 Jungle Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"jungle_slab","B":"bookshelf"}],
+  ["lectern",4,"4 Acacia Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"acacia_slab","B":"bookshelf"}],
+  ["lectern",5,"4 Dark Oak Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"dark_oak_slab","B":"bookshelf"}],
+  ["lectern",6,"4 Mangrove Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"mangrove_slab","B":"bookshelf"}],
+  ["lectern",7,"4 Cherry Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"cherry_slab","B":"bookshelf"}],
+  ["lectern",8,"4 Pale Oak Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"pale_oak_slab","B":"bookshelf"}],
+  ["lectern",9,"4 Bamboo Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"bamboo_slab","B":"bookshelf"}],
+  ["lectern",10,"4 Crimson Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"crimson_slab","B":"bookshelf"}],
+  ["lectern",11,"4 Warped Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"warped_slab","B":"bookshelf"}],
+  ["lectern",12,"4 Poplar Slabs + Bookshelf","c3","SSS\n B \n S ",{"S":"poplar_slab","B":"bookshelf"}],
+  ["lever",0,"Stick + Cobblestone","c2","X\n#",{"X":"stick","#":"cobblestone"}],
+  ["light_blue_banner",0,"6 Light Blue Wool + Stick","c3","###\n###\n | ",{"#":"light_blue_wool","|":"stick"}],
+  ["light_blue_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"light_blue_dye"}],
+  ["light_blue_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"light_blue_dye"}],
+  ["light_gray_banner",0,"6 Light Gray Wool + Stick","c3","###\n###\n | ",{"#":"light_gray_wool","|":"stick"}],
+  ["light_gray_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"light_gray_dye"}],
+  ["light_gray_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"light_gray_dye"}],
+  ["lightning_rod",0,"3 Copper Ingots","c3","#\n#\n#",{"#":"copper_ingot"}],
+  ["lime_banner",0,"6 Lime Wool + Stick","c3","###\n###\n | ",{"#":"lime_wool","|":"stick"}],
+  ["lime_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"lime_dye"}],
+  ["lime_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"lime_dye"}],
+  ["mace",0,"Heavy Core + Breeze Rod","c3"," # \n I ",{"#":"heavy_core","I":"breeze_rod"}],
+  ["magenta_banner",0,"6 Magenta Wool + Stick","c3","###\n###\n | ",{"#":"magenta_wool","|":"stick"}],
+  ["magenta_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"magenta_dye"}],
+  ["magenta_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"magenta_dye"}],
+  ["mangrove_boat",0,"5 Planks","c3","# #\n###",{"#":"mangrove_planks"}],
+  ["mangrove_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_mangrove_log"}],
+  ["mangrove_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_mangrove_log"}],
+  ["mangrove_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"mangrove_planks","X":"stick"}],
+  ["map",0,"8 Paper + Compass","c3","###\n#X#\n###",{"#":"paper","X":"compass"}],
+  ["minecart",0,"5 Iron Ingots","c3","# #\n###",{"#":"iron_ingot"}],
+  ["note_block",0,"8 Oak Planks + Redstone","c3","###\n#X#\n###",{"#":"oak_planks","X":"redstone"}],
+  ["note_block",1,"8 Spruce Planks + Redstone","c3","###\n#X#\n###",{"#":"spruce_planks","X":"redstone"}],
+  ["note_block",2,"8 Birch Planks + Redstone","c3","###\n#X#\n###",{"#":"birch_planks","X":"redstone"}],
+  ["note_block",3,"8 Jungle Planks + Redstone","c3","###\n#X#\n###",{"#":"jungle_planks","X":"redstone"}],
+  ["note_block",4,"8 Acacia Planks + Redstone","c3","###\n#X#\n###",{"#":"acacia_planks","X":"redstone"}],
+  ["note_block",5,"8 Dark Oak Planks + Redstone","c3","###\n#X#\n###",{"#":"dark_oak_planks","X":"redstone"}],
+  ["note_block",6,"8 Mangrove Planks + Redstone","c3","###\n#X#\n###",{"#":"mangrove_planks","X":"redstone"}],
+  ["note_block",7,"8 Cherry Planks + Redstone","c3","###\n#X#\n###",{"#":"cherry_planks","X":"redstone"}],
+  ["note_block",8,"8 Pale Oak Planks + Redstone","c3","###\n#X#\n###",{"#":"pale_oak_planks","X":"redstone"}],
+  ["note_block",9,"8 Bamboo Planks + Redstone","c3","###\n#X#\n###",{"#":"bamboo_planks","X":"redstone"}],
+  ["note_block",10,"8 Crimson Planks + Redstone","c3","###\n#X#\n###",{"#":"crimson_planks","X":"redstone"}],
+  ["note_block",11,"8 Warped Planks + Redstone","c3","###\n#X#\n###",{"#":"warped_planks","X":"redstone"}],
+  ["note_block",12,"8 Poplar Planks + Redstone","c3","###\n#X#\n###",{"#":"poplar_planks","X":"redstone"}],
+  ["oak_boat",0,"5 Planks","c3","# #\n###",{"#":"oak_planks"}],
+  ["oak_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_oak_log"}],
+  ["oak_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_oak_log"}],
+  ["oak_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"oak_planks","X":"stick"}],
+  ["observer",0,"6 Cobblestone, 2 Redstone, Quartz","c3","###\nRRQ\n###",{"#":"cobblestone","R":"redstone","Q":"quartz"}],
+  ["orange_banner",0,"6 Orange Wool + Stick","c3","###\n###\n | ",{"#":"orange_wool","|":"stick"}],
+  ["orange_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"orange_dye"}],
+  ["orange_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"orange_dye"}],
+  ["painting",0,"8 Sticks + Wool","c3","###\n#X#\n###",{"#":"stick","X":"white_wool"}],
+  ["pale_oak_boat",0,"5 Planks","c3","# #\n###",{"#":"pale_oak_planks"}],
+  ["pale_oak_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_pale_oak_log"}],
+  ["pale_oak_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_pale_oak_log"}],
+  ["pale_oak_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"pale_oak_planks","X":"stick"}],
+  ["pink_banner",0,"6 Pink Wool + Stick","c3","###\n###\n | ",{"#":"pink_wool","|":"stick"}],
+  ["pink_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"pink_dye"}],
+  ["pink_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"pink_dye"}],
+  ["piston",0,"Standard (Oak Planks)","c3","TTT\n#X#\n#R#",{"T":"oak_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",1,"Standard (Spruce Planks)","c3","TTT\n#X#\n#R#",{"T":"spruce_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",2,"Standard (Birch Planks)","c3","TTT\n#X#\n#R#",{"T":"birch_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",3,"Standard (Jungle Planks)","c3","TTT\n#X#\n#R#",{"T":"jungle_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",4,"Standard (Acacia Planks)","c3","TTT\n#X#\n#R#",{"T":"acacia_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",5,"Standard (Dark Oak Planks)","c3","TTT\n#X#\n#R#",{"T":"dark_oak_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",6,"Standard (Mangrove Planks)","c3","TTT\n#X#\n#R#",{"T":"mangrove_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",7,"Standard (Cherry Planks)","c3","TTT\n#X#\n#R#",{"T":"cherry_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",8,"Standard (Pale Oak Planks)","c3","TTT\n#X#\n#R#",{"T":"pale_oak_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",9,"Standard (Bamboo Planks)","c3","TTT\n#X#\n#R#",{"T":"bamboo_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",10,"Standard (Crimson Planks)","c3","TTT\n#X#\n#R#",{"T":"crimson_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",11,"Standard (Warped Planks)","c3","TTT\n#X#\n#R#",{"T":"warped_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["piston",12,"Standard (Poplar Planks)","c3","TTT\n#X#\n#R#",{"T":"poplar_planks","#":"cobblestone","X":"iron_ingot","R":"redstone"}],
+  ["poplar_boat",0,"5 Planks","c3","# #\n###",{"#":"poplar_planks"}],
+  ["poplar_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_poplar_log"}],
+  ["poplar_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_poplar_log"}],
+  ["poplar_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"poplar_planks","X":"stick"}],
+  ["powered_rail",0,"6 Gold, Stick, Redstone","c3","X X\nX#X\nXRX",{"X":"gold_ingot","#":"stick","R":"redstone"}],
+  ["purple_banner",0,"6 Purple Wool + Stick","c3","###\n###\n | ",{"#":"purple_wool","|":"stick"}],
+  ["purple_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"purple_dye"}],
+  ["purple_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"purple_dye"}],
+  ["rail",0,"6 Iron + Stick","c3","X X\nX#X\nX X",{"X":"iron_ingot","#":"stick"}],
+  ["recovery_compass",0,"8 Echo Shards + Compass","c3","SSS\nSCS\nSSS",{"S":"echo_shard","C":"compass"}],
+  ["red_banner",0,"6 Red Wool + Stick","c3","###\n###\n | ",{"#":"red_wool","|":"stick"}],
+  ["red_nether_bricks",0,"2 Nether Wart + 2 Nether Brick","c2","NW\nWN",{"N":"nether_brick","W":"nether_wart"}],
+  ["red_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"red_dye"}],
+  ["red_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"red_dye"}],
+  ["redstone_lamp",0,"4 Redstone + Glowstone","c3"," R \nRGR\n R ",{"R":"redstone","G":"glowstone"}],
+  ["redstone_torch",0,"Redstone + Stick","c2","X\n#",{"X":"redstone","#":"stick"}],
+  ["repeater",0,"Torch \u00d72, Redstone, 3 Stone","c3","#X#\nIII",{"#":"redstone_torch","X":"redstone","I":"stone"}],
+  ["respawn_anchor",0,"6 Crying Obsidian + 3 Glowstone","c3","OOO\nGGG\nOOO",{"O":"crying_obsidian","G":"glowstone"}],
+  ["scaffolding",0,"6 Bamboo + String","c3","I~I\nI I\nI I",{"I":"bamboo","~":"string"}],
+  ["sea_lantern",0,"4 Shards + 5 Crystals","c3","SCS\nCCC\nSCS",{"S":"prismarine_shard","C":"prismarine_crystals"}],
+  ["shears",0,"2 Iron","c2"," #\n# ",{"#":"iron_ingot"}],
+  ["shield",0,"6 Oak Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"oak_planks","o":"iron_ingot"}],
+  ["shield",1,"6 Spruce Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"spruce_planks","o":"iron_ingot"}],
+  ["shield",2,"6 Birch Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"birch_planks","o":"iron_ingot"}],
+  ["shield",3,"6 Jungle Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"jungle_planks","o":"iron_ingot"}],
+  ["shield",4,"6 Acacia Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"acacia_planks","o":"iron_ingot"}],
+  ["shield",5,"6 Dark Oak Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"dark_oak_planks","o":"iron_ingot"}],
+  ["shield",6,"6 Mangrove Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"mangrove_planks","o":"iron_ingot"}],
+  ["shield",7,"6 Cherry Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"cherry_planks","o":"iron_ingot"}],
+  ["shield",8,"6 Pale Oak Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"pale_oak_planks","o":"iron_ingot"}],
+  ["shield",9,"6 Bamboo Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"bamboo_planks","o":"iron_ingot"}],
+  ["shield",10,"6 Crimson Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"crimson_planks","o":"iron_ingot"}],
+  ["shield",11,"6 Warped Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"warped_planks","o":"iron_ingot"}],
+  ["shield",12,"6 Poplar Planks, 1 Iron","c3","WoW\nWWW\n W ",{"W":"poplar_planks","o":"iron_ingot"}],
+  ["shulker_box",0,"2 Shulker Shells + Chest","c3","-\n#\n-",{"-":"shulker_shell","#":"chest"}],
+  ["smithing_table",0,"2 Iron + 4 Oak Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"oak_planks"}],
+  ["smithing_table",1,"2 Iron + 4 Spruce Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"spruce_planks"}],
+  ["smithing_table",2,"2 Iron + 4 Birch Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"birch_planks"}],
+  ["smithing_table",3,"2 Iron + 4 Jungle Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"jungle_planks"}],
+  ["smithing_table",4,"2 Iron + 4 Acacia Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"acacia_planks"}],
+  ["smithing_table",5,"2 Iron + 4 Dark Oak Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"dark_oak_planks"}],
+  ["smithing_table",6,"2 Iron + 4 Mangrove Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"mangrove_planks"}],
+  ["smithing_table",7,"2 Iron + 4 Cherry Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"cherry_planks"}],
+  ["smithing_table",8,"2 Iron + 4 Pale Oak Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"pale_oak_planks"}],
+  ["smithing_table",9,"2 Iron + 4 Bamboo Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"bamboo_planks"}],
+  ["smithing_table",10,"2 Iron + 4 Crimson Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"crimson_planks"}],
+  ["smithing_table",11,"2 Iron + 4 Warped Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"warped_planks"}],
+  ["smithing_table",12,"2 Iron + 4 Poplar Planks","c3","@@\n##\n##",{"@":"iron_ingot","#":"poplar_planks"}],
+  ["smoker",0,"4 Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"oak_log","X":"furnace"}],
+  ["smoker",1,"4 Spruce Logs + Furnace","c3"," # \n#X#\n # ",{"#":"spruce_log","X":"furnace"}],
+  ["smoker",2,"4 Birch Logs + Furnace","c3"," # \n#X#\n # ",{"#":"birch_log","X":"furnace"}],
+  ["smoker",3,"4 Jungle Logs + Furnace","c3"," # \n#X#\n # ",{"#":"jungle_log","X":"furnace"}],
+  ["smoker",4,"4 Acacia Logs + Furnace","c3"," # \n#X#\n # ",{"#":"acacia_log","X":"furnace"}],
+  ["smoker",5,"4 Dark Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"dark_oak_log","X":"furnace"}],
+  ["smoker",6,"4 Mangrove Logs + Furnace","c3"," # \n#X#\n # ",{"#":"mangrove_log","X":"furnace"}],
+  ["smoker",7,"4 Cherry Logs + Furnace","c3"," # \n#X#\n # ",{"#":"cherry_log","X":"furnace"}],
+  ["smoker",8,"4 Pale Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"pale_oak_log","X":"furnace"}],
+  ["smoker",9,"4 Poplar Logs + Furnace","c3"," # \n#X#\n # ",{"#":"poplar_log","X":"furnace"}],
+  ["smoker",10,"4 Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"oak_wood","X":"furnace"}],
+  ["smoker",11,"4 Spruce Wood + Furnace","c3"," # \n#X#\n # ",{"#":"spruce_wood","X":"furnace"}],
+  ["smoker",12,"4 Birch Wood + Furnace","c3"," # \n#X#\n # ",{"#":"birch_wood","X":"furnace"}],
+  ["smoker",13,"4 Jungle Wood + Furnace","c3"," # \n#X#\n # ",{"#":"jungle_wood","X":"furnace"}],
+  ["smoker",14,"4 Acacia Wood + Furnace","c3"," # \n#X#\n # ",{"#":"acacia_wood","X":"furnace"}],
+  ["smoker",15,"4 Dark Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"dark_oak_wood","X":"furnace"}],
+  ["smoker",16,"4 Mangrove Wood + Furnace","c3"," # \n#X#\n # ",{"#":"mangrove_wood","X":"furnace"}],
+  ["smoker",17,"4 Cherry Wood + Furnace","c3"," # \n#X#\n # ",{"#":"cherry_wood","X":"furnace"}],
+  ["smoker",18,"4 Pale Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"pale_oak_wood","X":"furnace"}],
+  ["smoker",19,"4 Poplar Wood + Furnace","c3"," # \n#X#\n # ",{"#":"poplar_wood","X":"furnace"}],
+  ["smoker",20,"4 Stripped Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_oak_log","X":"furnace"}],
+  ["smoker",21,"4 Stripped Spruce Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_spruce_log","X":"furnace"}],
+  ["smoker",22,"4 Stripped Birch Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_birch_log","X":"furnace"}],
+  ["smoker",23,"4 Stripped Jungle Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_jungle_log","X":"furnace"}],
+  ["smoker",24,"4 Stripped Acacia Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_acacia_log","X":"furnace"}],
+  ["smoker",25,"4 Stripped Dark Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_dark_oak_log","X":"furnace"}],
+  ["smoker",26,"4 Stripped Mangrove Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_mangrove_log","X":"furnace"}],
+  ["smoker",27,"4 Stripped Cherry Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_cherry_log","X":"furnace"}],
+  ["smoker",28,"4 Stripped Pale Oak Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_pale_oak_log","X":"furnace"}],
+  ["smoker",29,"4 Stripped Poplar Logs + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_poplar_log","X":"furnace"}],
+  ["smoker",30,"4 Stripped Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_oak_wood","X":"furnace"}],
+  ["smoker",31,"4 Stripped Spruce Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_spruce_wood","X":"furnace"}],
+  ["smoker",32,"4 Stripped Birch Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_birch_wood","X":"furnace"}],
+  ["smoker",33,"4 Stripped Jungle Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_jungle_wood","X":"furnace"}],
+  ["smoker",34,"4 Stripped Acacia Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_acacia_wood","X":"furnace"}],
+  ["smoker",35,"4 Stripped Dark Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_dark_oak_wood","X":"furnace"}],
+  ["smoker",36,"4 Stripped Mangrove Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_mangrove_wood","X":"furnace"}],
+  ["smoker",37,"4 Stripped Cherry Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_cherry_wood","X":"furnace"}],
+  ["smoker",38,"4 Stripped Pale Oak Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_pale_oak_wood","X":"furnace"}],
+  ["smoker",39,"4 Stripped Poplar Wood + Furnace","c3"," # \n#X#\n # ",{"#":"stripped_poplar_wood","X":"furnace"}],
+  ["snow",0,"3 Snow Blocks","c3","###",{"#":"snow_block"}],
+  ["soul_campfire",0,"3 Sticks, Soul Sand, 3 Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"oak_log"}],
+  ["soul_campfire",1,"3 Sticks, Soul Sand, 3 Spruce Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"spruce_log"}],
+  ["soul_campfire",2,"3 Sticks, Soul Sand, 3 Birch Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"birch_log"}],
+  ["soul_campfire",3,"3 Sticks, Soul Sand, 3 Jungle Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"jungle_log"}],
+  ["soul_campfire",4,"3 Sticks, Soul Sand, 3 Acacia Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"acacia_log"}],
+  ["soul_campfire",5,"3 Sticks, Soul Sand, 3 Dark Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"dark_oak_log"}],
+  ["soul_campfire",6,"3 Sticks, Soul Sand, 3 Mangrove Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"mangrove_log"}],
+  ["soul_campfire",7,"3 Sticks, Soul Sand, 3 Cherry Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"cherry_log"}],
+  ["soul_campfire",8,"3 Sticks, Soul Sand, 3 Pale Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"pale_oak_log"}],
+  ["soul_campfire",9,"3 Sticks, Soul Sand, 3 Poplar Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"poplar_log"}],
+  ["soul_campfire",10,"3 Sticks, Soul Sand, 3 Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"oak_wood"}],
+  ["soul_campfire",11,"3 Sticks, Soul Sand, 3 Spruce Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"spruce_wood"}],
+  ["soul_campfire",12,"3 Sticks, Soul Sand, 3 Birch Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"birch_wood"}],
+  ["soul_campfire",13,"3 Sticks, Soul Sand, 3 Jungle Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"jungle_wood"}],
+  ["soul_campfire",14,"3 Sticks, Soul Sand, 3 Acacia Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"acacia_wood"}],
+  ["soul_campfire",15,"3 Sticks, Soul Sand, 3 Dark Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"dark_oak_wood"}],
+  ["soul_campfire",16,"3 Sticks, Soul Sand, 3 Mangrove Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"mangrove_wood"}],
+  ["soul_campfire",17,"3 Sticks, Soul Sand, 3 Cherry Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"cherry_wood"}],
+  ["soul_campfire",18,"3 Sticks, Soul Sand, 3 Pale Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"pale_oak_wood"}],
+  ["soul_campfire",19,"3 Sticks, Soul Sand, 3 Poplar Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"poplar_wood"}],
+  ["soul_campfire",20,"3 Sticks, Soul Sand, 3 Stripped Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_oak_log"}],
+  ["soul_campfire",21,"3 Sticks, Soul Sand, 3 Stripped Spruce Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_spruce_log"}],
+  ["soul_campfire",22,"3 Sticks, Soul Sand, 3 Stripped Birch Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_birch_log"}],
+  ["soul_campfire",23,"3 Sticks, Soul Sand, 3 Stripped Jungle Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_jungle_log"}],
+  ["soul_campfire",24,"3 Sticks, Soul Sand, 3 Stripped Acacia Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_acacia_log"}],
+  ["soul_campfire",25,"3 Sticks, Soul Sand, 3 Stripped Dark Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_dark_oak_log"}],
+  ["soul_campfire",26,"3 Sticks, Soul Sand, 3 Stripped Mangrove Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_mangrove_log"}],
+  ["soul_campfire",27,"3 Sticks, Soul Sand, 3 Stripped Cherry Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_cherry_log"}],
+  ["soul_campfire",28,"3 Sticks, Soul Sand, 3 Stripped Pale Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_pale_oak_log"}],
+  ["soul_campfire",29,"3 Sticks, Soul Sand, 3 Stripped Poplar Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_poplar_log"}],
+  ["soul_campfire",30,"3 Sticks, Soul Sand, 3 Stripped Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_oak_wood"}],
+  ["soul_campfire",31,"3 Sticks, Soul Sand, 3 Stripped Spruce Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_spruce_wood"}],
+  ["soul_campfire",32,"3 Sticks, Soul Sand, 3 Stripped Birch Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_birch_wood"}],
+  ["soul_campfire",33,"3 Sticks, Soul Sand, 3 Stripped Jungle Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_jungle_wood"}],
+  ["soul_campfire",34,"3 Sticks, Soul Sand, 3 Stripped Acacia Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_acacia_wood"}],
+  ["soul_campfire",35,"3 Sticks, Soul Sand, 3 Stripped Dark Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_dark_oak_wood"}],
+  ["soul_campfire",36,"3 Sticks, Soul Sand, 3 Stripped Mangrove Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_mangrove_wood"}],
+  ["soul_campfire",37,"3 Sticks, Soul Sand, 3 Stripped Cherry Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_cherry_wood"}],
+  ["soul_campfire",38,"3 Sticks, Soul Sand, 3 Stripped Pale Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_pale_oak_wood"}],
+  ["soul_campfire",39,"3 Sticks, Soul Sand, 3 Stripped Poplar Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_sand","L":"stripped_poplar_wood"}],
+  ["soul_campfire",40,"3 Sticks, Soul Soil, 3 Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"oak_log"}],
+  ["soul_campfire",41,"3 Sticks, Soul Soil, 3 Spruce Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"spruce_log"}],
+  ["soul_campfire",42,"3 Sticks, Soul Soil, 3 Birch Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"birch_log"}],
+  ["soul_campfire",43,"3 Sticks, Soul Soil, 3 Jungle Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"jungle_log"}],
+  ["soul_campfire",44,"3 Sticks, Soul Soil, 3 Acacia Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"acacia_log"}],
+  ["soul_campfire",45,"3 Sticks, Soul Soil, 3 Dark Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"dark_oak_log"}],
+  ["soul_campfire",46,"3 Sticks, Soul Soil, 3 Mangrove Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"mangrove_log"}],
+  ["soul_campfire",47,"3 Sticks, Soul Soil, 3 Cherry Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"cherry_log"}],
+  ["soul_campfire",48,"3 Sticks, Soul Soil, 3 Pale Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"pale_oak_log"}],
+  ["soul_campfire",49,"3 Sticks, Soul Soil, 3 Poplar Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"poplar_log"}],
+  ["soul_campfire",50,"3 Sticks, Soul Soil, 3 Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"oak_wood"}],
+  ["soul_campfire",51,"3 Sticks, Soul Soil, 3 Spruce Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"spruce_wood"}],
+  ["soul_campfire",52,"3 Sticks, Soul Soil, 3 Birch Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"birch_wood"}],
+  ["soul_campfire",53,"3 Sticks, Soul Soil, 3 Jungle Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"jungle_wood"}],
+  ["soul_campfire",54,"3 Sticks, Soul Soil, 3 Acacia Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"acacia_wood"}],
+  ["soul_campfire",55,"3 Sticks, Soul Soil, 3 Dark Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"dark_oak_wood"}],
+  ["soul_campfire",56,"3 Sticks, Soul Soil, 3 Mangrove Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"mangrove_wood"}],
+  ["soul_campfire",57,"3 Sticks, Soul Soil, 3 Cherry Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"cherry_wood"}],
+  ["soul_campfire",58,"3 Sticks, Soul Soil, 3 Pale Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"pale_oak_wood"}],
+  ["soul_campfire",59,"3 Sticks, Soul Soil, 3 Poplar Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"poplar_wood"}],
+  ["soul_campfire",60,"3 Sticks, Soul Soil, 3 Stripped Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_oak_log"}],
+  ["soul_campfire",61,"3 Sticks, Soul Soil, 3 Stripped Spruce Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_spruce_log"}],
+  ["soul_campfire",62,"3 Sticks, Soul Soil, 3 Stripped Birch Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_birch_log"}],
+  ["soul_campfire",63,"3 Sticks, Soul Soil, 3 Stripped Jungle Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_jungle_log"}],
+  ["soul_campfire",64,"3 Sticks, Soul Soil, 3 Stripped Acacia Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_acacia_log"}],
+  ["soul_campfire",65,"3 Sticks, Soul Soil, 3 Stripped Dark Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_dark_oak_log"}],
+  ["soul_campfire",66,"3 Sticks, Soul Soil, 3 Stripped Mangrove Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_mangrove_log"}],
+  ["soul_campfire",67,"3 Sticks, Soul Soil, 3 Stripped Cherry Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_cherry_log"}],
+  ["soul_campfire",68,"3 Sticks, Soul Soil, 3 Stripped Pale Oak Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_pale_oak_log"}],
+  ["soul_campfire",69,"3 Sticks, Soul Soil, 3 Stripped Poplar Logs","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_poplar_log"}],
+  ["soul_campfire",70,"3 Sticks, Soul Soil, 3 Stripped Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_oak_wood"}],
+  ["soul_campfire",71,"3 Sticks, Soul Soil, 3 Stripped Spruce Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_spruce_wood"}],
+  ["soul_campfire",72,"3 Sticks, Soul Soil, 3 Stripped Birch Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_birch_wood"}],
+  ["soul_campfire",73,"3 Sticks, Soul Soil, 3 Stripped Jungle Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_jungle_wood"}],
+  ["soul_campfire",74,"3 Sticks, Soul Soil, 3 Stripped Acacia Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_acacia_wood"}],
+  ["soul_campfire",75,"3 Sticks, Soul Soil, 3 Stripped Dark Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_dark_oak_wood"}],
+  ["soul_campfire",76,"3 Sticks, Soul Soil, 3 Stripped Mangrove Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_mangrove_wood"}],
+  ["soul_campfire",77,"3 Sticks, Soul Soil, 3 Stripped Cherry Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_cherry_wood"}],
+  ["soul_campfire",78,"3 Sticks, Soul Soil, 3 Stripped Pale Oak Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_pale_oak_wood"}],
+  ["soul_campfire",79,"3 Sticks, Soul Soil, 3 Stripped Poplar Wood","c3"," S \nS#S\nLLL",{"S":"stick","#":"soul_soil","L":"stripped_poplar_wood"}],
+  ["soul_lantern",0,"Soul Torch + 8 Iron Nuggets","c3","XXX\nX#X\nXXX",{"X":"iron_nugget","#":"soul_torch"}],
+  ["soul_torch",0,"Coal + Stick + Soul Sand","c3","X\n#\nS",{"X":"coal","#":"stick","S":"soul_sand"}],
+  ["soul_torch",1,"Coal + Stick + Soul Soil","c3","X\n#\nS",{"X":"coal","#":"stick","S":"soul_soil"}],
+  ["soul_torch",2,"Charcoal + Stick + Soul Sand","c3","X\n#\nS",{"X":"charcoal","#":"stick","S":"soul_sand"}],
+  ["soul_torch",3,"Charcoal + Stick + Soul Soil","c3","X\n#\nS",{"X":"charcoal","#":"stick","S":"soul_soil"}],
+  ["spectral_arrow",0,"Arrow + 4 Glowstone Dust","c3"," # \n#X#\n # ",{"#":"glowstone_dust","X":"arrow"}],
+  ["spruce_boat",0,"5 Planks","c3","# #\n###",{"#":"spruce_planks"}],
+  ["spruce_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_spruce_log"}],
+  ["spruce_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_spruce_log"}],
+  ["spruce_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"spruce_planks","X":"stick"}],
+  ["spyglass",0,"Amethyst Shard + 2 Copper","c3"," # \n X \n X ",{"#":"amethyst_shard","X":"copper_ingot"}],
+  ["stick",0,"2 Oak Planks","c2","#\n#",{"#":"oak_planks"}],
+  ["stick",1,"2 Spruce Planks","c2","#\n#",{"#":"spruce_planks"}],
+  ["stick",2,"2 Birch Planks","c2","#\n#",{"#":"birch_planks"}],
+  ["stick",3,"2 Jungle Planks","c2","#\n#",{"#":"jungle_planks"}],
+  ["stick",4,"2 Acacia Planks","c2","#\n#",{"#":"acacia_planks"}],
+  ["stick",5,"2 Dark Oak Planks","c2","#\n#",{"#":"dark_oak_planks"}],
+  ["stick",6,"2 Mangrove Planks","c2","#\n#",{"#":"mangrove_planks"}],
+  ["stick",7,"2 Cherry Planks","c2","#\n#",{"#":"cherry_planks"}],
+  ["stick",8,"2 Pale Oak Planks","c2","#\n#",{"#":"pale_oak_planks"}],
+  ["stick",9,"2 Bamboo Planks","c2","#\n#",{"#":"bamboo_planks"}],
+  ["stick",10,"2 Crimson Planks","c2","#\n#",{"#":"crimson_planks"}],
+  ["stick",11,"2 Warped Planks","c2","#\n#",{"#":"warped_planks"}],
+  ["stick",12,"2 Poplar Planks","c2","#\n#",{"#":"poplar_planks"}],
+  ["stick",13,"2 Bamboo","c2","#\n#",{"#":"bamboo"}],
+  ["sticky_piston",0,"Piston + Slime Ball","c2","S\nP",{"S":"slime_ball","P":"piston"}],
+  ["stone_axe",0,"3 Cobblestone, 2 Sticks","c3","XX\nX#\n #",{"X":"cobblestone","#":"stick"}],
+  ["stone_hoe",0,"2 Cobblestone, 2 Sticks","c3","XX\n #\n #",{"X":"cobblestone","#":"stick"}],
+  ["stone_pickaxe",0,"3 Cobblestone, 2 Sticks","c3","XXX\n # \n # ",{"X":"cobblestone","#":"stick"}],
+  ["stone_shovel",0,"1 Cobblestone, 2 Sticks","c3","X\n#\n#",{"X":"cobblestone","#":"stick"}],
+  ["stone_spear",0,"1 Cobblestone, 2 Sticks","c3","  X\n # \n#  ",{"X":"cobblestone","#":"stick"}],
+  ["stone_sword",0,"2 Cobblestone, 1 Stick","c3","X\nX\n#",{"X":"cobblestone","#":"stick"}],
+  ["stonecutter",0,"3 Stone + Iron","c3"," I \n###",{"I":"iron_ingot","#":"stone"}],
+  ["target",0,"4 Redstone + Hay Bale","c3"," R \nRHR\n R ",{"R":"redstone","H":"hay_bale"}],
+  ["tinted_glass",0,"4 Amethyst Shards + Glass","c3"," S \nSGS\n S ",{"S":"amethyst_shard","G":"glass"}],
+  ["tnt",0,"5 Gunpowder + 4 Sand","c3","X#X\n#X#\nX#X",{"X":"gunpowder","#":"sand"}],
+  ["torch",0,"Coal + Stick","c2","X\n#",{"X":"coal","#":"stick"}],
+  ["torch",1,"Charcoal + Stick","c2","X\n#",{"X":"charcoal","#":"stick"}],
+  ["tripwire_hook",0,"Iron, Stick, Oak Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"oak_planks"}],
+  ["tripwire_hook",1,"Iron, Stick, Spruce Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"spruce_planks"}],
+  ["tripwire_hook",2,"Iron, Stick, Birch Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"birch_planks"}],
+  ["tripwire_hook",3,"Iron, Stick, Jungle Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"jungle_planks"}],
+  ["tripwire_hook",4,"Iron, Stick, Acacia Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"acacia_planks"}],
+  ["tripwire_hook",5,"Iron, Stick, Dark Oak Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"dark_oak_planks"}],
+  ["tripwire_hook",6,"Iron, Stick, Mangrove Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"mangrove_planks"}],
+  ["tripwire_hook",7,"Iron, Stick, Cherry Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"cherry_planks"}],
+  ["tripwire_hook",8,"Iron, Stick, Pale Oak Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"pale_oak_planks"}],
+  ["tripwire_hook",9,"Iron, Stick, Bamboo Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"bamboo_planks"}],
+  ["tripwire_hook",10,"Iron, Stick, Crimson Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"crimson_planks"}],
+  ["tripwire_hook",11,"Iron, Stick, Warped Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"warped_planks"}],
+  ["tripwire_hook",12,"Iron, Stick, Poplar Plank","c3","I\nS\n#",{"I":"iron_ingot","S":"stick","#":"poplar_planks"}],
+  ["turtle_helmet",0,"5 Turtle Scutes","c3","XXX\nX X",{"X":"turtle_scute"}],
+  ["warped_hanging_sign",0,"6 Stripped Logs + 2 Chains","c3","X X\n###\n###",{"X":"iron_chain","#":"stripped_warped_stem"}],
+  ["warped_shelf",0,"6 Stripped Logs","c3","###\n   \n###",{"#":"stripped_warped_stem"}],
+  ["warped_sign",0,"6 Planks + Stick","c3","###\n###\n X ",{"#":"warped_planks","X":"stick"}],
+  ["waxed_chiseled_copper",1,"2 Waxed Cut Copper Slabs","c3"," M \n M ",{"M":"waxed_cut_copper_slab"}],
+  ["waxed_exposed_chiseled_copper",1,"2 Waxed Exposed Cut Copper Slabs","c3"," M \n M ",{"M":"waxed_exposed_cut_copper_slab"}],
+  ["waxed_oxidized_chiseled_copper",1,"2 Waxed Oxidized Cut Copper Slabs","c3"," M \n M ",{"M":"waxed_oxidized_cut_copper_slab"}],
+  ["waxed_weathered_chiseled_copper",1,"2 Waxed Weathered Cut Copper Slabs","c3"," M \n M ",{"M":"waxed_weathered_cut_copper_slab"}],
+  ["white_banner",0,"6 White Wool + Stick","c3","###\n###\n | ",{"#":"white_wool","|":"stick"}],
+  ["white_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"white_dye"}],
+  ["white_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"white_dye"}],
+  ["wood_axe",0,"3 Oak Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"oak_planks","#":"stick"}],
+  ["wood_axe",1,"3 Spruce Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"spruce_planks","#":"stick"}],
+  ["wood_axe",2,"3 Birch Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"birch_planks","#":"stick"}],
+  ["wood_axe",3,"3 Jungle Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"jungle_planks","#":"stick"}],
+  ["wood_axe",4,"3 Acacia Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"acacia_planks","#":"stick"}],
+  ["wood_axe",5,"3 Dark Oak Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"dark_oak_planks","#":"stick"}],
+  ["wood_axe",6,"3 Mangrove Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"mangrove_planks","#":"stick"}],
+  ["wood_axe",7,"3 Cherry Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"cherry_planks","#":"stick"}],
+  ["wood_axe",8,"3 Pale Oak Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"pale_oak_planks","#":"stick"}],
+  ["wood_axe",9,"3 Bamboo Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"bamboo_planks","#":"stick"}],
+  ["wood_axe",10,"3 Crimson Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"crimson_planks","#":"stick"}],
+  ["wood_axe",11,"3 Warped Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"warped_planks","#":"stick"}],
+  ["wood_axe",12,"3 Poplar Planks, 2 Sticks","c3","XX\nX#\n #",{"X":"poplar_planks","#":"stick"}],
+  ["wood_hoe",0,"2 Oak Planks, 2 Sticks","c3","XX\n #\n #",{"X":"oak_planks","#":"stick"}],
+  ["wood_hoe",1,"2 Spruce Planks, 2 Sticks","c3","XX\n #\n #",{"X":"spruce_planks","#":"stick"}],
+  ["wood_hoe",2,"2 Birch Planks, 2 Sticks","c3","XX\n #\n #",{"X":"birch_planks","#":"stick"}],
+  ["wood_hoe",3,"2 Jungle Planks, 2 Sticks","c3","XX\n #\n #",{"X":"jungle_planks","#":"stick"}],
+  ["wood_hoe",4,"2 Acacia Planks, 2 Sticks","c3","XX\n #\n #",{"X":"acacia_planks","#":"stick"}],
+  ["wood_hoe",5,"2 Dark Oak Planks, 2 Sticks","c3","XX\n #\n #",{"X":"dark_oak_planks","#":"stick"}],
+  ["wood_hoe",6,"2 Mangrove Planks, 2 Sticks","c3","XX\n #\n #",{"X":"mangrove_planks","#":"stick"}],
+  ["wood_hoe",7,"2 Cherry Planks, 2 Sticks","c3","XX\n #\n #",{"X":"cherry_planks","#":"stick"}],
+  ["wood_hoe",8,"2 Pale Oak Planks, 2 Sticks","c3","XX\n #\n #",{"X":"pale_oak_planks","#":"stick"}],
+  ["wood_hoe",9,"2 Bamboo Planks, 2 Sticks","c3","XX\n #\n #",{"X":"bamboo_planks","#":"stick"}],
+  ["wood_hoe",10,"2 Crimson Planks, 2 Sticks","c3","XX\n #\n #",{"X":"crimson_planks","#":"stick"}],
+  ["wood_hoe",11,"2 Warped Planks, 2 Sticks","c3","XX\n #\n #",{"X":"warped_planks","#":"stick"}],
+  ["wood_hoe",12,"2 Poplar Planks, 2 Sticks","c3","XX\n #\n #",{"X":"poplar_planks","#":"stick"}],
+  ["wood_pickaxe",0,"3 Oak Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"oak_planks","#":"stick"}],
+  ["wood_pickaxe",1,"3 Spruce Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"spruce_planks","#":"stick"}],
+  ["wood_pickaxe",2,"3 Birch Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"birch_planks","#":"stick"}],
+  ["wood_pickaxe",3,"3 Jungle Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"jungle_planks","#":"stick"}],
+  ["wood_pickaxe",4,"3 Acacia Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"acacia_planks","#":"stick"}],
+  ["wood_pickaxe",5,"3 Dark Oak Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"dark_oak_planks","#":"stick"}],
+  ["wood_pickaxe",6,"3 Mangrove Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"mangrove_planks","#":"stick"}],
+  ["wood_pickaxe",7,"3 Cherry Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"cherry_planks","#":"stick"}],
+  ["wood_pickaxe",8,"3 Pale Oak Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"pale_oak_planks","#":"stick"}],
+  ["wood_pickaxe",9,"3 Bamboo Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"bamboo_planks","#":"stick"}],
+  ["wood_pickaxe",10,"3 Crimson Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"crimson_planks","#":"stick"}],
+  ["wood_pickaxe",11,"3 Warped Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"warped_planks","#":"stick"}],
+  ["wood_pickaxe",12,"3 Poplar Planks, 2 Sticks","c3","XXX\n # \n # ",{"X":"poplar_planks","#":"stick"}],
+  ["wood_shovel",0,"1 Oak Planks, 2 Sticks","c3","X\n#\n#",{"X":"oak_planks","#":"stick"}],
+  ["wood_shovel",1,"1 Spruce Planks, 2 Sticks","c3","X\n#\n#",{"X":"spruce_planks","#":"stick"}],
+  ["wood_shovel",2,"1 Birch Planks, 2 Sticks","c3","X\n#\n#",{"X":"birch_planks","#":"stick"}],
+  ["wood_shovel",3,"1 Jungle Planks, 2 Sticks","c3","X\n#\n#",{"X":"jungle_planks","#":"stick"}],
+  ["wood_shovel",4,"1 Acacia Planks, 2 Sticks","c3","X\n#\n#",{"X":"acacia_planks","#":"stick"}],
+  ["wood_shovel",5,"1 Dark Oak Planks, 2 Sticks","c3","X\n#\n#",{"X":"dark_oak_planks","#":"stick"}],
+  ["wood_shovel",6,"1 Mangrove Planks, 2 Sticks","c3","X\n#\n#",{"X":"mangrove_planks","#":"stick"}],
+  ["wood_shovel",7,"1 Cherry Planks, 2 Sticks","c3","X\n#\n#",{"X":"cherry_planks","#":"stick"}],
+  ["wood_shovel",8,"1 Pale Oak Planks, 2 Sticks","c3","X\n#\n#",{"X":"pale_oak_planks","#":"stick"}],
+  ["wood_shovel",9,"1 Bamboo Planks, 2 Sticks","c3","X\n#\n#",{"X":"bamboo_planks","#":"stick"}],
+  ["wood_shovel",10,"1 Crimson Planks, 2 Sticks","c3","X\n#\n#",{"X":"crimson_planks","#":"stick"}],
+  ["wood_shovel",11,"1 Warped Planks, 2 Sticks","c3","X\n#\n#",{"X":"warped_planks","#":"stick"}],
+  ["wood_shovel",12,"1 Poplar Planks, 2 Sticks","c3","X\n#\n#",{"X":"poplar_planks","#":"stick"}],
+  ["wooden_spear",0,"1 Oak Oak Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"oak_planks","#":"stick"}],
+  ["wooden_spear",1,"1 Oak Spruce Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"spruce_planks","#":"stick"}],
+  ["wooden_spear",2,"1 Oak Birch Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"birch_planks","#":"stick"}],
+  ["wooden_spear",3,"1 Oak Jungle Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"jungle_planks","#":"stick"}],
+  ["wooden_spear",4,"1 Oak Acacia Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"acacia_planks","#":"stick"}],
+  ["wooden_spear",5,"1 Oak Dark Oak Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"dark_oak_planks","#":"stick"}],
+  ["wooden_spear",6,"1 Oak Mangrove Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"mangrove_planks","#":"stick"}],
+  ["wooden_spear",7,"1 Oak Cherry Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"cherry_planks","#":"stick"}],
+  ["wooden_spear",8,"1 Oak Pale Oak Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"pale_oak_planks","#":"stick"}],
+  ["wooden_spear",9,"1 Oak Bamboo Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"bamboo_planks","#":"stick"}],
+  ["wooden_spear",10,"1 Oak Crimson Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"crimson_planks","#":"stick"}],
+  ["wooden_spear",11,"1 Oak Warped Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"warped_planks","#":"stick"}],
+  ["wooden_spear",12,"1 Oak Poplar Planks, 2 Sticks","c3","  X\n # \n#  ",{"X":"poplar_planks","#":"stick"}],
+  ["wood_sword",0,"2 Oak Planks, 1 Stick","c3","X\nX\n#",{"X":"oak_planks","#":"stick"}],
+  ["wood_sword",1,"2 Spruce Planks, 1 Stick","c3","X\nX\n#",{"X":"spruce_planks","#":"stick"}],
+  ["wood_sword",2,"2 Birch Planks, 1 Stick","c3","X\nX\n#",{"X":"birch_planks","#":"stick"}],
+  ["wood_sword",3,"2 Jungle Planks, 1 Stick","c3","X\nX\n#",{"X":"jungle_planks","#":"stick"}],
+  ["wood_sword",4,"2 Acacia Planks, 1 Stick","c3","X\nX\n#",{"X":"acacia_planks","#":"stick"}],
+  ["wood_sword",5,"2 Dark Oak Planks, 1 Stick","c3","X\nX\n#",{"X":"dark_oak_planks","#":"stick"}],
+  ["wood_sword",6,"2 Mangrove Planks, 1 Stick","c3","X\nX\n#",{"X":"mangrove_planks","#":"stick"}],
+  ["wood_sword",7,"2 Cherry Planks, 1 Stick","c3","X\nX\n#",{"X":"cherry_planks","#":"stick"}],
+  ["wood_sword",8,"2 Pale Oak Planks, 1 Stick","c3","X\nX\n#",{"X":"pale_oak_planks","#":"stick"}],
+  ["wood_sword",9,"2 Bamboo Planks, 1 Stick","c3","X\nX\n#",{"X":"bamboo_planks","#":"stick"}],
+  ["wood_sword",10,"2 Crimson Planks, 1 Stick","c3","X\nX\n#",{"X":"crimson_planks","#":"stick"}],
+  ["wood_sword",11,"2 Warped Planks, 1 Stick","c3","X\nX\n#",{"X":"warped_planks","#":"stick"}],
+  ["wood_sword",12,"2 Poplar Planks, 1 Stick","c3","X\nX\n#",{"X":"poplar_planks","#":"stick"}],
+  ["yellow_banner",0,"6 Yellow Wool + Stick","c3","###\n###\n | ",{"#":"yellow_wool","|":"stick"}],
+  ["yellow_stained_glass",0,"8 Glass + Dye","c3","###\n#X#\n###",{"#":"glass","X":"yellow_dye"}],
+  ["yellow_terracotta",0,"8 Terracotta + Dye","c3","###\n#X#\n###",{"#":"terracotta","X":"yellow_dye"}]
+  ].forEach(([id,i,label,t,rows,key])=>{const r=I[id]&&I[id].rec[i];if(!r||r.label!==label)return;
+    const W=t==="c2"?2:3,g=new Array(W*W).fill(null);rows.split("\n").forEach((row,y)=>{for(let x=0;x<row.length;x++)if(row[x]!==" ")g[y*W+x]=[key[row[x]],1]});r.t=t==="c2"?"c3":t;r.g=g});
+  Object.keys(old).forEach(id=>{const it=I[id],m=old[id].map(r=>{const j=it.rec.indexOf(r);return j<0?0:j});if(m.some((j,i)=>j!==i))RECMIG5[id]=m});
+})();
+// There is only one crafting type now ("Crafting"). Old 2x2 recipes become normal crafting recipes: their 4 slots move into the top-left of the 3x3 grid.
+// Where small recipes sit in the crafting grid (slot numbers 0-8, row by row): 1 item = middle, 2 = left + middle (side by side) or top + middle (one above the other),
+// 3 = top-left corner (0,1,3), 4 = the four top-left slots. Recipes with a real shape (diagonals, 3 in a row, ...) keep their shape.
+const SMALLPOS={1:[4],2:[3,4],3:[0,1,3],4:[0,1,3,4]};
+function smallGrid(items){const a=Array(9).fill(null),p=SMALLPOS[items.length];items.forEach((x,i)=>a[p[i]]=x);return a}
+function g9(g){if(!g||g.length!==4)return g;
+  const f=[0,1,2,3].filter(i=>g[i]),it=f.map(i=>g[i]);
+  if(f.length===2){const[a,b]=f;const a9=Array(9).fill(null);
+    if(a%2===b%2){a9[1]=it[0];a9[4]=it[1];return a9} // one above the other
+    if((a>>1)===(b>>1)){a9[3]=it[0];a9[4]=it[1];return a9} // side by side
+    return a===0?(a9[0]=it[0],a9[4]=it[1],a9):(a9[1]=it[0],a9[3]=it[1],a9)} // diagonal stays diagonal
+  return f.length&&f.length<=4?smallGrid(it):Array(9).fill(null)}
+Object.values(I).forEach(it=>(it.rec||[]).forEach(r=>{if(r.t==="c2")r.t="c3";if(r.g&&r.t==="c3")r.g=g9(r.g)}));
+// ---- Wool and beds (v6): ONE re-dye recipe with a dropdown (same mechanism as the Stick's wood dropdown) ----
+// "Wool + <Colour> Dye": the wool you start from can be any other wool colour (White is the default, first in the list).
+// Every bed gets the same: "Bed + <Colour> Dye" with a dropdown of the other bed colours. White Wool gets the recipe too (after "4 String").
+// Added before Raw Material, so the default recipe of an item does not change. Saved recipe numbers are mapped once (RECMIG6, recipe version 6).
+(function(){
+  const cols=["white","orange","magenta","light_blue","yellow","lime","pink","gray","light_gray","cyan","purple","blue","brown","green","red","black"]; // white first = the default
+  const cn=k=>I[k+"_dye"]?I[k+"_dye"].name.replace(/ Dye$/,""):k;
+  const add=(id,kind,label,gl)=>{const it=I[id],k=id.replace(/_(wool|bed)$/,"");if(!it||!I[k+"_dye"])return;
+    const srcs=cols.filter(c=>c!==k).map(c=>c+"_"+kind).filter(x=>I[x]);if(!srcs.length)return;
+    const tag=(kind==="wool"?"wl_":"bd_")+id;TAGS[tag]={n:kind==="wool"?"Wool":"Beds",base:null,items:srcs};
+    const old=it.rec.slice(),dye=k+"_dye",nm=cn(k);
+    const vars=srcs.map(x=>({label:I[x].name+" + "+nm+" Dye",out:1,in:{[x]:1,[dye]:1},gk:"dy",gl:gl+nm+" Dye",tg:[tag],tv:[x]}));
+    // a plain "Wool + Colour Dye" recipe that already exists is replaced by the group, otherwise the group goes before Raw Material
+    let at=it.rec.findIndex(r=>r.t!=="r"&&r.in&&Object.keys(r.in).length===2&&r.in[dye]&&r.in["white_"+kind]&&!r.gk),repl=at>=0;
+    if(repl)it.rec.splice(at,1,...vars);else{at=it.rec.findIndex(r=>r.t==="r");if(at<0)at=it.rec.length;it.rec.splice(at,0,...vars)}
+    const m=old.map(r=>{const j=it.rec.indexOf(r);return j<0?at:j});if(m.some((j,i)=>j!==i))RECMIG6[id]=m};
+  cols.forEach(k=>{add(k+"_wool","wool","","Wool + ");add(k+"_bed","bed","","Bed + ")});
+})();
+// Leather: Raw Material is the main recipe (4 Rabbit Hide stays as the other option). Saved picks are mapped to the new order.
+(function(){const it=I.leather;if(!it||!it.rec.length||it.rec[0].t==="r")return;
+  const old=it.rec.slice(),raw=old.filter(r=>r.t==="r"),rest=old.filter(r=>r.t!=="r");if(!raw.length)return;
+  it.rec=raw.concat(rest);const m=old.map(r=>it.rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG6.leather=m})();
+// Saved recipe picks from before recipe set v2 are mapped to the new recipe numbers (skipped for items whose recipes you edited yourself)
+// Raw Material is the main recipe for items that are normally gathered. Saved picks are mapped once (RECMIG7, recipe version 7).
+["white_wool","sandstone","red_sandstone","magma_cream","wet_sponge","terracotta","packed_ice","blue_ice","amethyst_block"].forEach(id=>{
+  const it=I[id];if(!it)return;const old=it.rec.slice(),raw=old.filter(r=>r.t==="r");if(!raw.length)return;
+  it.rec=raw.concat(old.filter(r=>r.t!=="r"));const m=old.map(r=>it.rec.indexOf(r));if(m.some((j,i)=>j!==i))RECMIG7[id]=m});
+function migSel(id,i,rv){rv=rv||0;if(rv>=RV)return i;
+  try{if(JSON.parse(localStorage.getItem("bb_over_v1")||"[]").some(x=>x.id==id&&x.ed))return i}catch(e){}
+  let j=i;if(rv<2){const m=RECMIG[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}
+  if(rv<3){const m=RECMIG3[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}
+  if(rv<4){const m=RECMIG4[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}
+  if(rv<5){const m=RECMIG5[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}
+  if(rv<6){const m=RECMIG6[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}
+  if(rv<7){const m=RECMIG7[id];if(m&&m[j]!=null&&m[j]>=0)j=m[j]}return j}
+// A recipe you pick is saved (bb_state_v1: sel + man) and stays until you press "Change back to default recipe".
+const manIds=()=>Object.keys(S.man).filter(id=>S.man[id]&&I[id]);
+function resetRecipe(id){delete S.sel[id];delete S.man[id];if(S.eff)delete S.eff[id]}
+function updRecBtn(){const b=$("recReset");if(!b)return;const n=manIds().length;b.hidden=!n;b.textContent="Change back to default recipe"+(n>1?" ("+n+")":"")}
 // Storage rules: edit here to change them
 const CHEST=27,DOUBLE=54;           // slots: chest = shulker box = 27, double chest = 54
 const STACK_16=["snowball","bucket","egg","sign","honey_bottle","banner","written_book","ender_pearl","armor_stand"];
@@ -1711,28 +3304,72 @@ const S={tab:0,list:{},sel:{},q:"",fuel:"coal",unit:"single",openSel:null,man:{}
 // Recipe in use for an item: your own pick (S.sel), else the inventory-based recommendation (S.eff, when the switch is on), else the first recipe
 const si=id=>(S.eff&&S.eff[id]!=null&&!S.man[id])?S.eff[id]:(S.sel[id]||0);
 // Recommended recipes: for every craftable item in the plan chain that you did not pick by hand, use the recipe whose ingredients your inventory covers best
-function recScore(r,id){if(r.t=="r")return 0;const ks=Object.keys(r.in).filter(k=>I[k]);if(!ks.length)return 0;
-  return ks.reduce((a,k)=>a+Math.min(S.have[k]||0,r.in[k])/r.in[k],0)/ks.length}
+const IVK="bb_invon_v1";
+S.invOn=true;try{S.invOn=localStorage.getItem(IVK)!=="0"}catch(e){}
+const haveQ=id=>S.invOn?(S.have&&S.have[id])||0:0; // what the plan may use from Your Inventory
+// What you own of an item, counting what it could be made from (e.g. 4 planks per log you own). Used to choose the wood for wood-type recipes.
+function haveEq(k,dep){let n=haveQ(k);dep=dep||0;const it=I[k];if(dep>=2||!it||!it.rec.length||S.base[k])return n;
+  const r=it.rec[0],ks=r&&r.t!=="r"?Object.keys(r.in||{}):[];if(ks.length!==1||!I[ks[0]])return n;
+  return n+haveEq(ks[0],dep+1)*(r.out||1)/r.in[ks[0]]}
+function recScore(r,id){if(r.t=="r"||r.cy)return 0; // cy = recipe that loops back on itself (ingot <-> block): never auto-picked
+  if((id=="cobblestone"||id=="cobbled_deepslate")&&r.t=="s")return 0; // never auto-pick Stone→Cobblestone (Stone smelts from Cobblestone: no loop)
+  const ks=Object.keys(r.in).filter(k=>I[k]);if(!ks.length)return 0;
+  if(r.gk) // wood variants: also count what you could make from logs / planks you own, but prefer what you own directly
+    return ks.reduce((a,k)=>a+Math.min(haveEq(k),r.in[k])/r.in[k]+.001*Math.min(haveQ(k),r.in[k])/r.in[k],0)/ks.length;
+  return ks.reduce((a,k)=>a+Math.min(haveQ(k),r.in[k])/r.in[k],0)/ks.length}
 function bestRec(id){const it=I[id];let b=S.sel[id]||0,bs=-1;it.rec.forEach((r,i)=>{const sc=recScore(r,id);if(sc>bs+1e-9){bs=sc;b=i}});return bs>0?b:(S.sel[id]||0)}
-function computeEff(){S.eff={};if(!S.auto||!S.have)return;const seen=new Set();
-  const go=id=>{const it=I[id];if(!it||seen.has(id))return;seen.add(id);if(!it.rec.length||S.base[id])return;
-    const i=S.man[id]?(S.sel[id]||0):bestRec(id);if(!S.man[id])S.eff[id]=i;const r=it.rec[i]||it.rec[0];if(!r||r.t=="r")return;for(const k in r.in)go(k)};
-  Object.keys(S.list).forEach(go)}
+// Recommended recipes v2: scores each recipe by how much of the REAL quantity needed you already own (not just one craft),
+// shares your stock between items (two items never both count the same stock), breaks ties by the cheaper recipe, and repeats
+// until the picks stop changing (a pick changes how much of the other items is needed).
+function computeEff(){S.eff={};if(!S.auto||!S.have)return;
+  const eqc={},heq=k=>eqc[k]!=null?eqc[k]:(eqc[k]=haveEq(k)),roots=Object.keys(S.list);
+  const cost=r=>Object.keys(r.in).reduce((a,k)=>a+r.in[k],0)/(r.out||1);
+  const scoreQ=(r,id,q,res)=>{if(r.t=="r"||r.cy)return 0;if((id=="cobblestone"||id=="cobbled_deepslate")&&r.t=="s")return 0;
+    const ks=Object.keys(r.in).filter(k=>I[k]);if(!ks.length)return 0;const crafts=Math.ceil(q/(r.out||1));
+    return ks.reduce((a,k)=>{const want=crafts*r.in[k],own=Math.max(0,(r.gk?heq(k):haveQ(k))-(res[k]||0));return a+Math.min(own,want)/want+(r.gk?.001*Math.min(haveQ(k),want)/want:0)},0)/ks.length};
+  for(let pass=0;pass<3;pass++){
+    const before=JSON.stringify(S.eff),eff={},need={},done={},res={},depth={};
+    const dep=id=>{if(depth[id]!=null)return depth[id];depth[id]=0;const it=I[id],r=it&&it.rec.length&&!S.base[id]&&it.rec[si(id)];if(!r||r.t=="r")return 0;let m=0;for(const k in r.in)if(I[k])m=Math.max(m,dep(k)+1);return depth[id]=m||1};
+    roots.forEach(id=>{need[id]=S.list[id]||0});
+    for(;;){
+      let id=null,bd=-1;for(const k in need)if(!done[k]){const d=dep(k);if(d>bd){bd=d;id=k}}
+      if(id==null)break;done[id]=1;
+      const it=I[id];if(!it||!it.rec.length||S.base[id])continue;
+      const q=Math.max(0,need[id]-haveQ(id));if(!q)continue;
+      let i=S.sel[id]||0;
+      if(!S.man[id]){let bs=0,bc=0,b=-1;
+        it.rec.forEach((r,j)=>{const sc=scoreQ(r,id,q,res);if(sc>bs+1e-9||(b>=0&&sc>0&&Math.abs(sc-bs)<=1e-9&&cost(r)<bc-1e-9)){bs=sc;bc=cost(r);b=j}});
+        if(b>=0)i=b;eff[id]=i}
+      const r=it.rec[i]||it.rec[0];if(!r||r.t=="r")continue;
+      const crafts=Math.ceil(q/(r.out||1));
+      for(const k in r.in){if(!I[k])continue;const want=crafts*r.in[k];need[k]=(need[k]||0)+want;res[k]=(res[k]||0)+Math.min(Math.max(0,(r.gk?heq(k):haveQ(k))-(res[k]||0)),want)}
+    }
+    S.eff=eff;if(JSON.stringify(eff)===before)break}
+}
 // Recipe types. Outline colours: crafting = green, stonecutter = cyan, smelting = orange
-const TYPES={c2:{n:"Crafting 2×2",k:"c"},c3:{n:"Crafting 3×3",k:"c"},s:{n:"Stonecutter",k:"s"},f:{n:"Smelting",k:"f"},i:{n:"Tool",k:"i"},r:{n:"Raw material",k:"r"},b:{n:"Brewing",k:"b"}};
-const EX3=/_slab$|_sword$|^arrow$|^bread$|^cookie$|^bucket$/; // 3-in-a-row recipes need the 3×3 grid
-function recT(r,id){if(r.t=="h")return"i"; /* old "Shears" type is now a Tool */if(r.t&&TYPES[r.t])return r.t;if(/^Strip/i.test(r.label))return"i";if(/^Smelt/i.test(r.label))return"f";
-  const tot=Object.values(r.in).reduce((a,b)=>a+b,0);return tot<=4&&!EX3.test(id)?"c2":"c3"}
+const TYPES={c3:{n:"Crafting",k:"c"},s:{n:"Stonecutter",k:"s"},f:{n:"Smelting",k:"f"},i:{n:"Tool",k:"i"},r:{n:"Raw material",k:"r"},b:{n:"Brewing",k:"b"}};
+const EX3=/_slab$|_sword$|^arrow$|^bread$|^cookie$|^bucket$/; // 3-in-a-row recipes are laid out in a row (small recipes without a saved grid use the top-left 2x2 slots)
+function recT(r,id){if(r.t=="c2")return"c3"; /* old 2x2 recipes are normal crafting now */if(r.t=="h")return"i"; /* old "Shears" type is now a Tool */if(r.t&&TYPES[r.t])return r.t;if(/^Strip/i.test(r.label))return"i";if(/^Smelt/i.test(r.label))return"f";
+  return"c3"}
 const SAW='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 1.6"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>';
 const FLAME='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1C9 4 12 5 12 9.500A4 4 0 0 1 4 9.500C4 8 4.800 6.800 5.500 6 6 7 6.800 7.300 7 6 7.200 4 7.500 2.500 8 1z" fill="currentColor"/></svg>';
+// Tool icons: the Minecraft textures (16×16) filled with one flat Tool colour (# = filled pixel). Water = water bucket, water surface left open
+const TOOLPX={
+  Axe:["................",".........##.....","........####....",".......#####....","......#######...","......#######...",".......#######..","........######..",".......###.##...","......###.......",".....###........","....###.........","...###..........","..###...........","..##............","................"],
+  Shovel:["................","................","...........###..","..........#####.",".........######.","........#######.",".........#####..","........#####...",".......###.#....","......###.......",".....###........","....###.........","..####..........","..###...........","...##...........","................"],
+  Hoe:["................",".......###......","......#####.....",".......#######..",".........#####..","..........####..",".........####...","........###.....",".......###......","......###.......",".....###........","....###.........","...###..........","..###...........","..##............","................"],
+  Shears:["................","................","........#####...",".......#####.#..","......#####.##..",".....#####.###..","....#####.####..","....###..#####..","...###...####...","...###..####....","...########.....","..#..#####......","..#..###........","...##...........","................","................"],
+  Water:["................",".....######.....","...##########...","..##........##..","..#..........#..","..###......###..","..############..","..############..","..############..","..############..","..############..","...##########...","...##########...","....########....",".....######.....","................"]};
+const toolIco=t=>{const g=TOOLPX[t];if(!g)return"";
+  const d=g.map((row,y)=>[...row.matchAll(/#+/g)].map(m=>`M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`).join("")).join("");
+  return `<svg class="tico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`};
 const recRow=(r,id)=>{const t=recT(r,id);
   const ins=Object.entries(r.in).filter(([k])=>I[k]).map(([k,v])=>`<span class="rvi" title="${I[k].name}">${icon(I[k])}<em>${v}</em></span>`).join('<span class="pl">+</span>');
-  return `<div class="rv">${ins}${(t=="i"||t=="h")&&recTool(r)?`<span class="pl">with</span><span class="tool">${POINT} ${recTool(r)}</span>`:""}${t=="r"?"":`<span class="ar">→</span>`}<span class="rvi" title="${I[id].name}">${icon(I[id])}<em>${r.out}</em></span></div>`};
-// Recipe as a Minecraft screen (Crafting 2×2 / 3×3, Furnace, Stonecutter, Brewing Stand). Slot positions are in pixels of the 176-wide GUI textures in textures/gui/
+  return `<div class="rv">${ins}${(t=="i"||t=="h")&&recTool(r)?`<span class="pl">with</span><span class="tool">${toolIco(recTool(r))||POINT} ${recTool(r)}</span>`:""}${t=="r"?"":`<span class="ar">→</span>`}<span class="rvi" title="${I[id].name}">${icon(I[id])}<em>${r.out}</em></span></div>`};
+// Recipe as a Minecraft screen (Crafting, Furnace, Stonecutter, Brewing Stand). Slot positions are in pixels of the 176-wide GUI textures in textures/gui/
 // (the player-inventory part of the screens is cropped away). The size is set by --g (1 = 176px wide, 2 = 352px wide) in the CSS.
 const G3=[0,1,2].flatMap(y=>[0,1,2].map(x=>[30+18*x,17+18*y]));
 const GUI={
-  c2:{img:"crafting2",w:88,h:73,ins:[[10,18],[28,18],[10,36],[28,36]],out:[66,28,16]},
   c3:{img:"crafting3",w:176,h:79,ins:G3,out:[120,31,24]},
   f:{img:"furnace",w:176,h:79,ins:[[56,17]],fuel:[56,53],out:[112,31,24]},
   s:{img:"stonecutter",w:176,h:79,ins:[[56,35]],out:[112,31,24]},
@@ -1749,12 +3386,13 @@ function recGui(r,id,t){const g=GUI[t],ents=Object.entries(r.in).filter(([k])=>I
     if(pot)g.bot.forEach(p=>{h+=gs(p,16,pot[0],pot[1])});
     if(I.blaze_powder)h+=gs(g.fuel,16,"blaze_powder",1)}
   else{let sl=r.g||guiSlots(r,g.ins.length);
-    if(!r.g&&t==="c3"&&sl.length===1)sl=[null,null,null,null,sl[0]]; // a single item sits in the middle of the grid
+    if(r.g&&t==="c3")sl=g9(r.g);
+    if(!r.g&&t==="c3"&&(sl.length===1||(sl.length>1&&sl.length<=4&&!EX3.test(id))))sl=smallGrid(sl); // small recipes without a saved shape: see SMALLPOS
     sl.forEach((x,i)=>{if(x&&I[x[0]]&&g.ins[i])h+=gs(g.ins[i],16,x[0],x[1])});
     if(t==="f"&&I[S.fuel])h+=gs(g.fuel,16,S.fuel,1);
     if(g.out)h+=gs(g.out,g.out[2],id,r.out)}
-  return `<div class="gui gui-${g.img}" style="width:calc(${g.w}px*var(--g));height:calc(${g.h}px*var(--g))">${h}</div>`+(t==="b"?`<div class="gout">Result: ${icon(I[id])}<b>${I[id].name}</b></div>`:"")}
-const recVis=(r,id)=>{const t=recT(r,id);return GUI[t]?`<div class="guiw${t==="c2"?" sm":""}">${recGui(r,id,t)}</div>`:recRow(r,id)};
+  return `<div class="gui gui-${g.img}" style="width:calc(${g.w}px*var(--g));height:calc(${g.h}px*var(--g))">${h}</div>`}
+const recVis=(r,id)=>{const t=recT(r,id);return GUI[t]?`<div class="guiw">${recGui(r,id,t)}</div>`+(t==="b"?`<div class="gout">Result: ${icon(I[id])}<b>${I[id].name}</b></div>`:""):recRow(r,id)};
 function qty(n,id){const u=S.unit,z=stackOf(id);if(u=="single")return""+n;
   const parts=[];let r=n;
   if(u=="double"||u=="shulker"){const cap=(u=="double"?DOUBLE:CHEST)*z,b=Math.floor(r/cap);
@@ -1762,21 +3400,59 @@ function qty(n,id){const u=S.unit,z=stackOf(id);if(u=="single")return""+n;
   const st=z>1?Math.floor(r/z):0;if(st){parts.push(st+" stack"+(st>1?"s":""));r-=st*z}
   if(r||!parts.length)parts.push(""+r);return parts.join(" + ")}
 const subTxt=(n,id)=>S.unit=="single"?stk(n,id):n+" items";
-const recOpt=(r,id,i,sel)=>`<button type="button" class="rec pk t-${TYPES[recT(r,id)].k} ${sel?"sel":""}" data-pick="${id}|${i}"><b>${r.label}</b><span class="tb">${typeIcon(recT(r,id))} ${typeName(r,id)}</span>${recVis(r,id)}</button>`;
+// ---- Wood dropdown (planks / wooden slabs / logs): UI helpers ----
+const gOf=(it,i)=>{const r=it.rec[i];if(!r||!r.gk)return null;const a=[];it.rec.forEach((x,j)=>{if(x.gk===r.gk)a.push(j)});return a};
+// What the recipe window lists: one entry per plain recipe and one per wood group (shown with the chosen variant, else the first)
+function recEntries(it,sel){const seen={},out=[];
+  it.rec.forEach((r,i)=>{if(!r.gk){out.push({i,gk:null,idx:[i]});return}
+    if(seen[r.gk])return;seen[r.gk]=1;const idx=gOf(it,i);out.push({i:idx.includes(sel)?sel:idx[0],gk:r.gk,idx})});
+  return out}
+const findVar=(it,gk,tv)=>it.rec.findIndex(x=>x.gk===gk&&x.tv.every((v,k)=>v===tv[k]));
+const tagBtn=(id,i,k)=>{const r=I[id].rec[i],cur=r.tv[k];
+  return `<button type="button" class="tpb" data-tp="${id}|${i}|${k}" aria-haspopup="listbox" aria-expanded="false" title="Choose the ${TAGS[r.tg[k]].n.toLowerCase()} to use">${icon(I[cur])}<span>${I[cur].name}</span><i>▾</i></button>`};
+const tagBar=(id,i)=>{const r=I[id].rec[i];return `<span class="tps">${r.tg.map((t,k)=>(r.tg.length>1?`<em>${TAGS[t].n}</em>`:"")+tagBtn(id,i,k)).join("")}</span>`};
+let TP=null;
+function tpClose(){const p=document.getElementById("tpop");if(p)p.remove();TP=null;document.querySelectorAll(".tpb[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"))}
+function tpOpen(btn){tpClose();const [id,i,k]=btn.dataset.tp.split("|"),it=I[id],r=it.rec[+i];if(!r||!r.tg)return;
+  const tag=r.tg[+k],cur0=r.tv[+k];let h="",last=null;
+  TAGS[tag].items.forEach(x=>{const hd=tagHead(tag,x);if(hd!==last){last=hd;if(hd)h+=`<div class="tph">${hd}</div>`}
+    const own=haveQ(x);
+    h+=`<button type="button" role="option" class="tpo${x===cur0?" on":""}" aria-selected="${x===cur0}" data-tv="${x}">${icon(I[x])}<span>${I[x].name}</span>${own?`<small>${own} owned</small>`:""}</button>`});
+  const p=document.createElement("div");p.id="tpop";p.className="tpop";p.setAttribute("role","listbox");p.innerHTML=h;
+  (btn.closest("dialog")||document.body).appendChild(p);
+  const b=btn.getBoundingClientRect();p.style.minWidth=Math.max(b.width,230)+"px";
+  const pw=p.offsetWidth,left=Math.max(8,Math.min(b.left,innerWidth-pw-8)),below=innerHeight-b.bottom-10,above=b.top-10,up=below<240&&above>below;
+  p.style.maxHeight=Math.max(140,Math.min(380,up?above:below))+"px";p.style.left=left+"px";
+  if(up)p.style.bottom=(innerHeight-b.top+4)+"px";else p.style.top=(b.bottom+4)+"px";
+  TP={id,i:+i,k:+k};btn.setAttribute("aria-expanded","true");
+  const on=p.querySelector(".tpo.on");if(on)p.scrollTop=Math.max(0,on.offsetTop-p.clientHeight/2+on.offsetHeight/2);
+  (on||p.querySelector(".tpo")).focus({preventScroll:true})}
+function tpPick(val){if(!TP)return;const {id,i,k}=TP,it=I[id],r=it.rec[i];if(!r)return tpClose();
+  const tv=r.tv.slice();tv[k]=val;const j=findVar(it,r.gk,tv);tpClose();if(j<0)return;
+  S.sel[id]=j;S.man[id]=true;S.openSel=null;refresh();if($("dlg").open&&cur===id)drawRec()}
+const recOpt=(r,id,i,sel)=>`<button type="button" class="rec pk t-${TYPES[recT(r,id)].k} ${sel?"sel":""}" data-pick="${id}|${i}"><b>${r.label}</b><span class="tb">${isWait(r,id)?CLOCK:typeIcon(recT(r,id),recTool(r))} ${typeName(r,id)}</span>${recVis(r,id)}</button>`;
 const recPicker=id=>{const it=I[id],sel=si(id),open=S.openSel==id;
   return `<div class="rsw"><button class="btn rsb" type="button" data-rs="${id}" aria-expanded="${open}">Recipe: ${it.rec[sel].label}${S.auto&&!S.man[id]&&it.rec.length>1?" (auto)":""} ${open?"▴":"▾"}</button>${open?`<div class="rsl">${it.rec.map((r,i)=>recOpt(r,id,i,i==sel)).join("")}</div>`:""}</div>`};
 const recTool=r=>r.tool==="none"?"":r.t=="h"?"Shears":r.t=="r"?"":(r.tool||"Axe");
-const typeName=(r,id)=>{const t=recT(r,id);return t=="i"?"Tool"+(recTool(r)?" · "+recTool(r)+(recTool(r)=="Shears"?" · left-click":" · right-click"):""):TYPES[t].n};
+// Recipes that just happen over time (copper weathering, coral drying out): shown as "Time" with a clock, not as a Tool
+const isWait=(r,id)=>recT(r,id)=="i"&&r.tool==="none"&&/^(Weathers over time|Dries out)$/.test(r.glab||r.label);
+const CLOCK='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const typeName=(r,id)=>{const t=recT(r,id);if(isWait(r,id))return"Time";return t=="i"?"Tool"+(recTool(r)?" · "+recTool(r)+(recTool(r)=="Water"?"":recTool(r)=="Shears"?" · left-click":" · right-click"):""):TYPES[t].n};
 const POINT='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1l8 7-3.500.600 2 4-1.800.900-2-4L4 12z" fill="currentColor"/></svg>';
 const PICK='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.500 6C4.500 2.500 11.500 2.500 14.500 6l-1.600 1C10.800 4.800 5.200 4.800 3.100 7zM7 6.500h2L10.200 15H5.800z" fill="currentColor"/></svg>';
 const BREW='<svg class="ti" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 1h4v1H9v3l3.500 7.500A2 2 0 0 1 10.700 15H5.300a2 2 0 0 1-1.800-2.500L7 5V2H6z" fill="currentColor"/></svg>';
-const typeIcon=t=>t=="i"||t=="h"?POINT:t=="r"?PICK:t=="s"?SAW:t=="f"?FLAME:t=="b"?BREW:`<span class="gi g${t[1]}">${"<i></i>".repeat(t[1]*t[1])}</span>`;
+const typeIcon=(t,tool)=>t=="i"||t=="h"?toolIco(tool)||POINT:t=="r"?PICK:t=="s"?SAW:t=="f"?FLAME:t=="b"?BREW:`<span class="gi g${t[1]}">${"<i></i>".repeat(t[1]*t[1])}</span>`;
 // Fuel: 1 fuel item smelts this many items. Fuel is counted as one unit in the plan.
 S.rcol={};try{S.rcol=JSON.parse(localStorage.getItem("bb_rcol_v1")||"{}")||{}}catch(e){}
-S.steps=false;try{S.steps=localStorage.getItem("bb_steps_v1")=="1"}catch(e){}
+S.steps=true;try{var _sv=localStorage.getItem("bb_steps_v1");if(_sv!==null)S.steps=_sv=="1"}catch(e){}
 const FUEL={coal:{burn:8},charcoal:{burn:8},coal_block:{burn:80},dried_kelp_block:{burn:20},blaze_rod:{burn:12},lava_bucket:{burn:100},oak_log:{burn:1.5},oak_planks:{burn:1.5},bamboo_block:{burn:1.5},oak_slab:{burn:.75},stick:{burn:.5},bamboo:{burn:.25}};
 function setFuel(k){S.fuel=k;const b=I[k];I.__fuel={id:"__fuel",name:"Fuel: "+b.name,tab:-1,col:b.col,img:"textures/items/fuel.png",rec:[],stack:b.stack||64}}
-setFuel("coal");
+setFuel("coal");S.ufuel="coal";S.fuelMan=false;S.fauto=false;
+// Recommended fuel: the one your inventory covers best; on a tie, the least wasted burn. null = you own no fuel
+function bestFuel(smelts,own){let best=null,bc=0,bw=0;
+  for(const k in FUEL){const o=own(k);if(o<=0||!I[k])continue;const need=Math.ceil(smelts/FUEL[k].burn),c=Math.min(o,need)/need,w=need*FUEL[k].burn-smelts;
+    if(c>bc+1e-9||(c>bc-1e-9&&w<bw)){best=k;bc=c;bw=w}}
+  return best}
 const fmt=x=>Math.round(x*10)/10; // list: id->amount, sel: id->recipe index
 // Both pages share this file. Elements that exist only on the other page become harmless detached stand-ins.
 const GH={};const $=id=>document.getElementById(id)||(GH[id]||(GH[id]=(()=>{const g=document.createElement("dialog");g.showModal=g.close=()=>{};return g})()));
@@ -1808,18 +3484,22 @@ function drawGrid(){
 }
 function calc(){
   computeEff();const raw={};
-  const go=(id,q)=>{const it=I[id];if(!it)return;if(!it.rec.length||(it.rec[si(id)]||{}).t=="r"){raw[id]=(raw[id]||0)+q;return}
-    const r=it.rec[si(id)];const n=Math.ceil(q/r.out);
-    for(const k in r.in)go(k,n*r.in[k])};
+  const go=(id,q,P)=>{const it=I[id];if(!it)return;if(!it.rec.length||(it.rec[si(id)]||{}).t=="r"||(P&&P[id])){raw[id]=(raw[id]||0)+q;return} // P: items above in this chain (a recipe loop counts the item as raw)
+    const r=it.rec[si(id)];const n=Math.ceil(q/r.out),P2=Object.assign({},P,{[id]:1});
+    for(const k in r.in)go(k,n*r.in[k],P2)};
   for(const id in S.list)go(id,S.list[id]);
   return raw;
 }
+// Materials plan page: show a recipe as ingredient chips with the total needed for the amount in the list
+function recChips(id,r){const e=Object.entries(r.in||{});if(r.t=="r"||!e.length)return"";const n=Math.ceil(S.list[id]/r.out);
+  return e.map(([k,q])=>`<span class="lci">${icon(I[k])}<b>${q*n}</b> ${I[k].name}</span>`).join("")}
 function drawSide(){
+  computeEff();
   const allIds=Object.keys(S.list),lq=(S.lq||"").trim().toLowerCase(),ids=lq?allIds.filter(id=>I[id].name.toLowerCase().includes(lq)):allIds;
   const lqi=document.getElementById("lq");if(lqi)lqi.hidden=!allIds.length;
   document.querySelectorAll("#grid .slot[data-id]").forEach(s=>s.classList.toggle("has",!!S.list[s.dataset.id]));
   $("list").innerHTML=ids.length?ids.map(id=>{const it=I[id];const r=it.rec[si(id)];
-    return `<div class="row">${icon(it)}<div class="t">${it.name}${r?`<small>${it.rec.length>1?`<button class="lnk" type="button" data-rec="${id}">${r.label} ▾</button>`:r.label}</small>`:''}</div><input class="qn" type="number" min="0" value="${S.list[id]}" data-set="${id}" aria-label="Amount of ${it.name}"><button class="x" data-rm="${id}" aria-label="Remove ${it.name}">×</button></div>`}).join(""):`<p class="empty">${allIds.length?"No items in your list match your search.":"Nothing yet. Click an item to add it."}</p>`;
+    return `<div class="row">${icon(it)}<div class="t">${it.name}${r?((c)=>c?`<div class="lcis">${c}${it.rec.length>1?`<button class="lnk" type="button" data-rec="${id}" aria-label="Change recipe for ${it.name}" title="${r.label}">Change ▾</button>`:""}</div>`:`<small>${it.rec.length>1?`<button class="lnk" type="button" data-rec="${id}">${r.label} ▾</button>`:r.label}</small>`)(PAGE=="plan"?recChips(id,r):""):''}</div><input class="qn" type="number" min="0" value="${S.list[id]}" data-set="${id}" aria-label="Amount of ${it.name}"><button class="x" data-rm="${id}" aria-label="Remove ${it.name}">×</button></div>`}).join(""):`<p class="empty">${allIds.length?"No items in your list match your search.":"Nothing yet. Click an item to add it."}</p>`;
   const hd=document.querySelector("aside h2");if(hd)hd.innerHTML="Build list"+(allIds.length?` <span class="bcount">(${allIds.length} ${allIds.length==1?"item":"items"})</span>`:"");
   const pc=document.getElementById("planCount");if(pc)pc.textContent=allIds.length?"("+allIds.length+")":"";
   const raw=calc();const rk=Object.keys(raw).sort((a,b)=>raw[b]-raw[a]);
@@ -1838,12 +3518,12 @@ function openDlg(id){
 }
 function drawRec(){
   if(RE.on){RE.draw();return}
-  const it=I[cur];const bar=`<div class="edbar"><button class="btn" type="button" data-ed="edit">✎ Edit recipes</button><span class="hint" style="margin:0">Fix a recipe by clicking its slots.</span></div>`;let html="";
+  const it=I[cur];const bar=`<div class="edbar"><button class="btn" type="button" data-ed="edit">✎ Edit recipes</button><span class="hint" style="margin:0">Fix a recipe by clicking its slots.</span>${S.man[cur]?`<button class="btn" type="button" data-defrec="${cur}" title="Forget your pick and use the default recipe again">Change back to default recipe</button>`:""}</div>`;let html="";
   if(!it.rec.length){html=`<p>${it.name} is a raw material. There is no recipe, so you gather it directly.</p>`}
   else{
     const sel=si(cur);
     const txt=r=>Object.keys(r.in).length?Object.entries(r.in).map(([k,v])=>`${v} × ${I[k]?I[k].name:k}`).join(", ")+` → ${r.out} × ${it.name}`:`${r.out} × ${it.name}`;
-    html=it.rec.map((r,i)=>`<label class="rec t-${TYPES[recT(r,cur)].k}"><input type="radio" name="rc" value="${i}" ${i==sel?'checked':''}><b>${r.label}</b><span class="tb">${typeIcon(recT(r,cur))} ${typeName(r,cur)}</span>${recVis(r,cur)}<small>${txt(r)}</small></label>`).join("")+(it.rec.length<2?`<p class="stack">This item has only one recipe.</p>`:"");
+    html=recEntries(it,sel).map(({i,gk,idx})=>{const r=it.rec[i];return `<label class="rec t-${TYPES[recT(r,cur)].k}"><input type="radio" name="rc" value="${i}" ${(gk?idx.includes(sel):i==sel)?'checked':''}><b>${gk?r.gl:r.label}</b>${gk?tagBar(cur,i):""}<span class="tb">${isWait(r,cur)?CLOCK:typeIcon(recT(r,cur),recTool(r))} ${typeName(r,cur)}</span>${recVis(r,cur)}<small>${txt(r)}</small></label>`}).join("")+(it.rec.length<2?`<p class="stack">This item has only one recipe.</p>`:"");
   }
   if(it.custom)html+=`<button class="btn del" id="delC" type="button">Delete this custom item</button>`;
   $("pRec").innerHTML=bar+html;
@@ -1856,20 +3536,32 @@ grid.onclick=e=>{const s=e.target.closest(".slot");if(s){if(S.del)hideItem(s.dat
 grid.oncontextmenu=e=>{const s=e.target.closest(".slot");if(!s)return;e.preventDefault();if(!S.del){commitEdit();openDlg(s.dataset.id)}};
 
 $("pRec").onchange=e=>{if(e.target.name=="rc"){S.sel[cur]=+e.target.value;S.man[cur]=true;refresh();$("dlg").close()}};
+// ---- Wood dropdown events ----
+document.addEventListener("click",e=>{const b=e.target.closest(".tpb");
+  if(b){e.preventDefault();const was=b.getAttribute("aria-expanded")==="true";tpClose();if(!was)tpOpen(b);return}
+  const o=e.target.closest(".tpo");if(o){tpPick(o.dataset.tv);return}
+  if(TP&&!e.target.closest("#tpop"))tpClose()});
+document.addEventListener("keydown",e=>{if(!TP)return;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();tpClose();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){const o=[...document.querySelectorAll("#tpop .tpo")],i=o.indexOf(document.activeElement);
+    if(o.length){e.preventDefault();o[Math.max(0,Math.min(o.length-1,i+(e.key==="ArrowDown"?1:-1)))].focus()}}},true);
+addEventListener("resize",tpClose);
+document.addEventListener("scroll",e=>{if(TP&&!(e.target.closest&&e.target.closest("#tpop")))tpClose()},true);
+
 
 // ---- Recipe editor (v9): used by the recipe window and by Add a block/item ----
 // Click a slot: choose an item. Right-click: amount. Drag a filled slot: move / swap. Double-click: duplicate into the next empty slot. Small red x: clear the slot.
-const EDTY=[["c2","Crafting 2×2"],["c3","Crafting 3×3"],["f","Smelting"],["s","Stonecutter"],["b","Brewing"],["i","Tool"],["r","Raw material"]];
-const CAPG={c2:4,c3:9,f:1,s:1,b:2,i:1,r:0};
+const EDTY=[["c3","Crafting"],["f","Smelting"],["s","Stonecutter"],["b","Brewing"],["i","Tool"],["r","Raw material"]];
+const CAPG={c3:9,f:1,s:1,b:2,i:1,r:0};
 const inFromG=c=>{const m={};(c.g||[]).forEach(x=>{if(x&&I[x[0]]&&x[1]>0)m[x[0]]=(m[x[0]]||0)+x[1]});return m};
-function layoutG(items,t){ // put a flat list of [id,n] into the slots of type t
+function layoutG(items,t,id){ // put a flat list of [id,n] into the slots of type t
   const cap=CAPG[t];if(t==="b"){const ing=items.find(x=>!isPotion(x[0])),pot=items.find(x=>isPotion(x[0]));return[ing||null,pot||null]}
-  const a=Array(cap).fill(null);if(t==="c3"&&items.length===1)a[4]=items[0];else items.slice(0,cap).forEach((x,i)=>a[i]=x);return a}
+  const a=Array(cap).fill(null);if(t==="c3"&&(items.length===1||(items.length>1&&items.length<=4&&!(id&&EX3.test(id)))))return smallGrid(items);else items.slice(0,cap).forEach((x,i)=>a[i]=x);return a}
 function toWork(r,id){const t=recT(r,id),c={label:r.label,out:r.out||1,t,tool:r.t==="h"?"Shears":r.tool};
-  if(r.g)c.g=r.g.map(x=>x?[x[0],x[1]]:null);
+  if(r.g){c.g=r.g.map(x=>x?[x[0],x[1]]:null);if(t==="c3")c.g=g9(c.g)}
   else if(t==="b"){const e=Object.entries(r.in),a=e.find(([k])=>!isPotion(k)),b=e.find(([k])=>isPotion(k));c.g=[a?[a[0],a[1]]:null,b?[b[0],b[1]]:null]}
   else if(t==="r")c.g=[];
-  else c.g=layoutG(guiSlots(r,Math.max(CAPG[t],1)).map(x=>[x[0],x[1]]),t);
+  else c.g=layoutG(guiSlots(r,Math.max(CAPG[t],1)).map(x=>[x[0],x[1]]),t,id);
   return c}
 // recipe name used when the name box is left empty, e.g. "4 Planks, 2 Sticks"
 const autoLabel=(c,inp,n)=>c.t==="r"?"Raw material":Object.keys(inp).length?Object.entries(inp).map(([k,v])=>v+" "+(v>1&&!/s$/i.test(I[k].name)?I[k].name+"s":I[k].name)).join(", "):"Recipe "+(n+1);
@@ -1898,8 +3590,8 @@ function mkEditor(host,cfg){
       if(t==="b"){h+=slot(g.ins[0],16,i,0,c.g[0],"slot",false);g.bot.forEach(p=>{h+=slot(p,16,i,1,c.g[1],"slot",false)});if(I.blaze_powder)h+=gs(g.fuel,16,"blaze_powder",1)}
       else{g.ins.forEach((p,k)=>{h+=slot(p,16,i,k,c.g[k],"slot",true)});if(t==="f"&&I[S.fuel])h+=gs(g.fuel,16,S.fuel,1);h+=slot(g.out,g.out[2],i,0,[null,c.out],"out")}
       return `<div class="guiw${t==="c2"?" sm":""}"><div class="gui gui-${g.img}" style="width:calc(${g.w}px*var(--g));height:calc(${g.h}px*var(--g))">${h}</div></div>`+(t==="b"?`<div class="gout">Result: ${icon(cfg.item())}<b>${cfg.item().name}</b></div>`:"")}
-    const tools=["Axe","Shovel","Hoe","Shears","none"];
-    return `<div class="rv ed">${t==="i"?chip(i,0,c.g[0],"slot","Click to choose an item · right-click for amount")+`<span class="pl">with</span><select class="rtool" data-ed="tool" data-i="${i}" aria-label="Tool">${tools.map(x=>`<option value="${x}" ${(c.tool||"Axe")===x?"selected":""}>${x==="none"?"No tool":x}</option>`).join("")}</select>`:""}${t==="r"?"":`<span class="ar">→</span>`}${chip(i,0,[null,c.out],"out","Click to change how many it makes")}</div>`+(t==="r"?`<p class="hint" style="margin:4px 0 0">No ingredients: you gather it directly (for example with Silk Touch).</p>`:"")}
+    const tools=["Axe","Shovel","Hoe","Shears","Water","none"];
+    return `<div class="rv ed">${t==="i"?chip(i,0,c.g[0],"slot","Click to choose an item · right-click for amount")+`<span class="pl">with</span>${toolIco(c.tool||"Axe")}<select class="rtool" data-ed="tool" data-i="${i}" aria-label="Tool">${tools.map(x=>`<option value="${x}" ${(c.tool||"Axe")===x?"selected":""}>${x==="none"?"No tool":x}</option>`).join("")}</select>`:""}${t==="r"?"":`<span class="ar">→</span>`}${chip(i,0,[null,c.out],"out","Click to change how many it makes")}</div>`+(t==="r"?`<p class="hint" style="margin:4px 0 0">No ingredients: you gather it directly (for example with Silk Touch).</p>`:"")}
   E.draw=()=>{
     const html=`<div class="edbar"><b>${cfg.title||"Editing recipes"}</b><span class="hint" style="margin:0">Left-click a slot: choose an item. Right-click: change the amount (0 clears it). Hold and drag an item to move it. Double-click to duplicate. × clears a slot.</span></div>`+
      E.recs.map((c,i)=>`<div class="rec ed t-${TYPES[c.t].k}" data-i="${i}"><div class="rbh"><input class="rl" data-ed="label" data-i="${i}" value="${esc(c.label)}" placeholder="Recipe name (empty = filled in for you)" aria-label="Recipe name"><button class="x" type="button" data-ed="del" data-i="${i}" aria-label="Delete recipe" title="Delete this recipe">×</button></div>
@@ -1914,6 +3606,7 @@ function mkEditor(host,cfg){
       const r={label:(c.label||"").trim()||autoLabel(c,inp,n),out:Math.max(1,Math.floor(+c.out)||1),in:c.t==="r"?{}:inp,t:c.t};
       if(c.t==="i")r.tool=c.tool||"Axe";
       if(GUI[c.t])r.g=c.g.map(x=>x&&x[0]&&x[1]>0?[x[0],x[1]]:null);
+      if(c.gk&&c.snap===JSON.stringify([c.t,c.out,c.tool||"",c.g])){r.gk=c.gk;r.glab=r.label}
       out.push(r)}
     if(!out.length&&!(cfg.allowEmpty&&cfg.allowEmpty())){E.msg=cfg.emptyMsg||"Keep at least one recipe.";E.draw();return null}
     return out};
@@ -1951,7 +3644,7 @@ function mkEditor(host,cfg){
     if((e.key==="Enter"||e.key===" ")&&e.target.matches("[role=button][data-ed]")){e.preventDefault();E.act(e.target,"click")}
     else if((e.key==="Delete"||e.key==="Backspace")&&e.target.matches(".gs.ed.full[data-ed=slot]")){e.preventDefault();const c=E.recs[+e.target.dataset.i];if(c){c.g[+e.target.dataset.s]=null;E.msg="";E.draw()}}});
   host.addEventListener("input",e=>{const t=e.target;if(E.on&&t.dataset&&t.dataset.ed==="label")E.recs[+t.dataset.i].label=t.value});
-  host.addEventListener("change",e=>{const t=e.target;if(E.on&&t.dataset&&t.dataset.ed==="tool")E.recs[+t.dataset.i].tool=t.value});
+  host.addEventListener("change",e=>{const t=e.target;if(E.on&&t.dataset&&t.dataset.ed==="tool"){E.recs[+t.dataset.i].tool=t.value;E.draw()}});
   // ---- hold and drag ----
   host.addEventListener("dragstart",e=>e.preventDefault()); // the item images must not start the browser's own image drag
   let dr=null;
@@ -1982,12 +3675,18 @@ function persistRecs(id){const it=I[id];
 const RE=mkEditor($("pRec"),{
   item:()=>I[cur],saveLabel:"Save recipes",canReset:()=>!!I[cur].rec0,allowEmpty:()=>!I[cur].rec.length,emptyMsg:"Keep at least one recipe, or use Reset to default.",
   onCancel:()=>drawRec(),
-  onSave:out=>{const it=I[cur];if(!it.rec0&&!it.custom)it.rec0=it.rec;it.rec=out;persistRecs(cur);
+  onSave:out=>{const it=I[cur];if(!it.rec0&&!it.custom)it.rec0=it.rec;
+    // a wood recipe you did not touch goes back to its full set of woods; one you changed becomes a plain recipe
+    out=out.reduce((a,r)=>{if(!r.gk)return a.concat([r]);const vs=it.rec.filter(x=>x.gk===r.gk);
+      if(!vs.length){delete r.gk;delete r.glab;return a.concat([r])}
+      if(r.glab&&r.glab!==vs[0].gl)vs.forEach(v=>{v.gl=r.glab});return a.concat(vs)},[]);
+    it.rec=out;ensureRaw(it);persistRecs(cur);
     if((S.sel[cur]||0)>=out.length)S.sel[cur]=0;RE.on=false;refresh();drawRec()},
   onReset:()=>{const it=I[cur];if(it.rec0){it.rec=it.rec0;delete it.rec0}
     const o=loadO().filter(x=>x.id!=cur||x.img).map(x=>{if(x.id==cur){delete x.rec;delete x.ed}return x});saveO(o);
     RE.on=false;S.sel[cur]=0;refresh();drawRec()}});
-$("pRec").addEventListener("click",e=>{const b=e.target.closest("[data-ed=edit]");if(b&&!RE.on){e.preventDefault();RE.start(I[cur].rec.map(r=>toWork(r,cur)))}});
+$("pRec").addEventListener("click",e=>{const b=e.target.closest("[data-ed=edit]");if(b&&!RE.on){e.preventDefault();const it=I[cur];RE.start(recEntries(it,si(cur)).map(({i})=>{const r=it.rec[i],c=toWork(r,cur);if(r.gk){c.label=r.gl;c.gk=r.gk;c.snap=JSON.stringify([c.t,c.out,c.tool||"",c.g])}return c}))}});
+$("pRec").addEventListener("click",e=>{const b=e.target.closest("[data-defrec]");if(!b||RE.on)return;resetRecipe(b.dataset.defrec);refresh();drawRec()});
 $("dlg").addEventListener("close",()=>{RE.on=false});
 $("dClose").onclick=()=>$("dlg").close();
 let bdDown=null;document.addEventListener("pointerdown",e=>{bdDown=e.target},true);
@@ -1995,11 +3694,12 @@ $("dlg").addEventListener("click",e=>{if(e.target==$("dlg")&&bdDown==$("dlg"))$(
 $("lq").oninput=e=>{S.lq=e.target.value;drawSide()};
 $("list").onclick=e=>{const rb=e.target.closest("[data-rec]");if(rb){openDlg(rb.dataset.rec);return}const b=e.target.closest("[data-rm]");if(b){delete S.list[b.dataset.rm];refresh()}};
 $("clear").onclick=()=>{S.list={};refresh()};
+$("recReset").onclick=()=>{const n=manIds().length;if(!n)return;if(!confirm(n==1?"Change the recipe you picked back to its default?":"Change all "+n+" recipes you picked back to their defaults?"))return;S.sel={};S.man={};S.eff={};refresh()};
 // ---- Custom items (Add a block/item) ----
 const CK="bb_custom_v1";
 const loadC=()=>{try{return JSON.parse(localStorage.getItem(CK)||"[]")}catch(e){return[]}};
 const saveC=a=>{try{localStorage.setItem(CK,JSON.stringify(a));return true}catch(e){return false}};
-function regC(c){d(c.id,c.name,c.tab==null?10:c.tab,c.col,c.rec);if(!BOARD.includes(c.id))BOARD.push(c.id);I[c.id].custom=true;if(c.img)I[c.id].img=c.img}
+function regC(c){d(c.id,c.name,c.tab==null?10:c.tab,c.col,c.rec);ensureRaw(I[c.id]);if(!BOARD.includes(c.id))BOARD.push(c.id);I[c.id].custom=true;if(c.img)I[c.id].img=c.img}
 const nd=$("nd");let nImg="";
 const ingBtn=id=>`${icon(I[id])}<span>${I[id].name}</span>`;
 // Add a block/item uses the same recipe editor as the recipe window (slots, drag, x, double-click)
@@ -2078,13 +3778,15 @@ function build(){
   Object.values(nodes).forEach(n=>n.need=n.build);
   const edges=[];
   Object.values(nodes).sort((a,b)=>b.d-a.d).forEach(n=>{
-    n.total=n.need;n.have=Math.min(S.have[n.id]||0,n.need);n.need-=n.have;if(isRaw(n.id))return;const r=I[n.id].rec[si(n.id)];
+    n.total=n.need;n.have=Math.min(haveQ(n.id),n.need);n.need-=n.have;if(isRaw(n.id))return;const r=I[n.id].rec[si(n.id)];
     n.crafts=Math.ceil(n.need/r.out);n.left=n.crafts*r.out-n.need;n.ins=[];
     for(const k in r.in){if(!nodes[k])continue;const q=n.crafts*r.in[k];nodes[k].need+=q;n.ins.push([k,q]);edges.push([k,n.id])}
   });
-  let smelts=0;const F=FUEL[S.fuel];
-  Object.values(nodes).forEach(n=>{if(!isRaw(n.id)&&recT(I[n.id].rec[si(n.id)],n.id)=="f"){smelts+=n.crafts;n.fuelUse=n.crafts/F.burn}});
-  if(smelts){nodes.__fuel={id:"__fuel",d:0,build:0,need:Math.ceil(smelts/F.burn),smelts,burn:F.burn};Object.values(nodes).forEach(n=>{if(n.fuelUse)edges.push(["__fuel",n.id])})}
+  let smelts=0;const smelting=Object.values(nodes).filter(n=>!isRaw(n.id)&&recT(I[n.id].rec[si(n.id)],n.id)=="f");smelting.forEach(n=>smelts+=n.crafts);
+  const own=k=>haveQ(k)-((nodes[k]&&nodes[k].have)||0); // inventory left over after the plan's own use of that item
+  const bf=S.auto&&!S.fuelMan&&smelts?bestFuel(smelts,own):null;S.fauto=!!bf;setFuel(bf||S.ufuel);const F=FUEL[S.fuel];
+  smelting.forEach(n=>n.fuelUse=n.crafts/F.burn);
+  if(smelts){const total=Math.ceil(smelts/F.burn),have=Math.max(0,Math.min(own(S.fuel),total));nodes.__fuel={id:"__fuel",d:0,build:0,total,have,need:total-have,smelts,burn:F.burn};Object.values(nodes).forEach(n=>{if(n.fuelUse)edges.push(["__fuel",n.id])})}
   PL={nodes,edges};
 }
 let HV=null;                       // card under the mouse (hover preview)
@@ -2114,7 +3816,7 @@ function drawExtras(crafts){const el=$("extras");if(!el)return;
    :`<span class="xl">Extras you'll end up with:</span>`+ex.map(n=>`<span class="xchip" title="${I[n.id].name}: ${n.left} left over">${icon(I[n.id])}<b>+${n.left}</b><span>${I[n.id].name}</span></span>`).join("")+`<button class="xbtn" type="button" data-x="1">Hide</button>`}
 if($("extras"))$("extras").onclick=e=>{if(!e.target.closest("[data-x]"))return;xHide=!xHide;try{localStorage.setItem(XK,xHide?"1":"0")}catch(x){}plan()};
 function plan(){
-  saveS();if(!document.getElementById("flow"))return;{const pe=document.getElementById("planEmpty");if(pe)pe.hidden=!!Object.keys(S.list).length}build();const N=Object.values(PL.nodes);
+  saveS();updRecBtn();if(!document.getElementById("flow"))return;{const pe=document.getElementById("planEmpty");if(pe)pe.hidden=!!Object.keys(S.list).length}build();if(S.fshown!==S.fuel+S.fauto)fuelRender();const N=Object.values(PL.nodes);
   const hasItems=N.length>0;
   $("plan").hidden=!hasItems;if(!hasItems)return;
   const raws=N.filter(n=>isRaw(n.id)),crafts=N.filter(n=>!isRaw(n.id));
@@ -2122,7 +3824,7 @@ function plan(){
   const extras=crafts.filter(n=>n.left>0).length;
   const tools=[...new Set(N.filter(n=>n.id!="__fuel"&&I[n.id].rec.length&&!S.base[n.id]&&["i","h"].includes(recT(selRec(n.id),n.id))).map(n=>recTool(selRec(n.id))))].filter(Boolean);
   const slots=raws.reduce((t,n)=>t+Math.ceil(n.need/stackOf(n.id)),0);
-  $("stats").innerHTML=`<span><b>${raws.length}</b> base materials</span><span><b>${crafts.length}</b> crafting steps</span><span><b>${dn(raws)}/${raws.length}</b> gathered</span><span><b>${dn(crafts)}/${crafts.length}</b> crafted</span>${extras?`<span><b>${extras}</b> with leftovers</span>`:""}${tools.length?`<span>Tools needed: <b>${tools.join(", ")}</b></span>`:""}<span>Gather storage: <b>${slots}</b> slots = <b>${Math.ceil(slots/CHEST)}</b> chest/shulker box${Math.ceil(slots/CHEST)>1?"es":""} or <b>${Math.ceil(slots/DOUBLE)}</b> double chest${Math.ceil(slots/DOUBLE)>1?"s":""}</span>`;
+  $("stats").innerHTML=`<span><b>${raws.length}</b> base materials</span><span><b>${crafts.length}</b> crafting steps</span><span><b>${dn(raws)}/${raws.length}</b> gathered</span><span><b>${dn(crafts)}/${crafts.length}</b> crafted</span>${extras?`<span><b>${extras}</b> with leftovers</span>`:""}${tools.length?`<span>Tools needed: <b>${tools.map(x=>toolIco(x)+" "+x).join(", ")}</b></span>`:""}<span>Gather storage: <b>${slots}</b> slots. Fits in either <b>${Math.ceil(slots/CHEST)}</b> chest${Math.ceil(slots/CHEST)>1?"s":""} (27 slots each) or <b>${Math.ceil(slots/DOUBLE)}</b> double chest${Math.ceil(slots/DOUBLE)>1?"s":""} (54 each). A shulker box holds 27 too.</span>`;
   drawExtras(crafts);
   document.querySelectorAll("#units [data-u]").forEach(b=>b.setAttribute("aria-selected",b.dataset.u==S.unit));
   $("vFlow").setAttribute("aria-selected",S.view=="flow");$("vFlow").innerHTML=`<span>${S.steps?"Step-by-Step":"Flow"}</span><span class="mini" data-on="${S.steps?1:0}" aria-hidden="true"><i></i></span>`;$("vFlow").title=S.view=="flow"?"Click to switch between Flow (0) and Step-by-Step (1)":"Open Flow / Step-by-Step";$("vList").setAttribute("aria-selected",S.view=="list");$("vHave").setAttribute("aria-selected",S.view=="have");
@@ -2157,25 +3859,27 @@ function plan(){
     const dm=n=>pHit(n.id)?"":" dim";
     const gcard=n=>`<div class="sc raw${S.done[n.id]?" done":""}${dm(n)}">${chk(n)}${icon(I[n.id])}<div class="sn"><b>${I[n.id].name}</b><small>${subTxt(n.need,n.id)||"&nbsp;"}</small></div><span class="pill">${qty(n.need,n.id)}</span></div>`;
     const row=(n,html,tk,rt)=>{const x=[n.build>0?`<span class="g">● ${n.build} for the build</span>`:"",n.left>0?`<span class="o">● +${n.left} leftover</span>`:""].join("");
-      return `<div class="sc st${tk?" t-"+tk:""}${S.done[n.id]?" done":""}${dm(n)}">${chk(n)}${rt?`<div class="tb">${typeIcon(rt.t)} ${rt.name}</div>`:""}<div class="sb"><div class="sl">${html}</div></div>${x?`<div class="sx">${x}</div>`:""}</div>`};
+      return `<div class="sc st${tk?" t-"+tk:""}${S.done[n.id]?" done":""}${dm(n)}"${hasPic(n.id)?` data-show="${n.id}"`:""}>${chk(n)}${rt?`<div class="tb">${rt.name=="Time"?CLOCK:typeIcon(rt.t,rt.tool)} ${rt.name}</div>`:""}<div class="sb"><div class="sl">${html}</div></div>${x?`<div class="sx">${x}</div>`:""}${hasPic(n.id)?`<button class="lnk srb" type="button" aria-expanded="${!!RO[n.id]}">${RO[n.id]?"Hide recipe ▴":"Show recipe ▾"}</button>${RO[n.id]?`<div class="srec">${recVis(selRec(n.id),n.id)}</div>`:""}`:""}</div>`};
     const fu=PL.nodes.__fuel,max2=Math.max(0,...N.map(n=>n.d));const secs=[];
     for(let d=1;d<=max2;d++){
       const a=N.filter(n=>n.d==d&&!isRaw(n.id)&&n.crafts>0);const out=[];
-      if(d==1&&fu&&fu.need>0)out.push(row(fu,w("Treat")+chip(fu.need,S.fuel)+w("as")+chip(fu.need*fu.burn,null,"Fuel"),"f",{name:"Fuel",t:"f"}));
+      if(d==1&&fu&&fu.total>0)out.push(row(fu,w("Treat")+chip(fu.total,S.fuel)+w("as")+chip(fu.total*fu.burn,null,"Fuel"),"f",{name:"Fuel",t:"f"}));
       a.forEach(n=>{
         const r=selRec(n.id),t=recT(r,n.id),tool=recTool(r),ins=n.ins.filter(x=>x[1]>0).map(([k,q])=>chip(q,k)),o=chip(n.crafts*r.out,n.id),I2=join(ins);
         let h;
         if(t=="f")h=w("Use a furnace to smelt")+I2+w("into")+o+w("using")+chip(n.crafts,null,"Fuel");
         else if(t=="s")h=w("Use a stonecutter to cut")+I2+w("into")+o;
         else if(t=="b")h=w("Brew")+I2+w("into")+o;
-        else if(t=="i"&&/^Strip/i.test(r.label))h=w("Right click on")+I2+w("with "+(tool?"an "+esc(tool):"an Axe")+" to strip it into")+o;
-        else if(t=="i"&&tool)h=w((tool=="Shears"?"Left click on":"Right click on"))+I2+w("with "+(/^[AEIOU]/i.test(tool)?"an ":"a ")+esc(tool)+" to get")+o;
+        else if(t=="i"&&/^Strip/i.test(r.label))h=w("Right click on")+I2+w("with an")+toolIco(tool||"Axe")+w(esc(tool||"Axe")+" to strip it into")+o;
+        else if(t=="i"&&tool=="Water")h=w("Put")+I2+w("in")+toolIco(tool)+w("water to get")+o;
+        else if(t=="i"&&tool)h=w((tool=="Shears"?"Left click on":"Right click on"))+I2+w("with "+(/^[AEIOU]/i.test(tool)?"an":"a"))+toolIco(tool)+w(esc(tool)+" to get")+o;
+        else if(isWait(r,n.id))h=w("Wait")+I2+w("to turn into")+o;
         else h=w("Craft")+I2+w("into")+o;
-        out.push(row(n,h,TYPES[t].k,{name:typeName(r,n.id),t}));
+        out.push(row(n,h,TYPES[t].k,{name:typeName(r,n.id),t,tool}));
       });
       if(out.length){const cl=!!S.rcol[d];secs.push(`<div class="rnd${cl?" closed":""}"><button type="button" class="rh" data-rnd="${d}" aria-expanded="${!cl}"><span><i class="chev" aria-hidden="true">▾</i> ${colName(d)}</span><span>${out.length}</span></button><div class="rbody"${cl?" hidden":""}>${out.join("")}</div></div>`)}
     }
-    $("flow").innerHTML=`<div class="insgrid"><section class="inscol"><h3 class="inh">Gather <span>${gather.length}</span></h3>${gather.map(gcard).join("")||'<p class="hint">Nothing to gather.</p>'}${place.length?`<h3 class="inh" style="margin-top:14px">Place in build <span>${place.length}</span></h3>`+place.map(gcard).join(""):""}</section><section class="inscol"><h3 class="inh">Instructions <span>${secs.length?N.filter(n=>!isRaw(n.id)&&n.crafts>0).length+(fu&&fu.need>0?1:0):0}</span></h3>${secs.join("")||'<p class="hint">Nothing to craft.</p>'}</section></div>`;
+    $("flow").innerHTML=`<div class="insgrid"><section class="inscol"><h3 class="inh">Gather <span>${gather.length}</span></h3>${gather.map(gcard).join("")||'<p class="hint">Nothing to gather.</p>'}${place.length?`<h3 class="inh" style="margin-top:14px">Place in build <span>${place.length}</span></h3>`+place.map(gcard).join(""):""}</section><section class="inscol"><h3 class="inh">Instructions <span>${secs.length?N.filter(n=>!isRaw(n.id)&&n.crafts>0).length+(fu&&fu.total>0?1:0):0}</span></h3>${secs.join("")||'<p class="hint">Nothing to craft.</p>'}</section></div>`;
     return;
   }
   $("flow").className="flow"+(S.only?" fmode":"")+(S.anim?" enter":"");$("flow").style.minWidth="";
@@ -2184,14 +3888,14 @@ function plan(){
   const ch=hlSet();
   const card=n=>{
     const it=I[n.id],raw=isRaw(n.id),later=n.total-n.build,rt=raw?null:recT(it.rec[si(n.id)],n.id);
-    return `<div class="card ${raw?"raw":"cr t-"+TYPES[rt].k} ${n.id!="__fuel"&&n.need==0?"got":""} ${S.done[n.id]?"done":""} ${ch&&!ch.has(n.id)?"dim":""} ${S.focus==n.id?"on":""}" data-id="${n.id}"><button class="eye${S.only==n.id?" act":""}" type="button" data-eye="${n.id}" aria-pressed="${S.only==n.id}" title="${S.only==n.id?"Show everything again":"Focus mode: show only this chain"}" aria-label="Focus mode"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M1.5 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/>${S.only==n.id?'<path d="M3 3l18 18" stroke="currentColor" stroke-width="2.400"/>':''}</svg></button>
-${raw?"":`<div class="tb">${typeIcon(rt)} ${typeName(it.rec[si(n.id)],n.id)}</div>`}
-<div class="ch${S.unit=="single"?"":" long"}"><input type="checkbox" data-chk="${n.id}" ${S.done[n.id]?"checked":""} aria-label="Done">${icon(it)}<b>${n.id=="__fuel"?`Fuel: ${icon(I[S.fuel],"ico fmini")} ${I[S.fuel].name}`:it.name}</b><span class="pill">${qty(n.need,n.id)}</span></div>
+    return `<div class="card ${raw?"raw":"cr t-"+TYPES[rt].k} ${n.need==0?"got":""} ${S.done[n.id]?"done":""} ${ch&&!ch.has(n.id)?"dim":""} ${S.focus==n.id?"on":""}" data-id="${n.id}"><button class="eye${S.only==n.id?" act":""}" type="button" data-eye="${n.id}" aria-pressed="${S.only==n.id}" title="${S.only==n.id?"Show everything again":"Focus mode: show only this chain"}" aria-label="Focus mode"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M1.5 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/>${S.only==n.id?'<path d="M3 3l18 18" stroke="currentColor" stroke-width="2.400"/>':''}</svg></button>
+${raw?"":`<div class="tb">${isWait(it.rec[si(n.id)],n.id)?CLOCK:typeIcon(rt,recTool(it.rec[si(n.id)]))} ${typeName(it.rec[si(n.id)],n.id)}</div>`}
+<div class="ch${S.unit=="single"?"":" long"}"><input type="checkbox" data-chk="${n.id}" ${S.done[n.id]?"checked":""} aria-label="Done">${raw||!hasPic(n.id)?`${icon(it)}<b>${n.id=="__fuel"?`Fuel: ${icon(I[S.fuel],"ico fmini")} ${I[S.fuel].name}`:it.name}</b>`:`<button class="shr" type="button" data-show="${n.id}" title="Show recipe">${icon(it)}<b>${it.name}</b></button>`}<span class="pill">${qty(n.need,n.id)}</span></div>
 <small>${[subTxt(n.need,n.id),raw?"":`${n.crafts} craft${n.crafts>1?"s":""}`].filter(Boolean).join(" · ")||"&nbsp;"}</small>
 ${n.have?`<div class="bl"><span class="hv">● ${n.have} already have${n.need==0?" (covered)":""}</span></div>`:""}
 ${isDirect(n)?`<div class="bl"><span class="g">● all placed in the build</span></div>`:""}
 ${raw?"":`<div class="chips">${n.ins.filter(x=>x[1]>0).map(([k,q])=>`<span class="chip">${icon(I[k])}<b>${q}</b> ${I[k].name}</span>`).join("")}</div>`}
-${raw?"":`<div class="bl">${n.build?`<span class="g">● ${n.build} for the build</span>`:""}${later?`<span>● ${later} for later crafts</span>`:""}${n.left?`<span class="o">● +${n.left} leftover</span>`:""}${rt=="f"?`<span class="fu">● ${n.crafts} smelts ≈ ${fmt(n.fuelUse)} ${I.__fuel.name.slice(6)}</span>`:""}${(rt=="i"||rt=="h")&&recTool(it.rec[si(n.id)])?`<span class="tl">● tool needed: ${recTool(it.rec[si(n.id)])} (not used up)</span>`:""}</div>`}
+${raw?"":`<div class="bl">${n.build?`<span class="g">● ${n.build} for the build</span>`:""}${later?`<span>● ${later} for later crafts</span>`:""}${n.left?`<span class="o">● +${n.left} leftover</span>`:""}${rt=="f"?`<span class="fu">● ${n.crafts} smelts ≈ ${fmt(n.fuelUse)} ${I.__fuel.name.slice(6)}</span>`:""}${(rt=="i"||rt=="h")&&recTool(it.rec[si(n.id)])?`<span class="tl">● tool needed: ${toolIco(recTool(it.rec[si(n.id)]))} ${recTool(it.rec[si(n.id)])} (not used up)</span>`:""}</div>`}
 ${n.id=="__fuel"?`<div class="bl"><span>● ${n.smelts} smelts in total</span><span>● 1 burns ${n.burn} smelts</span></div>`:""}
 <div class="ca">${it.rec.length>1&&!S.base[n.id]?recPicker(n.id):""}${!raw?`<button class="btn" data-base="${n.id}">Use as base</button>`:""}${raw&&S.base[n.id]?`<button class="btn" data-unbase="${n.id}">Break down</button>`:""}</div></div>`;
   };
@@ -2217,9 +3921,14 @@ function arrows(){
   svg.innerHTML=p;
 }
 addEventListener("resize",()=>{if(S.view=="flow")arrows()});
+const RO={}; // Step-by-Step lines whose recipe is open
+const hasPic=id=>id!="__fuel"&&!!GUI[recT(selRec(id),id)]; // only recipes with a picture (not Tool or Time)
+function showRecipe(id){const r=selRec(id),d=document.createElement("dialog");d.className="rshow";
+  d.innerHTML=`<div class="mh">${icon(I[id])}<div><h3>${I[id].name}</h3><small>${r.label}</small></div><button class="x close" type="button" aria-label="Close">×</button></div><div class="mb">${recVis(r,id)}</div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest(".close"))d.close()};d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()}
 $("flow").addEventListener("click",e=>{
   const t=e.target;
-  if(t.closest("[data-chk]")||t.closest("select"))return;
+  if(t.closest("[data-chk]")||t.closest("select")||t.closest(".tps"))return;
   const rn=t.closest("[data-rnd]");if(rn){const d=rn.dataset.rnd;if(S.rcol[d])delete S.rcol[d];else S.rcol[d]=1;try{localStorage.setItem("bb_rcol_v1",JSON.stringify(S.rcol))}catch(e){}plan();return}
   const fc=t.closest("[data-fcol]");if(fc){const k="f"+fc.dataset.fcol,col=fc.closest(".col"),cl=!S.rcol[k];
     if(cl)S.rcol[k]=1;else delete S.rcol[k];try{localStorage.setItem("bb_rcol_v1",JSON.stringify(S.rcol))}catch(e){}
@@ -2227,9 +3936,11 @@ $("flow").addEventListener("click",e=>{
     const t0=performance.now(),tick=()=>{arrows();if(performance.now()-t0<400)requestAnimationFrame(tick)};requestAnimationFrame(tick);return}
   const ey=t.closest("[data-eye]");if(ey){const id=ey.dataset.eye;S.only=S.only==id?null:id;S.focus=null;S.anim=true;HV=null;plan();return}
   const rs=t.closest("[data-rs]");if(rs){openDlg(rs.dataset.rs);return}
+  const dr=t.closest("[data-defrec]");if(dr){resetRecipe(dr.dataset.defrec);S.openSel=null;refresh();return}
   const pk=t.closest("[data-pick]");if(pk){const [pid,pi]=pk.dataset.pick.split("|");S.sel[pid]=+pi;S.man[pid]=true;S.openSel=null;refresh();return}
   const b=t.closest("[data-base]");if(b){S.base[b.dataset.base]=true;plan();return}
   const u=t.closest("[data-unbase]");if(u){delete S.base[u.dataset.unbase];plan();return}
+  const sh=t.closest("[data-show]");if(sh){const id=sh.dataset.show;if(S.steps){if(RO[id])delete RO[id];else RO[id]=1;plan()}else showRecipe(id);return}
   const c=t.closest(".card");if(c){S.focus=S.focus==c.dataset.id?null:c.dataset.id;HV=S.focus?null:c.dataset.id;fbar();applyHL()}
 });
 $("flow").addEventListener("change",e=>{
@@ -2246,26 +3957,26 @@ $("vFlow").onclick=()=>{if(S.view=="flow")S.steps=!S.steps;S.view="flow";try{loc
 $("resetP").onclick=()=>{S.done={};S.base={};S.focus=null;S.only=null;plan()};
 loadC().forEach(regC);
 const SK="bb_state_v1";
-function saveS(){try{localStorage.setItem(SK,JSON.stringify({list:S.list,sel:S.sel,base:S.base,done:S.done,fuel:S.fuel,unit:S.unit,have:S.have,man:S.man,auto:S.auto}))}catch(e){}}
-try{if(!sessionStorage.getItem("bb_sess")){sessionStorage.setItem("bb_sess","1");const o=JSON.parse(localStorage.getItem(SK)||"{}");localStorage.setItem(SK,JSON.stringify({fuel:o.fuel,unit:o.unit}))}}catch(e){}
+function saveS(){try{localStorage.setItem(SK,JSON.stringify({list:S.list,sel:S.sel,base:S.base,done:S.done,fuel:S.ufuel,fm:S.fuelMan,unit:S.unit,have:S.have,man:S.man,auto:S.auto,rv:RV}))}catch(e){}}
 (function loadS(){try{const o=JSON.parse(localStorage.getItem(SK)||"{}");
   for(const k of ["list","sel","base","done"]){const src=o[k]||{};for(const id in src){if(!I[id])continue;
     if(k=="list"){const n=Math.floor(+src[id]);if(n>0)S.list[id]=n}
-    else if(k=="sel"){if(I[id].rec[+src[id]])S.sel[id]=+src[id]}
+    else if(k=="sel"){const j=migSel(id,+src[id],o.rv);if(I[id].rec[j])S.sel[id]=j}
     else S[k][id]=true}}
-  if(o.fuel&&FUEL[o.fuel])setFuel(o.fuel);if(["double","shulker","stack","single"].includes(o.unit))S.unit=o.unit}catch(e){}})();
+  if(o.fuel&&FUEL[o.fuel]){setFuel(o.fuel);S.ufuel=o.fuel}S.fuelMan=!!o.fm;if(["double","shulker","stack","single"].includes(o.unit))S.unit=o.unit}catch(e){}})();
 $("fuelSel").innerHTML=Object.keys(FUEL).map(k=>`<option value="${k}">${I[k].name} (${FUEL[k].burn} smelts)</option>`).join("");$("fuelSel").value=S.fuel;
 $("units").onclick=e=>{const b=e.target.closest("[data-u]");if(b){S.unit=b.dataset.u;plan()}};
 $("fuelIco").innerHTML='<img class="ico tex" src="textures/items/fuel.png" alt="">';
 const fuelTxt=k=>`${I[k].name} (${FUEL[k].burn} smelts)`;
-const fuelRender=()=>{$("fuelPick").innerHTML=`<button type="button" class="fbtn" aria-haspopup="listbox" aria-expanded="false">${icon(I[S.fuel])}<span>${fuelTxt(S.fuel)}</span><i>▾</i></button><div class="flist" role="listbox" hidden>${Object.keys(FUEL).map(k=>`<button type="button" role="option" aria-selected="${k==S.fuel}" data-fk="${k}" class="${k==S.fuel?"on":""}">${icon(I[k])}<span>${fuelTxt(k)}</span></button>`).join("")}</div>`};
+const fuelRender=()=>{S.fshown=S.fuel+S.fauto;$("fuelSel").value=S.fuel;$("fuelPick").innerHTML=`<button type="button" class="fbtn" aria-haspopup="listbox" aria-expanded="false">${icon(I[S.fuel])}<span>${fuelTxt(S.fuel)}${S.fauto?" (auto)":""}</span><i>▾</i></button><div class="flist" role="listbox" hidden>${Object.keys(FUEL).map(k=>`<button type="button" role="option" aria-selected="${k==S.fuel}" data-fk="${k}" class="${k==S.fuel?"on":""}">${icon(I[k])}<span>${fuelTxt(k)}</span></button>`).join("")}</div>`};
 const fuelClose=()=>{const l=$("fuelPick").querySelector(".flist");if(l&&!l.hidden){l.hidden=true;$("fuelPick").querySelector(".fbtn").setAttribute("aria-expanded","false")}};
 fuelRender();
 $("fuelPick").onclick=e=>{e.stopPropagation();const o=e.target.closest("[data-fk]");
- if(o){setFuel(o.dataset.fk);$("fuelSel").value=S.fuel;fuelRender();refresh();return}
+ if(o){pickFuel(o.dataset.fk);return}
  if(e.target.closest(".fbtn")){const l=$("fuelPick").querySelector(".flist"),open=l.hidden;l.hidden=!open;$("fuelPick").querySelector(".fbtn").setAttribute("aria-expanded",open)}};
 document.addEventListener("click",fuelClose);document.addEventListener("keydown",e=>{if(e.key=="Escape")fuelClose()});
-$("fuelSel").onchange=e=>{setFuel(e.target.value);fuelRender();refresh()};
+function pickFuel(k){S.ufuel=k;S.fuelMan=true;S.fauto=false;setFuel(k);fuelRender();refresh()}
+$("fuelSel").onchange=e=>pickFuel(e.target.value);
 // ---- sidebar amounts ----
 $("list").onchange=e=>{const i=e.target.closest("[data-set]");if(!i)return;const v=Math.max(0,Math.floor(+i.value)||0);if(v)S.list[i.dataset.set]=v;else delete S.list[i.dataset.set];refresh()};
 // ---- "I have" inventory (subtracts from the plan) ----
@@ -2277,12 +3988,23 @@ function drawHave(){
   const p=$("havePanel"),N=Object.values(PL.nodes).filter(n=>n.id!="__fuel").sort((a,b)=>I[a.id].name.localeCompare(I[b.id].name)),key=N.map(n=>n.id).join();
   if(p.dataset.k==key){N.forEach(n=>{const e=p.querySelector(`[data-need="${n.id}"]`);if(e)e.textContent=needT(n);const h=p.querySelector(`[data-hst="${n.id}"]`);if(h)h.textContent=haveT(n.id)});return}
   p.dataset.k=key;
-  p.innerHTML=`<p class="hint">Enter what you already own (chests or inventory). The plan subtracts it, and anything you have of a crafted item removes the work needed to make it. To manage everything you own, or to paste a list or upload a screenshot, open <a href="inventory.html">Your Inventory</a>.</p><div class="hl">`+
+  p.innerHTML=`${S.invOn?"":'<p class="hint"><b>Your inventory is switched off</b>, so nothing here is subtracted. Turn it on with the switch in the Your Inventory tab.</p>'}<p class="hint">Enter what you already own (chests or inventory). The plan subtracts it, and anything you have of a crafted item removes the work needed to make it. To manage everything you own, or to paste a list or upload a screenshot, open <a href="inventory.html">Your Inventory</a>.</p><div class="hl">`+
     N.map(n=>`<div class="row">${icon(I[n.id])}<div class="t">${I[n.id].name}<small>Needs <span data-need="${n.id}">${needT(n)}</span><span data-hst="${n.id}">${haveT(n.id)}</span></small></div><input class="qn" type="number" min="0" value="${S.have[n.id]||0}" data-have="${n.id}" aria-label="Already have ${I[n.id].name}"></div>`).join("")+
     `</div><button class="btn" data-clrhave="1" type="button">Clear what I have</button>`;
 }
 $("havePanel").onchange=e=>{const t=e.target;if(!t.dataset.have)return;const v=Math.max(0,Math.floor(+t.value)||0);if(v)S.have[t.dataset.have]=v;else delete S.have[t.dataset.have];t.value=v;const h=t.closest(".row").querySelector("[data-hst]");if(h)h.textContent=haveT(t.dataset.have);plan()};
 $("havePanel").onclick=e=>{if(e.target.dataset.clrhave){S.have={};$("havePanel").dataset.k="";plan()}};
+// ---- Confirm Ending: close the finished plan and update Your Inventory ----
+function finishPlan(){
+  build();const N=Object.values(PL.nodes),have=Object.assign({},S.have);let used=0,added=0;
+  // the inventory only changes when it is on: used items come out (n.have is 0 when off), extras go in
+  N.forEach(n=>{if(n.have>0){const id=n.id=="__fuel"?S.fuel:n.id;have[id]=(have[id]||0)-n.have;used+=n.have}});
+  N.forEach(n=>{if(S.invOn&&n.left>0){have[n.id]=(have[n.id]||0)+n.left;added+=n.left}});
+  for(const id in have)if(!(have[id]>0))delete have[id];
+  S.have=have;S.list={};S.base={};S.done={};S.focus=null;S.only=null;S.fuelMan=false;S.view="flow";
+  $("havePanel").dataset.k="";refresh();
+  return{used,added};
+}
 // ---- Delete mode (items are hidden, never lost; Restore brings them back) ----
 // permanently deleted built-in items
 const KP="bb_purged_v1";
@@ -2326,7 +4048,7 @@ const loadO=()=>{try{return JSON.parse(localStorage.getItem(KO)||"[]")}catch(e){
 const saveO=a=>{try{localStorage.setItem(KO,JSON.stringify(a));return true}catch(e){return false}};
 function applyO(o){const it=I[o.id];if(!it)return;if(o.img)it.img=o.img;
   if(o.tab!=it.tab){T[it.tab]=T[it.tab].filter(x=>x!=o.id);T[o.tab].push(o.id);it.tab=o.tab}
-  if(Array.isArray(o.rec)&&(o.rec.length||o.ed)){if(!it.rec0)it.rec0=it.rec;it.rec=o.rec}}
+  if(Array.isArray(o.rec)&&(o.rec.length||o.ed)){if(!it.rec0)it.rec0=it.rec;it.rec=o.rec;ensureRaw(it)}}
 loadO().forEach(applyO);
 // ---- amount editor inside the item box ----
 let ED=null;
@@ -2362,8 +4084,6 @@ $("copyP").onclick=()=>{
   const done=m=>{b.textContent=m;setTimeout(()=>b.textContent=orig,1500)};
   try{navigator.clipboard.writeText(t.trim()).then(()=>done("Copied!"),()=>done("Copy blocked"))}catch(e){done("Copy blocked")}
 };
-// ---- Drag to reorder the board: hold the left button on an item and drag (touch: press and hold, then drag) ----
-// Drop on another item to place it there, or drop on a tab to move the item to that tab. Saved in this browser (bb_order_v1).
 // One board for every item (each item once). Order = the old tab order, one after another. Saved in this browser (bb_order_v2).
 function initBoard(){
   const seen=new Set(),out=[];
@@ -2372,95 +4092,20 @@ function initBoard(){
   if(Array.isArray(saved)){const keep=[...new Set(saved)].filter(id=>seen.has(id)),ks=new Set(keep);BOARD=keep.concat(out.filter(id=>!ks.has(id)))}else BOARD=out;
   try{S.az=localStorage.getItem(AZK)=="1"}catch(e){}
 }
-(function(){
-  const grid=$("grid");let st=null,suppress=false,raf=0;
-  const saveOrder=()=>{try{localStorage.setItem(OK2,JSON.stringify(BOARD))}catch(e){}};
-  grid.addEventListener("click",e=>{if(suppress){e.stopImmediatePropagation();e.preventDefault();suppress=false}},true);
-  grid.addEventListener("contextmenu",e=>{if(st&&(st.on||st.touch)){e.stopImmediatePropagation();e.preventDefault()}},true);
-  grid.addEventListener("dragstart",e=>e.preventDefault());
-  document.addEventListener("touchmove",e=>{if(st&&st.on)e.preventDefault()},{passive:false});
-  grid.addEventListener("pointerdown",e=>{
-    if(e.button!==0||S.del||S.az||S.q.trim())return;
-    const s=e.target.closest(".slot[data-id]");if(!s)return;
-    st={id:s.dataset.id,slot:s,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,touch:e.pointerType!=="mouse",on:false,tab:null};
-    if(st.touch)st.timer=setTimeout(()=>{if(st&&!st.on)begin()},350);
-  });
-  function begin(){
-    if(!st||st.on)return;st.on=true;
-    const r=st.slot.getBoundingClientRect();st.dx=st.x-r.left;st.dy=st.y-r.top;
-    const g=st.slot.cloneNode(true);g.removeAttribute("data-id");g.removeAttribute("title");g.className="slot dragghost";
-    g.style.width=r.width+"px";g.style.height=r.height+"px";document.body.appendChild(g);st.ghost=g;
-    st.slot.classList.add("dragging");document.body.classList.add("dragging-on");
-    move();loop();
-  }
-  const move=()=>{st.ghost.style.transform=`translate(${st.x-st.dx}px,${st.y-st.dy}px)`};
-  function setTab(i){
-    if(st.tab===i)return;st.tab=i;
-    document.querySelectorAll("#tabs .tab").forEach(b=>b.classList.toggle("droptab",+b.dataset.i===i));
-  }
-  function hover(){
-    const el=document.elementFromPoint(st.x,st.y);if(!el)return;
-    const tb=el.closest("#tabs .tab");
-    if(tb&&+tb.dataset.i!==S.tab){setTab(+tb.dataset.i);return}
-    setTab(null);
-    let t=el.closest(".slot[data-id]");
-    if(!t&&(el===grid)){let best=1e9;grid.querySelectorAll(".slot[data-id]").forEach(s=>{if(s===st.slot)return;const r=s.getBoundingClientRect();
-      const d=Math.hypot(st.x-(r.left+r.width/2),st.y-(r.top+r.height/2));if(d<best){best=d;t=s}})}
-    if(!t||t===st.slot||!grid.contains(t))return;
-    const r=t.getBoundingClientRect();
-    const after=st.x>r.left+r.width/2&&Math.abs(st.y-(r.top+r.height/2))<r.height;
-    const ref=after?t.nextSibling:t;if(ref===st.slot||(after&&t.nextSibling===st.slot))return;
-    const kids=[...grid.children],before=new Map(kids.map(k=>[k,k.getBoundingClientRect()]));
-    grid.insertBefore(st.slot,ref);
-    kids.forEach(k=>{if(k===st.slot)return;const a=before.get(k),b=k.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
-      if(dx||dy){k.style.transition="none";k.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>{k.style.transition="transform .15s";k.style.transform=""})}});
-  }
-  function loop(){
-    if(!st||!st.on)return;
-    const m=70,sp=y=>Math.ceil(Math.min(1,(m-y)/m)*18);
-    if(st.y<m)scrollBy(0,-sp(st.y));else if(st.y>innerHeight-m)scrollBy(0,sp(innerHeight-st.y));
-    hover();raf=requestAnimationFrame(loop);
-  }
-  document.addEventListener("pointermove",e=>{
-    if(!st)return;st.x=e.clientX;st.y=e.clientY;
-    if(!st.on){
-      const d=Math.hypot(st.x-st.x0,st.y-st.y0);
-      if(st.touch){if(d>10){clearTimeout(st.timer);st=null}return}
-      if(d>6)begin();return;
-    }
-    e.preventDefault();move();
-  });
-  function finish(commit){
-    if(!st)return;clearTimeout(st.timer);cancelAnimationFrame(raf);
-    const s=st;st=null;
-    if(!s.on)return;
-    suppress=true;setTimeout(()=>suppress=false,60);
-    s.ghost.remove();document.body.classList.remove("dragging-on");
-    document.querySelectorAll("#tabs .tab.droptab").forEach(b=>b.classList.remove("droptab"));
-    s.slot.classList.remove("dragging");
-    if(commit){
-      const ids=[...grid.querySelectorAll(".slot[data-id]")].map(b=>b.dataset.id),vis=new Set(ids);let k=0;
-      BOARD=BOARD.map(id=>vis.has(id)?ids[k++]:id);saveOrder();
-    }
-    refresh();
-  }
-  document.addEventListener("pointerup",()=>finish(true));
-  document.addEventListener("pointercancel",()=>finish(false));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st&&st.on)finish(false)});
-  const ro=$("resetOrder");if(ro)ro.onclick=()=>{if(confirm("Reset the item order to the default?")){try{localStorage.removeItem(OK2)}catch(e){}location.reload()}};
-  const co=$("copyOrder");if(co)co.onclick=()=>{const txt=JSON.stringify(BOARD);
-    const done=()=>{co.textContent="Copied!";setTimeout(()=>co.textContent="Copy item order",1500)};
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done,()=>{prompt("Copy this:",txt)})};
-})();
+// only needed by people who rearranged the board before dragging was removed
+(function(){const ro=$("resetOrder");if(!ro)return;let saved=null;try{saved=localStorage.getItem(OK2)}catch(e){}
+  ro.hidden=!saved;ro.onclick=()=>{if(confirm("Reset the item order to the default?")){try{localStorage.removeItem(OK2)}catch(e){}location.reload()}};})();
 initBoard();refresh();drawDel();
 
 $("demo").onclick=()=>{
   // "Starter village house": a full example that touches most parts of the planner (wood, stone, glass, colour, redstone, tools, food, fuel, inventory)
   S.list={oak_planks:128,oak_stairs:24,oak_slab:32,oak_door:2,oak_fence:16,oak_trapdoor:6,stone_bricks:96,stone_brick_stairs:16,stone_brick_slab:12,glass_pane:24,torch:24,lantern:4,
     crafting_table:1,furnace:3,chest:4,barrel:2,bookshelf:6,enchanting_table:1,red_bed:2,red_carpet:8,item_frame:4,flower_pot:3,
-    piston:2,redstone_lamp:4,repeater:2,iron_door:1,iron_pickaxe:1,diamond_pickaxe:1,bucket:2,bread:16,steak:16};
-  S.have=Object.assign(S.have||{},{cobblestone:64,oak_log:20,iron_ingot:12,coal:16});
-  S.sel={};S.man={};S.done={};
+    piston:2,redstone_lamp:4,repeater:2,iron_door:1,iron_pickaxe:1,diamond_pickaxe:1,bucket:2,bread:16,steak:16,
+    stripped_oak_log:8,white_concrete:16,carved_pumpkin:2,oxidized_copper:4,dead_tube_coral:2,potion_awkward:3};
+  S.have=Object.assign(S.have||{},{cobblestone:64,oak_log:20,iron_ingot:12,charcoal:20,bamboo:64});
+  S.auto=false; // left off so that turning on "Recommended recipes" shows the Old -> New window
+  S.done={};
   refresh();location.href="plan.html"};
 
 // ---- Minecraft-style hover tooltip (item name) ----
@@ -2527,7 +4172,7 @@ addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
   }
   window.BBParse={find,parseText(t){const map={},miss=[];t.split(/\r?\n/).forEach(r=>{const p=parseLine(r);if(!p)return;const id=find(p.name);if(!id){miss.push(p.raw);return}map[id]=(map[id]||0)+(p.stack?p.n*stackOf(id)+p.extra:p.n)});return{found:Object.keys(map).map(id=>({id,n:map[id]})),miss}}};
   function apply(fresh){
-    if(!found.length)return;if(fresh){S.list={};S.sel={};S.man={};S.done={}}
+    if(!found.length)return;if(fresh){S.list={};S.done={}}
     found.forEach(f=>{S.list[f.id]=(S.list[f.id]||0)+f.n});
     dlg.close();ta.value="";refresh();
   }
@@ -2551,6 +4196,47 @@ addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
   L.addEventListener("scroll",f,{passive:true});addEventListener("resize",f);
   new MutationObserver(f).observe(L,{childList:true});f()})();
 
+// Inventory on/off switch inside the "Your Inventory" tab
+(function(){const sw=document.getElementById("ivUse");if(!sw)return;sw.checked=S.invOn;
+  sw.onchange=()=>{S.invOn=sw.checked;try{localStorage.setItem(IVK,S.invOn?"1":"0")}catch(e){}$("havePanel").dataset.k="";plan()}})();
+
 // "Recommended recipes" switch (Materials plan page)
 (function(){const sw=document.getElementById("planAuto");if(!sw)return;sw.checked=!!S.auto;
-  sw.onchange=e=>{S.auto=e.target.checked;saveS();plan()}})();
+  const apply=on=>{S.auto=on;if(on)S.fuelMan=false;sw.checked=on;saveS();refresh()};
+  sw.onchange=()=>{if(!sw.checked)return apply(false);
+    // Preview: work out what would change, then put everything back until the player confirms
+    const fm=S.fuelMan,oldFuel=(build(),S.fuel);S.auto=true;S.fuelMan=false;build();
+    const ch=Object.keys(S.eff).filter(id=>S.eff[id]!==(S.sel[id]||0)),next=Object.assign({},S.eff),newFuel=S.fuel;
+    S.auto=false;S.fuelMan=fm;build();sw.checked=false;
+    const side=(id,i)=>{const r=I[id].rec[i]||I[id].rec[0];return `<div class="rec t-${TYPES[recT(r,id)].k}"><b>${r.label}</b><span class="tb">${isWait(r,id)?CLOCK:typeIcon(recT(r,id),recTool(r))} ${typeName(r,id)}</span>${recVis(r,id)}</div>`};
+    const rows=ch.map(id=>`<h4>${I[id].name}</h4><div class="rcrow">${side(id,S.sel[id]||0)}<span class="rcar" aria-label="changes to">→</span>${side(id,next[id])}</div>`).join("")
+      +(newFuel!==oldFuel?`<h4>Fuel</h4><div class="rcrow"><div class="rec">${icon(I[oldFuel])} ${I[oldFuel].name}</div><span class="rcar" aria-label="changes to">→</span><div class="rec">${icon(I[newFuel])} ${I[newFuel].name}</div></div>`:"");
+    const d=document.createElement("dialog");d.className="wide rcdlg";
+    d.innerHTML=`<div class="mh"><h3>Recommended recipes</h3></div><div class="mb">${rows?`<div class="rcrow rchead"><b>Old</b><span></span><b>New</b></div>${rows}`:"<p>No recipes will change right now.</p>"}</div><div class="rcfoot"><button class="btn" type="button" value="no">Cancel</button><button class="btn pri" type="button" value="yes">Turn on</button></div>`;
+    d.onclick=e=>{const x=e.target.closest(".rcfoot button");if(x)d.close(x.value)};
+    d.onclose=()=>{if(d.returnValue==="yes")apply(true);d.remove()};
+    document.body.appendChild(d);d.showModal()}})();
+
+// Item board: the grid scrolls on its own, with the same edge fade as the Build list
+(function(){const g=$("grid");if(!g||document.body.dataset.page!=="board")return;const G=g.parentElement;
+  const f=()=>{G.classList.toggle("fade-t",G.scrollTop>2);G.classList.toggle("fade-b",G.scrollTop+G.clientHeight<G.scrollHeight-2)};
+  G.addEventListener("scroll",f,{passive:true});addEventListener("resize",f);
+  new MutationObserver(f).observe(g,{childList:true});
+  const q=$("q");if(q)q.addEventListener("input",()=>{G.scrollTop=0});
+  const so=$("sortSeg");if(so)so.addEventListener("click",()=>setTimeout(()=>{G.scrollTop=0;f()},200));
+  f();setTimeout(f,300)})();
+
+// Materials plan: drag the flow with the mouse to move around. Clicks still work; a drag does not count as a click.
+(function(){const fw=document.getElementById("fw");if(!fw)return;
+  let d=null,moved=false;const de=document.documentElement;
+  fw.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("input,select,button,a,label,textarea"))return;
+    d={x:e.clientX,y:e.clientY,l:fw.scrollLeft,t:fw.scrollTop,py:window.scrollY};moved=false});
+  addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!moved){if(Math.abs(dx)+Math.abs(dy)<5)return;moved=true;fw.classList.add("panning");de.style.scrollBehavior="auto";fw.style.scrollBehavior="auto";try{getSelection().removeAllRanges()}catch(_){}}
+    fw.scrollLeft=d.l-dx;
+    if(fw.scrollHeight>fw.clientHeight+1)fw.scrollTop=d.t-dy;else window.scrollTo(0,d.py-dy);
+    e.preventDefault()});
+  const end=()=>{if(!d)return;d=null;fw.classList.remove("panning");de.style.scrollBehavior="";fw.style.scrollBehavior="";setTimeout(()=>{moved=false},0)};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  fw.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault()}},true);
+})();

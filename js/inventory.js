@@ -40,7 +40,7 @@
         <div class="seg" id="ivSort" role="group" aria-label="Item order"><button class="tab" type="button" data-sort="game">Game order</button><button class="tab" type="button" data-sort="az">A–Z</button></div>
         <span class="hint" id="ivCount" style="margin:0"></span>
       </div>
-      <p class="hint" style="margin:0">Only the items you own are shown. Click one to change its amount (set it to 0 to remove it). The Materials plan subtracts what you own.</p>
+      <p class="hint" style="margin:0">Only the items you own are shown. Click one to change its amount (set it to 0 to remove it).</p>
     </div>
     <div class="gw"><div class="grid" id="ivGrid"></div></div>`;
     $("ivq").oninput=e=>{S.q=e.target.value;drawGrid2()};

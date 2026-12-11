@@ -21,7 +21,7 @@ function srcOf(id){
   if(MOB.test(id))return"Mob drops";if(NETHER.test(id))return"Nether";if(END.test(id))return"End";
   if(OCEAN.test(id))return"Ocean";if(WOOD.test(id))return"Wood";if(FARM.test(id))return"Farming & plants";
   if(MINE.test(id))return"Mining & digging";return"Other"}
-const rawNodes=()=>Object.values(PL.nodes).filter(n=>isRaw(n.id)&&(n.id==="__fuel"?n.need>0:true));
+const rawNodes=()=>Object.values(PL.nodes).filter(n=>isRaw(n.id)&&(n.id==="__fuel"?n.need>0||n.have>0:true));
 function grouped(list){const m={};list.forEach(n=>{(m[srcOf(rid(n))]=m[srcOf(rid(n))]||[]).push(n)});
   return GROUPS.filter(g=>m[g]).map(g=>[g,m[g].sort((a,b)=>b.need-a.need)])}
 function unitsTxt(q,id){const z=stackOf(id),st=stackTxt(q,id),ch=q/z/DOUBLE;
@@ -42,7 +42,7 @@ document.querySelector(".recbar").hidden=true;
 $("r2").insertAdjacentHTML("afterend",'<div class="strip" id="strip"><div class="sl1" id="sl1"></div></div><div class="sumrow" id="sumRow"></div>'+
  '<div class="sumdet" id="sumDet" hidden><div id="sdMat" hidden></div><div id="sdSmelt" hidden></div><div id="sdLeft" hidden></div></div>');
 $("sl1").appendChild($("units"));
-$("sl1").insertAdjacentHTML("beforeend",'<label class="sw" title="Hide cards and steps you have ticked off"><input type="checkbox" id="ppHide" role="switch"><span class="knob" aria-hidden="true"></span><span>Hide finished</span></label><span id="ppRecSlot" style="display:contents"></span><select id="ppPlans" aria-label="Saved plans"></select>');
+$("sl1").insertAdjacentHTML("beforeend",'<label class="sw" title="Hide cards and steps you have ticked off"><input type="checkbox" id="ppHide" role="switch"><span class="knob" aria-hidden="true"></span><span>Hide finished</span></label><span id="ppRecSlot" style="display:contents"></span><select id="ppPlans" aria-label="Saved plans"></select><a class="invstat" id="invStat" href="inventory.html"></a>');
 $("ppRecSlot").appendChild(document.querySelector(".recbar .sw"));
 $("strip").insertAdjacentHTML("beforeend",'<div class="prog" id="prog"></div>');
 $("sdMat").appendChild($("stats"));
@@ -85,6 +85,7 @@ arrows=function(){_arrows();
   svg.querySelectorAll("path").forEach(p=>{const A=f.querySelector('[data-id="'+p.dataset.a+'"]'),B=f.querySelector('[data-id="'+p.dataset.b+'"]');if(!A||!B||A.offsetParent===null||B.offsetParent===null)p.remove()})};
 
 function post(route){
+  $("invStat").innerHTML=`<i class="dot${S.invOn?" on":""}" aria-hidden="true"></i>Inventory is ${S.invOn?"on":"off"}`;
   const N=Object.values(PL.nodes),has=N.length>0;
   /* Checklist tab = gather route (what to collect) on top, then the craft checklist */
   $("routePanel").hidden=!route||!has;if(route&&has)drawRoute()
@@ -102,19 +103,57 @@ function post(route){
 /* A2: progress bar + next step */
 function steps(N){return N.filter(n=>n.id==="__fuel"?n.need>0:isRaw(n.id)?n.need>0:n.crafts>0)}
 function drawProgress(N){
-  const st=steps(N),done=st.filter(n=>S.done[n.id]).length,pct=st.length?Math.round(done/st.length*100):0;
+  holdStop(); // the button is redrawn, so any hold on it ends
+  const st=steps(N),done=st.filter(n=>S.done[n.id]).length,pct=st.length?Math.round(done/st.length*100):100;
   const todo=st.filter(n=>!S.done[n.id]);
   const gat=todo.filter(n=>isRaw(n.id)).sort((a,b)=>b.need-a.need),cr=todo.filter(n=>!isRaw(n.id)).sort((a,b)=>a.d-b.d||b.need-a.need);
   const nx=gat[0]||cr[0];
   $("prog").innerHTML=`<div class="ppbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`+
    `<div class="pptxt"><span><b>${done}</b> of <b>${st.length}</b> steps done (${pct}%)</span>`+
-   (nx?`<span class="nx">Next up: <button type="button" class="btn" data-next="${nx.id}">${icon(I[rid(nx)])}${esc(nm(nx))}</button><small>${isRaw(nx.id)?"gather "+qty(nx.need,rid(nx)):"craft ×"+nx.crafts}</small></span>`:`<span class="nx"><b>Everything is ticked off. Time to build!</b></span>`)+`</div>`;
+   (nx?`<span class="nx">Next up: <button type="button" class="btn" data-next="${nx.id}">${icon(I[rid(nx)])}${esc(nm(nx))}</button><small>${isRaw(nx.id)?"gather "+qty(nx.need,rid(nx)):"craft ×"+nx.crafts}</small></span>`:`<span class="nx">Next up: <button type="button" class="btn pri holdbtn" id="ppEnd" aria-describedby="ppEndHint"><span>Confirm Ending</span></button><small id="ppEndHint">hold for 3 seconds</small></span>`)+`</div>`;
 }
-$("prog").onclick=e=>{const b=e.target.closest("[data-next]");if(!b)return;
-  if(S.view==="have"||S.view==="route"){S.view="flow";plan()}
-  const id=b.dataset.next,el=$("flow").querySelector('[data-id="'+id+'"],[data-chk="'+id+'"]');if(!el)return;
+function showStep(id){
+  const el=$("flow").querySelector('[data-id="'+id+'"],[data-chk="'+id+'"]');if(!el)return;
   const t=el.closest(".card,.sc,label")||el;t.scrollIntoView({block:"start",inline:"nearest",behavior:"smooth"});
-  t.classList.add("ppflash");setTimeout(()=>t.classList.remove("ppflash"),1400)};
+  t.classList.add("ppflash");setTimeout(()=>t.classList.remove("ppflash"),1400)}
+/* open the folded column (Flow) or round (Step-by-Step) that holds a step */
+function unfold(id){
+  const n=PL.nodes[id];if(!n)return false;
+  const k=S.steps?(id==="__fuel"?1:isRaw(id)?null:n.d):"f"+(isDirect(n)?"P":n.d);
+  if(k===null||!S.rcol[k])return false;delete S.rcol[k];try{localStorage.setItem("bb_rcol_v1",JSON.stringify(S.rcol))}catch(e){}return true}
+$("prog").onclick=e=>{const b=e.target.closest("[data-next]");if(!b)return;
+  const id=b.dataset.next,from=S.view;
+  if(from==="have"){S.view="flow";plan()}
+  if(S.view==="flow"&&S.steps){
+    /* Step-by-Step: tick it (not when coming from another tab, so nothing is ticked unseen) */
+    const open=unfold(id);
+    if(from==="flow"){S.done[id]=true;plan()}else if(open)plan();
+    showStep(id)}
+  else if(S.view==="flow"){
+    /* Flow: light up the pressed item's line */
+    const redraw=unfold(id)||(S.only&&!chain(S.only).has(id));
+    if(S.only&&!chain(S.only).has(id))S.only=null;
+    S.focus=id;HV=null;if(redraw)plan();else{fbar();applyHL()}
+    showStep(id)}
+  else showStep(id)};
+
+/* Confirm Ending: only fires after the button is held for 3 seconds (mouse, touch, Space or Enter) */
+const HOLD=3000;let hold=null;
+function holdStop(){if(!hold)return;clearTimeout(hold.t);hold.b.classList.remove("holding");hold=null}
+function holdStart(b){if(hold)return;hold={b,t:setTimeout(()=>{holdStop();endPlan()},HOLD)};b.classList.add("holding")}
+const endBtn=e=>e.target.closest&&e.target.closest("#ppEnd");
+$("prog").addEventListener("pointerdown",e=>{const b=endBtn(e);if(b&&e.button===0)holdStart(b)});
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,holdStop));
+$("prog").addEventListener("pointerout",e=>{const b=endBtn(e);if(b&&!b.contains(e.relatedTarget))holdStop()});
+$("prog").addEventListener("keydown",e=>{const b=endBtn(e);if(!b||(e.key!==" "&&e.key!=="Enter"))return;e.preventDefault();if(!e.repeat)holdStart(b)});
+$("prog").addEventListener("keyup",holdStop);$("prog").addEventListener("focusout",holdStop);
+$("prog").addEventListener("contextmenu",e=>{if(endBtn(e))e.preventDefault()});
+addEventListener("blur",holdStop);
+function endPlan(){
+  const r=finishPlan(),bn=$("ppBanner");curPlan="";sumOpen=null;drawPlansSel();
+  bn.hidden=false;bn.onclick=e=>{if(e.target.dataset.no)bn.hidden=true};
+  bn.innerHTML=`<span><b>Plan finished.</b> ${S.invOn?`${r.added} extra item${r.added===1?"":"s"} added to Your Inventory, ${r.used} used item${r.used===1?"":"s"} taken out`:"Your inventory is off, so it was not changed"}.</span><a class="btn" href="inventory.html">View inventory</a><button class="btn" type="button" data-no="1">Dismiss</button>`;
+  scrollTo({top:0,behavior:"smooth"})}
 
 /* B6: "you have X · need Y more" on the Flow cards */
 function patchHave(){
@@ -131,25 +170,25 @@ function drawSummary(N){
   const sm=fu&&fu.smelts?fu.smelts:0;
   const card=(k,t,txt,off)=>`<button type="button" class="sumc${sumOpen===k?" on":""}" data-s="${k}" aria-expanded="${sumOpen===k}"${off?" disabled":""}><b>${t}</b><span>${txt}</span><i aria-hidden="true">▾</i></button>`;
   $("sumRow").innerHTML=card("mat","Materials",`${raws.length} base · ${crafts.length} crafts · ${dbl} double chest${dbl>1?"s":""}`)+
-   card("smelt","Smelting",sm?`${sm} items · ${fu.need} ${esc(I[S.fuel].name)} · ${mins(sm*10)} (1 furnace)`:"nothing to smelt",!sm)+
+   card("smelt","Smelting",sm?`${sm} items · ${fu.total} ${esc(I[S.fuel].name)} · ${mins(sm*10)} (1 furnace)`:"nothing to smelt",!sm)+
    card("left","Leftovers",ex.length?`${ex.length} extra${ex.length>1?"s":""}${w.length?` · ${w.length} wasteful`:""}`:"none",!ex.length);
   if(sumOpen==="smelt"&&!sm||sumOpen==="left"&&!ex.length)sumOpen=null;
   $("sumDet").hidden=!sumOpen;$("sdMat").hidden=sumOpen!=="mat";$("sdSmelt").hidden=sumOpen!=="smelt";$("sdLeft").hidden=sumOpen!=="left";
   $("stats").querySelectorAll("span").forEach(x=>{if(/\d+\/\d+ (gathered|crafted)|with leftovers/.test(x.textContent))x.remove()});
-  if(sm){const sec=sm*10;$("sdSmelt").innerHTML=`<dl class="kv"><div><dt>Items to smelt</dt><dd>${sm}</dd></div><div><dt>Fuel needed</dt><dd class="nw">${fu.need} × ${icon(I[S.fuel])}${esc(I[S.fuel].name)}</dd></div><div><dt>1 furnace</dt><dd>${mins(sec)}</dd></div><div><dt>4 furnaces</dt><dd>${mins(sec/4)}</dd></div><div><dt>8 furnaces</dt><dd>${mins(sec/8)}</dd></div></dl><small class="mute">10 s per item in a normal furnace.</small>`}
+  if(sm){const sec=sm*10;$("sdSmelt").innerHTML=`<dl class="kv"><div><dt>Items to smelt</dt><dd>${sm}</dd></div><div><dt>Fuel needed</dt><dd class="nw">${fu.total} × ${icon(I[S.fuel])}${esc(I[S.fuel].name)}${fu.have?` (${fu.have} from inventory)`:""}</dd></div><div><dt>1 furnace</dt><dd>${mins(sec)}</dd></div><div><dt>4 furnaces</dt><dd>${mins(sec/4)}</dd></div><div><dt>8 furnaces</dt><dd>${mins(sec/8)}</dd></div></dl><small class="mute">10 s per item in a normal furnace.</small>`}
   $("sdLeft").innerHTML=(ex.length?`<div class="xl2">Extras you'll end up with</div><div class="xchips">`+ex.map(n=>`<span class="xchip" title="${esc(I[n.id].name)}: ${n.left} left over">${icon(I[n.id])}<b>+${n.left}</b><span>${esc(I[n.id].name)}</span></span>`).join("")+`</div>`:"")+
    (w.length?`<div class="xl2 warn">Wasteful rounding</div>`+w.slice(0,6).map(x=>`<div class="wchip">${icon(I[x.n.id])}${esc(I[x.n.id].name)}: ${x.n.crafts} craft${x.n.crafts>1?"s":""} make ${x.made}, you need ${x.made-x.n.left}, <b>+${x.n.left}</b> left over</div>`).join("")+`<small class="mute">Raise the amount, or add something that uses them, to put the leftovers to work.</small>`:"")}
 $("sumRow").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||b.disabled)return;sumOpen=sumOpen===b.dataset.s?null:b.dataset.s;plan()};
 
 /* A1 + B5 + C11: gather route, "still to gather", all units */
 function drawRoute(){
-  const q=!!S.pq.trim(),R=rawNodes().filter(n=>pHit(n.id)),need=R.filter(n=>n.need>0),got=R.filter(n=>n.need===0&&n.id!=="__fuel"&&n.have>0);
+  const q=!!S.pq.trim(),R=rawNodes().filter(n=>pHit(n.id)),need=R.filter(n=>n.need>0),got=R.filter(n=>n.need===0&&n.have>0);
   const slots=need.reduce((t,n)=>t+Math.ceil(n.need/stackOf(rid(n))),0);
-  const row=n=>{const id=rid(n),d=!!S.done[n.id],own=n.id==="__fuel"?0:(S.have[n.id]||0);
+  const row=n=>{const id=rid(n),d=!!S.done[n.id],own=haveQ(rid(n));
     const x=[own?`you have ${own}`:"",n.need?unitsTxt(n.need,id):""].filter(Boolean).join(" · ");
     return `<label class="rt-row${d?" done":""}${n.need?"":" got"}"><input type="checkbox" data-rchk="${n.id}" ${d?"checked":""}>${icon(I[id])}<span class="rn">${esc(nm(n))}</span><span class="rq"><b>${n.need?qty(n.need,id):"covered"}</b></span><small>${esc(x)}</small></label>`};
   const g=grouped(need);
-  $("routePanel").innerHTML=`<p class="hint">${q?"Showing":"Still to gather:"} <b>${need.length}</b> material${need.length===1?"":"s"} · <b>${slots}</b> slots ≈ <b>${Math.ceil(slots/DOUBLE)}</b> double chest${Math.ceil(slots/DOUBLE)>1?"s":""}. Your inventory is already subtracted. Groups are guessed from item names; anything unrecognised is under Other.</p>`+
+  $("routePanel").innerHTML=`<p class="hint">${q?"Showing":"Still to gather:"} <b>${need.length}</b> material${need.length===1?"":"s"} · <b>${slots}</b> slots ≈ <b>${Math.ceil(slots/DOUBLE)}</b> double chest${Math.ceil(slots/DOUBLE)>1?"s":""}. ${S.invOn?"Your inventory is already subtracted.":"Your inventory is switched off."} Groups are guessed from item names; anything unrecognised is under Other.</p>`+
    (q&&!need.length&&!got.length?'<p class="hint">No items in the gather route match "'+esc(S.pq.trim())+'".</p>':g.length?g.map(([name,a])=>`<h4 class="rt-h"><span>${name}</span><span>${a.length} item${a.length>1?"s":""} · ${a.reduce((t,n)=>t+Math.ceil(n.need/stackOf(rid(n))),0)} slots</span></h4>`+a.map(row).join("")).join(""):'<p class="hint">Nothing left to gather.</p>')+
    (got.length?`<h4 class="rt-h"><span>Already covered by your inventory</span><span>${got.length}</span></h4>`+got.map(row).join(""):"")}
 $("routePanel").onchange=e=>{const id=e.target.dataset.rchk;if(!id)return;if(e.target.checked)S.done[id]=true;else delete S.done[id];plan()};
@@ -169,21 +208,22 @@ $("copyP").onclick=()=>{
   for(let d=1;d<=max;d++){const a=N.filter(n=>n.d===d&&!isRaw(n.id)&&n.crafts>0).sort((x,y)=>y.need-x.need);
     if(a.length)t+="CRAFT · ROUND "+d+"\n"+a.map(n=>{const r=selRec(n.id);return`  [${S.done[n.id]?"x":" "}] ${n.crafts} craft${n.crafts>1?"s":""} → ${n.crafts*r.out} × ${I[n.id].name}${n.left?" (+"+n.left+" left over)":""}`}).join("\n")+"\n\n"}
   const pl=N.filter(n=>isDirect(n)&&n.need>0);if(pl.length)t+="PLACE IN BUILD\n"+pl.map(line).join("\n")+"\n\n";
-  const fu=PL.nodes.__fuel;if(fu&&fu.smelts)t+=`SMELTING: ${fu.smelts} items, fuel ${fu.need} × ${I[S.fuel].name}, 1 furnace ≈ ${mins(fu.smelts*10)}\n`;
+  const fu=PL.nodes.__fuel;if(fu&&fu.smelts)t+=`SMELTING: ${fu.smelts} items, fuel ${fu.total} × ${I[S.fuel].name}, 1 furnace ≈ ${mins(fu.smelts*10)}\n`;
   const b=$("copyP"),orig=b.textContent,done=m=>{b.textContent=m;setTimeout(()=>b.textContent=orig,1500)};
   try{navigator.clipboard.writeText(t.trim()).then(()=>done("Copied!"),()=>done("Copy blocked"))}catch(e){done("Copy blocked")}};
 
 /* C9: several saved plans */
 const loadPlans=()=>{try{return JSON.parse(localStorage.getItem(KP)||"{}")||{}}catch(e){return{}}};
 const savePlans=o=>{try{localStorage.setItem(KP,JSON.stringify(o));return true}catch(e){return false}};
-const snap=()=>({list:S.list,sel:S.sel,man:S.man,base:S.base,done:S.done,fuel:S.fuel});
+const snap=()=>({list:S.list,sel:S.sel,man:S.man,base:S.base,done:S.done,fuel:S.ufuel,fm:S.fuelMan,rv:RV});
 function applyPlan(o){
   const L={};for(const id in(o&&o.list)||{}){const n=Math.floor(+o.list[id]);if(I[id]&&n>0)L[id]=n}
   if(!Object.keys(L).length)return false;
-  S.list=L;S.sel={};S.man={};S.base={};S.done={};
-  for(const id in o.sel||{})if(I[id]&&I[id].rec[+o.sel[id]])S.sel[id]=+o.sel[id];
+  S.list=L;S.base={};S.done={};
+  for(const id in o.sel||{}){if(!I[id])continue;const j=migSel(id,+o.sel[id],o.rv);if(I[id].rec[j])S.sel[id]=j}
   for(const k of["man","base","done"])for(const id in o[k]||{})if(I[id]&&o[k][id])S[k][id]=true;
-  if(o.fuel&&FUEL[o.fuel]){setFuel(o.fuel);fuelRender()}
+  if(o.fuel&&FUEL[o.fuel]){S.ufuel=o.fuel;setFuel(o.fuel);fuelRender()}
+  S.fuelMan=!!o.fm;
   S.focus=null;S.only=null;S.anim=true;refresh();return true}
 let curPlan="";
 function drawPlansSel(){const P=loadPlans(),ks=Object.keys(P).sort();
@@ -202,7 +242,7 @@ $("ppDel").onclick=()=>{const P=loadPlans();if(!curPlan||!P[curPlan]||!confirm('
 const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 $("ppShare").onclick=()=>{if(!Object.keys(S.list).length)return;
-  const o={list:S.list,sel:S.sel,man:S.man,base:S.base,fuel:S.fuel},url=location.href.split("#")[0]+"#p="+b64(o),b=$("ppShare"),orig=b.textContent;
+  const o={list:S.list,sel:S.sel,man:S.man,base:S.base,fuel:S.ufuel,fm:S.fuelMan,rv:RV},url=location.href.split("#")[0]+"#p="+b64(o),b=$("ppShare"),orig=b.textContent;
   const ok=m=>{b.textContent=m;setTimeout(()=>b.textContent=orig,1600)};
   try{navigator.clipboard.writeText(url).then(()=>ok("Link copied!"),()=>{prompt("Copy this link:",url)})}catch(e){prompt("Copy this link:",url)}};
 $("ppExp").onclick=()=>{if(!Object.keys(S.list).length)return;

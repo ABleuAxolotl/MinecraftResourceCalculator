@@ -1,0 +1,72 @@
+/* Redesign layer: loaded last, only overrides look. Delete this file to go back. */
+:root{--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mc:"Monocraft",system-ui,sans-serif}
+body{line-height:1.5}
+.hint,.faq p{font-family:var(--font-ui)}
+.hint{font-size:13.5px}
+/* page width */
+.layout,.plan,.hero,.faq,.toolbar{max-width:1440px;margin-left:auto;margin-right:auto}
+/* one clear main action in the header, the rest quiet */
+#plOpen{background:var(--slot);color:var(--ink)}
+/* item board toolbar: search first, rare actions quiet */
+.toolbar{display:flex;flex-direction:column;gap:8px}
+.toolbar .search{font-size:15px;padding:11px 14px}
+.boardbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#resetOrder,#recReset,#heroShow{background:none;box-shadow:none;color:var(--mute);text-decoration:underline;padding:4px 6px;font-weight:400}
+/* item grid: calmer slots */
+.grid{gap:8px;padding:14px}
+.slot:hover{filter:none;outline:3px solid var(--accent);outline-offset:-3px}
+/* build list sidebar */
+aside{padding:16px}
+aside h2{font-size:15px;padding-bottom:8px;border-bottom:2px solid var(--slot);margin-bottom:10px}
+.row{padding:7px 0}
+/* materials plan: lighter cards, one colour cue (left bar) */
+.plan{padding:16px}
+.card{padding:10px 12px;border:0;border-left:5px solid var(--tc,var(--slot))}
+.card.cr{border:0;border-left:5px solid var(--tc,var(--accent))}
+.card.on{outline-width:2px}
+.card .ca{opacity:.9}
+.col h4{font-size:13px;color:var(--ink);padding:6px 8px;background:var(--slot);box-shadow:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo)}
+.flow{gap:44px}
+.rt-row{padding:9px 10px;margin-bottom:4px}
+.rt-row .ico{width:28px;height:28px}
+.rt-h{font-size:13px}
+.stats{font-size:13.5px;gap:4px 14px}
+.ppbar{height:16px}
+.pp .btn,.ph .btn{padding:7px 11px}
+/* phones: columns fit the screen, bigger tap targets */
+@media(max-width:700px){
+ .layout{padding:0 12px 20px}.plan{margin:0 12px 24px;padding:12px}
+ .col{width:min(82vw,300px)}.flow{gap:24px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;padding:10px}
+ .btn,.tab{min-height:40px}
+}
+
+/* Item board: two panes that fit the screen. The grid and the Build list scroll on their own and fade at the edges. */
+@media(min-width:861px){
+ body[data-page=board] main{display:flex;flex-direction:column;position:sticky;top:calc(var(--hh) + 12px);height:calc(100vh - var(--hh) - 24px);min-height:420px}
+ body[data-page=board] .toolbar{position:static;flex:none;box-shadow:none;margin-bottom:6px}
+ body[data-page=board] .delbar,body[data-page=board] main>.hint{flex:none}
+ body[data-page=board] .gw{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;--ft:0px;--fb:0px;transition:--ft .2s,--fb .2s;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%)}
+ body[data-page=board] .gw.fade-t{--ft:32px}
+ body[data-page=board] .gw.fade-b{--fb:32px}
+ /* Build list fills the panel down to the bottom, buttons stay pinned there */
+ body[data-page=board] aside{height:calc(100vh - var(--hh) - 24px);max-height:none}
+ body[data-page=board] #list{max-height:none}
+}
+/* Materials plan: drag to move around */
+.flowwrap{cursor:grab}
+.flowwrap .card,.flowwrap .sc{cursor:pointer}
+.flowwrap.panning,.flowwrap.panning *{cursor:grabbing!important;user-select:none}
+
+/* Recommended recipes preview: always centered, and bigger */
+dialog.rcdlg{position:fixed;inset:0;margin:auto;height:fit-content;zoom:1.3;width:min(820px,calc((100vw - 24px)/1.3));max-height:calc((100vh - 24px)/1.3)}
+.rcdlg .mb{max-height:calc((100vh - 190px)/1.3)}
+
+/* Recommended recipes preview: recipe cards centered, recipe pictures bigger */
+dialog.rcdlg .rcrow .rec{text-align:center}
+dialog.rcdlg .rcrow .rec .tb{justify-content:center}
+dialog.rcdlg .rcrow .guiw{--g:1.8;display:flex;justify-content:center;margin:10px auto 6px}
+dialog.rcdlg .rcrow .rv{justify-content:center;margin-left:0}
+@media(max-width:1000px){dialog.rcdlg .rcrow .guiw{--g:1.4}}
+@media(max-width:700px){dialog.rcdlg .rcrow .guiw{--g:1}}

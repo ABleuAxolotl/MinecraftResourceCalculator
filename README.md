@@ -6,7 +6,7 @@ Open `index.html` in a browser, or upload the whole folder to any static host (G
 - `index.html` is the **Item board**: one board with every item once (no section tabs), the name under each icon, search, a Game order / A–Z switch, and the Build list.
 - `plan.html` is the **Materials plan** (Flow, Checklist, I have, fuel, units) with the Build list above it.
 Both pages share `js/app.js` and the same saved data, so the plan always shows what you picked on the board. "Try an example" fills the list and opens the plan.
-The old tabs are gone: the board is the old tabs one after another (Building, Colored, Natural, Functional, Redstone, Tools, Combat, Food, Ingredients, Spawn Eggs, Operator), and an item that used to appear in several tabs now appears once, at its first spot (1,890 items). The `*_ORDER` lists below still decide that order. Drag order is saved in `bb_order_v2` (a single list); A–Z choice in `bb_az_v1`. The old per-tab order (`bb_order_v1`) is ignored. New custom items go to the end of the board.
+The old tabs are gone: the board is the old tabs one after another (Building, Colored, Natural, Functional, Redstone, Tools, Combat, Food, Ingredients, Spawn Eggs, Operator), and an item that used to appear in several tabs now appears once, at its first spot (1,890 items). The `*_ORDER` lists below still decide that order. A–Z choice is saved in `bb_az_v1`. The old per-tab order (`bb_order_v1`) is ignored. New custom items go to the end of the board.
 
 ```
 index.html           item board
@@ -77,12 +77,8 @@ tab if they were in another tab (logs, stone, cobblestone, ore blocks, doors/tra
 Building Blocks items that are not in the list (glass, glass pane, tinted glass, hay bale, blue ice, bone block, dried kelp block,
 raw iron/gold/copper blocks, resin block, honeycomb block, honey block, chiseled soulshale) stay at the end of the tab.
 
-## Drag to reorder
-Hold the left mouse button on an item and drag: the other items slide aside and the item drops where you release it
-(touch: press and hold for a moment, then drag). Drop it on a tab button to move it to that tab. **Esc** cancels a drag.
-A normal click still opens the amount box, and right-click still opens the recipe.
-The order is saved in this browser (`bb_order_v1`). **Copy item order** copies every tab's order as JSON (send it to make it permanent
-in `js/app.js`), and **Reset item order** goes back to the default order from the code. Dragging is off in search results and in delete mode.
+## Item order
+Dragging items on the board was removed. An order saved earlier (`bb_order_v2`) is still used; **Reset item order** (shown only then) goes back to the default.
 
 ## Font
 Text uses Monocraft (https://github.com/IdreesInc/Monocraft, SIL Open Font License 1.1), embedded in `css/style.css`. Copyright (c) 2022 Idrees Hassan.
@@ -225,8 +221,8 @@ It shares the saved data (`have` in `bb_state_v1`) with the **I have** tab of th
 - **Stack text** ("2 stacks + 5", "2 stacks of 16 + 8"): under each item in Your Inventory and the Add-an-item window, and in the Materials plan's **I have** tab ("Needs 200 (3 stacks + 8) · you have 1 stack + 6"). Default stack sizes come from `defStack()` in `js/app.js` (tools, armour, potions, beds, buckets of liquid, discs... = 1; signs, banners, eggs, pearls, snowballs, empty buckets = 16; everything else 64). An item's own `.stack` still wins.
 
 ## Recipe screens (v7)
-Recipes are drawn as the real Minecraft screens, with the player-inventory part cropped away: **Crafting 2×2** (inventory screen), **Crafting 3×3**, **Furnace** (smelting; the chosen Fuel sits in the fuel slot), **Stonecutter** and **Brewing Stand** (ingredient on top, the base potion in the three bottle slots, Blaze Powder as fuel, and the result listed under the screen because the brewing stand has no output slot). Tool and Raw material recipes keep the old one-line look.
-- Textures: `textures/gui/crafting2.png`, `crafting3.png`, `furnace.png`, `stonecutter.png`, `brewing.png` (cropped from the supplied screenshots; the stonecutter one is made from the furnace screen).
+Recipes are drawn as the real Minecraft screens, with the player-inventory part cropped away: **Crafting**, **Furnace** (smelting; the chosen Fuel sits in the fuel slot), **Stonecutter** and **Brewing Stand** (ingredient on top, the base potion in the three bottle slots, Blaze Powder as fuel, and the result listed under the screen because the brewing stand has no output slot). Tool and Raw material recipes keep the old one-line look.
+- Textures: `textures/gui/crafting3.png`, `furnace.png`, `stonecutter.png`, `brewing.png` (cropped from the supplied screenshots; the stonecutter one is made from the furnace screen).
 - Code: `GUI` (slot positions in GUI pixels), `recGui()` and `recVis()` in `js/app.js`, just above `qty()`. CSS: the "Recipe screens" block at the end of `css/style.css`. `--g` is the scale (2 in the recipe window, 1 inside plan cards).
 - Recipes only store amounts, not the shape, so crafting ingredients fill the grid in reading order (one item per slot when they fit, one slot with a count otherwise; a single item goes in the middle). Add a shape to a recipe if exact patterns are wanted later.
 
@@ -236,13 +232,13 @@ Moved from Your Inventory to the **Materials plan** (under the plan header, `#pl
 ## Recipe editor (v8)
 Open any item's recipe window (right-click it on the board, or click its recipe in the plan) and press **✎ Edit recipes**.
 - **Left-click a slot**: the item board pops up; click an item to put it in the slot (**Clear slot** empties it). **Right-click a slot**: type the amount (0 clears it). Click the output slot to change how many the recipe makes.
-- Pick the recipe type with the buttons (Crafting 2×2 / 3×3, Smelting, Stonecutter, Brewing, Tool, Raw material); items are moved into the new layout. **+ Add a recipe**, **×** deletes one, **Save recipes** keeps the changes, **Cancel** drops them.
+- Pick the recipe type with the buttons (Crafting, Smelting, Stonecutter, Brewing, Tool, Raw material); items are moved into the new layout. **+ Add a recipe**, **×** deletes one, **Save recipes** keeps the changes, **Cancel** drops them.
 - The slot positions are saved with the recipe as `g` (a list of `[item_id, amount]` or `null`, in slot order; for Brewing `[ingredient, potion]`), so the exact crafting shape is remembered. `in` is rebuilt from the slots when you save.
 - Edits are stored in this browser (`bb_over_v1`, with `ed:true`; custom items keep theirs in `bb_custom_v1`). **Reset to default** brings back the built-in recipes. To make a fix permanent for everyone, copy the saved recipe into `js/app.js`.
-- The 2×2 screen is now cropped to the grid and output (`textures/gui/crafting2.png`, 88×73).
+- There is only one Crafting screen now (the 3×3 one). Small recipes without a fixed shape are placed like this: 1 item in the middle; 2 items side by side = left + middle, one above the other = top + middle; 3 items = top-left corner; 4 items = the four top-left slots. Recipes with a real shape (diagonals, 3 in a row such as paper) keep it.
 
 ## Recipe editor v9 (bigger window, drag, x, duplicate)
-- **Bigger windows**: the recipe window and **+ Add a block/item** are 700px wide and the recipe screens are drawn at 3x (2x2 at 4x), centred in the window; they scale down on small screens (`#dlg`, `#nd` rules near "bigger recipe window" in `css/style.css`).
+- **Bigger windows**: the recipe window and **+ Add a block/item** are 700px wide and the recipe screens are drawn at 3x, centred in the window; they scale down on small screens (`#dlg`, `#nd` rules near "bigger recipe window" in `css/style.css`).
 - **Drag**: hold the left mouse button (or a finger) on an item in a crafting / smelting / stonecutter slot and drag it to another slot. An empty slot receives it, a full slot swaps. It also works between two recipes. **Esc** cancels the drag. Brewing slots and the Tool slot are not draggable.
 - **Small red x** in the corner of each filled slot clears it (also **Delete** / **Backspace** on a focused slot).
 - **Double-click** a filled slot to copy it into the next empty slot (same amount). A single click still opens the item picker, after a short (0.3 s) pause so a double-click is not mistaken for it.
@@ -274,3 +270,53 @@ The plan header is now four compact rows: (1) tabs, Fuel and Copy list, (2) sear
 ### Sticky plan header and Enter to find (v10c)
 - The whole plan header (tabs, search, status strip, summary cards) is wrapped in `#phead` and stays on screen under the site header while you scroll (`position:sticky`, off on screens under 900px wide or 640px high). Cards, steps and rows have a `scroll-margin-top` so anything the page scrolls to (Next up, Enter in the search box) stops just below it. An open summary panel scrolls inside itself (max 38% of the window height).
 - **Enter in the plan search box** scrolls to the first match in the current tab (Flow, Step-by-Step, Checklist, I have, Gather route) and flashes it. Code: `jumpFirst()` in `js/plan-plus.js`.
+
+## Tool icons, inventory switch, Confirm Ending, recommended fuel
+- The inventory switch sits inside the **Your Inventory** tab on every page. With it off, Confirm Ending does not change the inventory.
+- **Next up**: Flow highlights the item's chain; Step-by-Step ticks its box.
+- The build list and inventory are kept between browser sessions.
+- The inventory switch sits inside the **Your Inventory** tab on every page. With it off, Confirm Ending does not change the inventory.
+- **Next up**: Flow highlights the item's chain; Step-by-Step ticks its box.
+- The build list and inventory are kept between browser sessions.
+- Tool recipes show the Minecraft texture filled with one flat colour (axe, shovel, hoe, shears, water bucket): `TOOLPX` in `js/app.js`.
+- **Inventory switch** (default on, saved on its own in `bb_invon_v1`). Off: items stay saved, the plan ignores them.
+- **Confirm Ending** replaces the Next up button once every step is ticked. Hold 3 s: clears the build list and progress, takes the used items out of the inventory, adds the leftovers to it (both only if the switch is on). Saved plans are kept. Code: `finishPlan()` in `js/app.js`, `endPlan()` in `js/plan-plus.js`.
+- **Recommended recipes** also picks the fuel your inventory covers best (needs the inventory on). A fuel picked by hand is kept until you switch Recommended recipes off and on. Owned fuel is now subtracted from the fuel needed.
+
+## Raw Material recipe on every item
+Every craftable item now has one extra, last recipe called **Raw Material** (gather it directly, e.g. mine it with Silk Touch, instead of crafting it). It is never the default: the first recipe stays the main one, "Recommended recipes" never picks it, and items that were already raw materials are unchanged. Pick it in an item's recipe window (right-click an item on the board, or click the recipe button on a Materials plan card); the plan then treats that item as something to gather and drops its ingredients.
+- `ensureRaw()` in `js/app.js` (just before "Storage rules") adds it to built-in items; it is also applied to custom items, edited recipes and recipe-editor saves.
+- **Your pick is saved** (`sel` + `man` in `bb_state_v1`) and kept when you clear the build list, load an example, paste a fresh list, confirm the ending of a plan or load a saved plan. It only goes back to the default when you press **Change back to default recipe**: in the toolbar of the Item board (next to the item count, resets every pick, asks first, shows how many) or inside the item's recipe window (resets that one item).
+
+## Recipe set v2 (stonecutter first, stone types, vines, chiseled deepslate)
+- **Stonecutter is the main recipe** on every built-in item that has one (227 items); the other recipes keep their order, Raw Material stays last. Items whose recipes you edited yourself keep your order.
+- **Granite, Diorite, Andesite**: Raw Material is the main recipe; crafting is the second one (Granite = Diorite + Nether Quartz, Diorite = 2 Cobblestone + 2 Nether Quartz, Andesite = Diorite + Cobblestone).
+- **Mossy Cobblestone / Mossy Stone Bricks**: Moss Block is still the main recipe; "+ Vine" is the second recipe.
+- **Chiseled blocks** (every one except the Chiseled Bookshelf): the "2 slabs" recipe shows the slabs one above the other, as in the game.
+- Recipe numbers changed for some items, so earlier saved picks (state, saved plans, share links, exports) are mapped to the new numbers once (`RV`, `RECMIG`, `migSel()` in `js/app.js`; saved data now carries `rv`). Code: the "Recipe set v2" block in `js/app.js`, just after `ensureRaw`.
+
+## Wood dropdown (planks, wooden slabs, logs)
+Recipes that accept "any planks", "any wooden slab" or "any log" show **one recipe with a dropdown** in the recipe window (right-click an item, or click the recipe button on a plan card), e.g. **2 Planks [Oak Planks ▾]** for the Stick. Pick a wood and the picture, the plan and the totals follow; the dropdown lists what you own next to each wood. The dropdown does not close the window, so you can see the result.
+- **Covered items**: Stick, Crafting Table, Chest, Barrel (planks + slabs, two dropdowns), Piston, wooden tools and Wooden Spear, Shield, Bowl, every Bed, Bookshelf, Chiseled Bookshelf (planks + slabs), Jukebox, Note Block, Smithing / Cartography / Fletching Table, Loom, Grindstone, Tripwire Hook, Beehive, Composter, Lectern and Daylight Detector (slabs), Smoker, Campfire, Soul Campfire and Charcoal (logs).
+- **Woods**: planks and slabs: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson, Warped, Poplar. Logs: logs, wood, stripped logs and stripped wood of the 10 overworld woods (no Nether stems or bamboo blocks, as in the game's burnable-log list).
+- **Recommended recipes** also chooses the wood: the variant your inventory covers best wins, and logs / planks you own count for what they can be turned into (5 birch logs cover a Crafting Table in birch). With an empty inventory it stays on Oak. A wood you pick by hand always wins (**Change back to default recipe** undoes it).
+- **How it is stored**: each wood is a normal recipe in `js/app.js` ("Wood types (v3)" block, just after "Recipe set v2"), so recipe numbers, saved plans and share links keep working. A variant has `gk` (group), `gl` (generic name), `tg` (tags) and `tv` (the chosen woods). The first one (Oak) is the default; the Stick's old per-wood recipes were replaced by this. Saved picks from before this update are mapped to the new numbers once (`RECMIG3`, `migSel()`, recipe version 3).
+- **To change it**: edit `TAGS` (the wood lists), `WOODEXP` (the items that get a dropdown) or `LOGWOODS` in that block. UI code: `recEntries()`, `tagBar()`, `tpOpen()` / `tpPick()` (just above `recOpt`) and the "Wood dropdown events" block; styles at the end of `css/style.css` (`.tpb`, `.tpop`).
+- **Recipe editor**: **✎ Edit recipes** shows a wood recipe once (not 13 times). If you save without touching it, all the woods come back; if you change it, it becomes a plain recipe with the wood you were looking at.
+
+## Recipe fixes v5 (checked against the Minecraft 26.4 game data)
+Every recipe was compared with the game's own recipe files (`data/minecraft/recipe`, version 26.4). Code: the "Recipe fixes v5" block in `js/app.js`, just before `migSel()`.
+- **Corrected**: Armor Stand (Smooth Stone Slab, not Stone Slab), Lead (5 String makes 2, no Slime Ball), Lodestone (Iron Ingot, not Netherite), Wolf Armor (6 Armadillo Scutes), Calcite Pillar (2 Calcite make 2 pillars), Chiseled Sulfur / Cinnabar (2 Sulfur / Cinnabar Slabs), Terracotta (smelts Clay, the block).
+- **Removed (not in the game)**: crafting for Iron / Golden / Diamond / Copper Horse Armor and Nautilus Armor (they are only found), the stonecutter for Wool Slabs / Stairs, Snow Bricks (+ slab, stairs, wall) and Mud Bricks.
+- **Added** (~350 recipes): block to 9 items (Coal, Diamond, Emerald, Lapis, Redstone, Raw Iron / Gold / Copper, Slime Ball, Resin Clump, Wheat, Bone Meal, Netherite Ingot ...), nuggets to ingots, ore smelting for every ore (deepslate, nether), Sponge, Leaf Litter, Quartz, Lime Dye, dyes from flowers / mixes, Suspicious Stew for every flower, Coarse Dirt, Saddle, Name Tag, Golden Dandelion, Honey Bottle, Creaking Heart, Dried Ghast, Magma Block, Dripstone Block, Warped Fungus on a Stick, Sulfur / Potent Sulfur, Netherite Horse Armor, all armour trim templates + Netherite Upgrade (copying), banner patterns, stained glass panes from glass panes + dye, the copper family (cut, slab, stairs, grate, bulb, chiseled, waxed, all stages, by crafting and stonecutter), prismarine / dark prismarine / calcite stonecutter recipes, and dyeing a coloured bed / carpet / cushion / harness / wool slab / wool stairs with a dye.
+- **Defaults**: a new recipe goes before Raw Material, so an item's default recipe does not change (except where the old default was wrong, and stonecutter-first for prismarine / calcite as in recipe set v2). Items that used to be plain raw materials (coal, diamond, redstone, ...) now list **Raw Material first**, so plans still treat them as raw.
+- **Loops**: recipes that loop back (Ingot <-> Block, a trim template that copies itself) carry `cy:true` and are never chosen by Recommended recipes. `calc()` also stops at a loop (counts the item as raw), so a hand-picked loop can no longer hang the page.
+- Saved picks from before this update are mapped once (`RECMIG5`, recipe version 5).
+- Not changed on purpose: Strip / Wax / Weather (tool actions, not recipes), Brewing (not in the recipe files), "Smelt a tool to get a nugget".
+- **Recipe grids (also v5)**: recipes without a saved grid were filled in reading order, so many shaped recipes (tools, armour, boats, signs, banners, doors ...) showed in the wrong slots. All 1,086 of them (283 items) now carry the real in-game pattern (`g`) from the game data, and recipes that need the 3×3 grid (Brewing Stand, Stonecutter, Snow, Mace, Shulker Box, waxed chiseled copper ...) are set to Crafting 3×3 instead of 2×2. Code: step "3. recipe grids" in the "Recipe fixes v5" block.
+
+## Re-dyeing wool and beds (recipe version 6)
+
+- Every wool colour has a **Wool + (Colour) Dye** recipe with a dropdown, like the Stick's wood dropdown: pick which wool colour you start from (any colour except the one you are making; White is the default). **White Wool** has it too, after **4 String** (String stays the default).
+- Every bed colour has a **Bed + (Colour) Dye** recipe with the same dropdown (any other bed colour). The usual **3 Wool + 3 Planks** recipe stays the default.
+- Saved recipe picks from before this change are mapped to the new recipe numbers once (`RECMIG6`, `RV = 6` in `js/app.js`).
